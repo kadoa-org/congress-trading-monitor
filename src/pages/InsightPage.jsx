@@ -6,8 +6,8 @@ import NvidiaHuang from "../components/NvidiaHuang";
 import LobbyingScatter, { GROUPS, money, perMillion } from "../components/LobbyingScatter";
 import TrumpTrades from "../components/TrumpTrades";
 import WeeklyFlows from "../components/WeeklyFlows";
-import { insightBySlug } from "../insights";
-import { ChartCard, DataTable, InsightCta, MoreInsights } from "../kit";
+import { INSIGHTS, insightBySlug } from "../insights";
+import { ChartCard, DataTable, RelatedContent } from "../kit";
 import { ExtLink, fmtInt, HOUSE_FILINGS, Link, SENATE_FILINGS } from "../ui";
 import moreInsights from "../more-insights.json";
 
@@ -130,10 +130,19 @@ export default function InsightPage({ slug, data }) {
         {insight.slug === "trade-concentration" && <TradeConcentration />}
         {insight.slug === "congress-generations" && <CongressGenerations />}
         {insight.slug === "lobbying-vs-market-cap" && lobbyingMcap && <LobbyingVsMarketCap data={lobbyingMcap} />}
-        <InsightCta dataset="congress" article={insight.slug} href={`${import.meta.env.BASE_URL}trades`}>
-          Every stock trade disclosed by members of Congress and the executive branch, matched to committees and lobbying, updated daily.
-        </InsightCta>
-        <MoreInsights items={moreInsights} />
+        <RelatedContent
+          LinkComponent={Link}
+          groups={[
+            {
+              title: "More insights",
+              links: [
+                ...INSIGHTS.filter((i) => i.slug !== insight.slug).slice(0, 2).map((i) => ({ href: `/insights/${i.slug}`, label: i.title, meta: "Congress Trades", internal: true })),
+                ...moreInsights.slice(0, 3).map((i) => ({ href: i.url, label: i.title, meta: i.site })),
+              ],
+              more: { href: "https://www.kadoa.com/insights", label: "All insights" },
+            },
+          ]}
+        />
       </main>
     </div>
   );
