@@ -304,3 +304,14 @@ a.ct-chip:hover{text-decoration:underline}
 .genparty__label strong{display:block}
 .genparty__bar{display:flex;height:28px}.genparty__bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;color:#0b0c0c;overflow:hidden;min-width:2px}
 @media (max-width:640px){.genparty__row{grid-template-columns:minmax(0,1fr)}}
+
+/* Trade details, opened from a trade row: a two-column summary list inside the row's panel. */
+.trade-details { margin: 0; padding: 4px 0 8px; font-size: 16px; }
+.trade-details .govuk-summary-list__row { border: 0; }
+.trade-details .govuk-summary-list__key,
+.trade-details .govuk-summary-list__value { font-size: 16px; padding-top: 4px; padding-bottom: 4px; margin: 0; }
+.trade-details .govuk-summary-list__key { width: 11rem; font-weight: 700; }
+.trade-details__hint { display: block; color: #505a5f; }
+@media (max-width: 40.0525em) { .trade-details .govuk-summary-list__key { width: auto; padding-bottom: 0; } }
+.trade-card__toggle { display: block; margin-top: 6px; padding: 2px 0; font: inherit; font-size: 16px; color: #1d70b8; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.trade-card__toggle:focus-visible { outline: 3px solid #fd0; background: #fd0; color: #0b0c0c; }

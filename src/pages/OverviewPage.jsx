@@ -126,7 +126,7 @@ export default function OverviewPage({ data, asOf }) {
         <section className="grid grid-cols-1 gap-[60px]">
           <div>
             <SectionHeader title="Latest activity" subtitle="The newest disclosed trades." right={<Link to="/trades">See all</Link>} />
-            <LatestActivity trades={trades} asOf={asOf} />
+            <LatestActivity trades={trades} />
           </div>
           <div>
             <SectionHeader title="Most traded tickers" subtitle="Stocks with the most trades, all years." right={<Link to="/tickers">See all</Link>} />

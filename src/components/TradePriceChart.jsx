@@ -20,6 +20,8 @@ const MAX_MARKER_WEEKS = 60;
 const GAP = 18;
 const AXIS_H = 26;
 const NARROW = 480;
+// Room above the tallest buy bar and below the tallest sell bar for the peak labels, so they never reach the year axis.
+const PEAK_LABEL_H = 17;
 
 const isBuy = (t) => {
   const tt = (t.transaction_type || "").toLowerCase();
@@ -88,7 +90,7 @@ export default function TradePriceChart({ trades, history = [] }) {
   if (!history.length) return <p className="govuk-hint">No price history for this stock.</p>;
 
   const narrow = width < NARROW;
-  const M = { top: 12, right: narrow ? 40 : 52, left: narrow ? 2 : 8 };
+  const M = { top: 12, right: narrow ? 46 : 52, left: narrow ? 2 : 8 };
   const priceH = narrow ? 180 : PRICE_H;
   const barsH = narrow ? 72 : BARS_H;
   const plotW = Math.max(200, width - M.left - M.right);
@@ -114,7 +116,8 @@ export default function TradePriceChart({ trades, history = [] }) {
   const maxMonth = Math.max(1, ...view.months.map((m) => Math.max(m.buys, m.sells)));
   const barsTop = M.top + priceH + GAP;
   const mid = barsTop + barsH / 2;
-  const yB = (n) => (n / maxMonth) * (barsH / 2 - 2);
+  const labelRoom = narrow ? 2 : PEAK_LABEL_H;
+  const yB = (n) => (n / maxMonth) * (barsH / 2 - labelRoom);
   const monthW = Math.max(1, (plotW / Math.max(1, (t1 - t0) / (30.44 * 864e5))) * 0.7);
   const line = view.points.map(([d, c], i) => `${i ? "L" : "M"}${x(d).toFixed(1)},${yP(c).toFixed(1)}`).join("");
   const area = `${line}L${x(view.end).toFixed(1)},${M.top + priceH}L${x(view.start).toFixed(1)},${M.top + priceH}Z`;
@@ -122,6 +125,11 @@ export default function TradePriceChart({ trades, history = [] }) {
   const last = view.points.at(-1);
   const peakBuy = view.months.reduce((a, m) => (m.buys > (a?.buys ?? 0) ? m : a), null);
   const peakSell = view.months.reduce((a, m) => (m.sells > (a?.sells ?? 0) ? m : a), null);
+  // A peak label near either end of the axis grows inward instead of past the plot.
+  const anchor = (m) => {
+    const px = x(`${m}-15`);
+    return px > M.left + plotW * 0.85 ? "end" : px < M.left + plotW * 0.15 ? "start" : "middle";
+  };
   const monthName = (m) => new Date(`${m}-15T12:00:00Z`).toLocaleString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
   // Round price gridlines: a step of 1, 2, 2.5 or 5 times a power of ten giving about four lines.
   const rawStep = (hi - lo + 2 * pad) / 4;
@@ -156,6 +164,7 @@ export default function TradePriceChart({ trades, history = [] }) {
         <div className="flex items-center gap-4 text-[14px] text-[#505a5f]">
           <span className="inline-flex items-center gap-1.5"><svg width="12" height="12" aria-hidden="true"><path d={showMarkers ? tri(6, 6, 5, true) : "M1,2h10v8h-10z"} fill={GREEN} /></svg>Buys</span>
           <span className="inline-flex items-center gap-1.5"><svg width="12" height="12" aria-hidden="true"><path d={showMarkers ? tri(6, 6, 5, false) : "M1,2h10v8h-10z"} fill={RED} /></svg>Sells</span>
+          <span>Bars: trades per month</span>
         </div>
         <div className="inline-flex border border-[#b1b4b6]" role="group" aria-label="Time range">
           {RANGES.filter((r) => r.years == null || span > r.years * 0.8).map((r) => (
@@ -204,15 +213,13 @@ export default function TradePriceChart({ trades, history = [] }) {
               </g>
             );
           })}
-          <text x={M.left + plotW + 6} y={barsTop + 12} fontSize="14" fill={GREEN}>Buys</text>
-          <text x={M.left + plotW + 6} y={barsTop + barsH - 3} fontSize="14" fill={RED}>Sells</text>
           {!narrow && peakBuy && (
-            <text x={x(`${peakBuy.m}-15`)} y={mid - yB(peakBuy.buys) - 4} fontSize="14" fill={INK} textAnchor={x(`${peakBuy.m}-15`) > M.left + plotW * 0.8 ? "end" : "middle"}>
+            <text x={x(`${peakBuy.m}-15`)} y={mid - yB(peakBuy.buys) - 4} fontSize="14" fill={INK} textAnchor={anchor(peakBuy.m)}>
               <tspan fontWeight="700">{peakBuy.buys} buys</tspan> {monthName(peakBuy.m)}
             </text>
           )}
           {!narrow && peakSell && (
-            <text x={x(`${peakSell.m}-15`)} y={mid + yB(peakSell.sells) + 13} fontSize="14" fill={INK} textAnchor={x(`${peakSell.m}-15`) > M.left + plotW * 0.8 ? "end" : "middle"}>
+            <text x={x(`${peakSell.m}-15`)} y={mid + yB(peakSell.sells) + 14} fontSize="14" fill={INK} textAnchor={anchor(peakSell.m)}>
               <tspan fontWeight="700">{peakSell.sells} sells</tspan> {monthName(peakSell.m)}
             </text>
           )}

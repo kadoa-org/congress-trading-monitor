@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from "react";
+import React, { Fragment, useMemo, useState } from "react";
 import { FilerAvatar } from "./components/TablePrimitives";
 import { TickerBadge } from "./components/TickerBadge";
+import TradeDetails from "./components/TradeDetails";
 import { cleanAssetName, fmtAmountRange, fmtInt, Pill, RowLink, SourceLink } from "./ui";
 
 const COLUMNS = [
@@ -114,6 +115,8 @@ function sideOf(t) {
 
 export default function TradesTable({ trades, tall = false, sortCol, onSort, filersById }) {
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const [openId, setOpenId] = useState(null);
+  const toggleOpen = (id) => setOpenId((o) => (o === id ? null : id));
   const [internalSort, setInternalSort] = useState({ key: "filing_date", dir: "desc" });
   const col = sortCol ?? internalSort;
   const setCol = onSort ?? setInternalSort;
@@ -161,7 +164,7 @@ export default function TradesTable({ trades, tall = false, sortCol, onSort, fil
           <div className="px-4 py-10 text-[16px] text-[#505a5f] text-center">No trades match the current filters.</div>
         )}
         {displayed.map((t) => (
-          <MobileTradeCard key={t.id} t={t} filersById={filersById} />
+          <MobileTradeCard key={t.id} t={t} filersById={filersById} open={openId === t.id} onToggle={() => toggleOpen(t.id)} />
         ))}
       </div>
 
@@ -206,12 +209,15 @@ export default function TradesTable({ trades, tall = false, sortCol, onSort, fil
                   </th>
                 );
               })}
+              <th scope="col" className="govuk-table__header dk-row__toggle">
+                <span className="govuk-visually-hidden">Details</span>
+              </th>
             </tr>
           </thead>
           <tbody className="govuk-table__body">
             {displayed.length === 0 && (
               <tr className="govuk-table__row">
-                <td className="govuk-table__cell text-center text-[#505a5f]" colSpan={COLUMNS.length}>
+                <td className="govuk-table__cell text-center text-[#505a5f]" colSpan={COLUMNS.length + 1}>
                   No trades match the current filters.
                 </td>
               </tr>
@@ -220,8 +226,15 @@ export default function TradesTable({ trades, tall = false, sortCol, onSort, fil
               const assetTag = assetTypeTag(t.asset_type);
               const side = sideOf(t);
               const filerPhoto = filersById?.get?.(t.filer_id);
+              const open = openId === t.id;
               return (
-                <tr key={t.id} className="govuk-table__row hover:bg-[#f3f2f1]">
+                <Fragment key={t.id}>
+                <tr
+                  className={`govuk-table__row dk-row--expandable hover:bg-[#f3f2f1]${open ? " is-open" : ""}`}
+                  onClick={(e) => {
+                    if (!e.target.closest("a, button")) toggleOpen(t.id);
+                  }}
+                >
                   <td className="govuk-table__cell" style={{ maxWidth: 220 }}>
                     <RowLink
                       to={t.filer_id ? `/filer/${t.filer_id}` : undefined}
@@ -332,7 +345,26 @@ export default function TradesTable({ trades, tall = false, sortCol, onSort, fil
                   <td className="govuk-table__cell govuk-table__cell--numeric">
                     <SourceLink url={t.doc_url} />
                   </td>
+                  <td className="govuk-table__cell govuk-table__cell--numeric dk-row__toggle">
+                    <button
+                      type="button"
+                      className="dk-row__toggle-btn"
+                      aria-expanded={open}
+                      aria-label={open ? "Hide trade details" : "Show trade details"}
+                      onClick={() => toggleOpen(t.id)}
+                    >
+                      <span aria-hidden="true">{open ? "▴" : "▾"}</span>
+                    </button>
+                  </td>
                 </tr>
+                {open && (
+                  <tr className="govuk-table__row dk-row__panel">
+                    <td className="govuk-table__cell" colSpan={COLUMNS.length + 1}>
+                      <TradeDetails t={t} />
+                    </td>
+                  </tr>
+                )}
+                </Fragment>
               );
             })}
           </tbody>
@@ -362,7 +394,7 @@ export default function TradesTable({ trades, tall = false, sortCol, onSort, fil
 // desktop table but in a vertical layout that fits a phone without horizontal
 // scrolling. Tap the filer avatar/name to drill in; tap the ticker badge to
 // open the ticker page.
-function MobileTradeCard({ t, filersById }) {
+function MobileTradeCard({ t, filersById, open, onToggle }) {
   const side = sideOf(t);
   const filerPhoto = filersById?.get?.(t.filer_id);
   const assetTag = assetTypeTag(t.asset_type);
@@ -442,6 +474,14 @@ function MobileTradeCard({ t, filersById }) {
             {dateLine}
           </span>
           <SourceLink url={t.doc_url} className="shrink-0" />
+        </div>
+      )}
+      <button type="button" className="trade-card__toggle ml-9" aria-expanded={open} onClick={onToggle}>
+        {open ? "Hide details" : "Show details"}
+      </button>
+      {open && (
+        <div className="ml-9">
+          <TradeDetails t={t} />
         </div>
       )}
     </div>

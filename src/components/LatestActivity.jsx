@@ -1,25 +1,13 @@
 import React, { useMemo } from "react";
 import { DataTable, Tag } from "../kit";
-import { bestAssetNameByTicker, cleanAssetName, fmtAmountRange, RowLink } from "../ui";
+import { bestAssetNameByTicker, cleanAssetName, fmtAmountRange, Link } from "../ui";
 import { FilerAvatar } from "./TablePrimitives";
 import { TickerBadge } from "./TickerBadge";
+import TradeDetails, { fmtDay } from "./TradeDetails";
 
-// Latest activity feed — last N filings, sorted by filing_date desc.
+// The newest filings, newest first. A row opens the trade's details.
 
-function relativeDate(iso, asOf) {
-  if (!iso) return "";
-  const then = Date.parse(iso);
-  if (!Number.isFinite(then)) return iso;
-  const days = Math.round((asOf - then) / 86400_000);
-  if (days <= 0) return "today";
-  if (days === 1) return "1d ago";
-  if (days < 30) return `${days}d ago`;
-  const months = Math.round(days / 30);
-  if (months < 12) return `${months}mo ago`;
-  return iso;
-}
-
-export default function LatestActivity({ trades, limit = 12, asOf }) {
+export default function LatestActivity({ trades, limit = 12 }) {
   const rows = useMemo(() => {
     return [...trades]
       .filter((t) => t.filing_date)
@@ -39,22 +27,20 @@ export default function LatestActivity({ trades, limit = 12, asOf }) {
       render: (t) => {
         const fullAsset = bestNames.get(t.ticker) || cleanAssetName(t.asset_name) || "";
         return (
-          <RowLink
-            to={t.filer_id ? `/filer/${t.filer_id}` : undefined}
-            className="flex items-start gap-2 min-w-0 no-underline"
-            style={{ color: "var(--dk-ink)" }}
-          >
+          <span className="flex items-start gap-2 min-w-0">
             <FilerAvatar filer={{ full_name: t.filer_name, chamber: t.chamber, branch: t.branch }} size={24} />
             <span className="min-w-0">
-              <span style={{ display: "block", fontWeight: 500 }}>{t.filer_name}</span>
-              <span className="flex items-center gap-1.5" style={{ marginTop: 1 }}>
+              <span className="block">
+                {t.filer_id ? <Link to={`/filer/${t.filer_id}`}>{t.filer_name}</Link> : t.filer_name}
+              </span>
+              <span className="flex items-center gap-1.5 min-w-0" style={{ marginTop: 1 }}>
                 {t.ticker && <TickerBadge ticker={t.ticker} size="sm" />}
-                <span className="dk-hint truncate" style={{ maxWidth: 96 }} title={fullAsset}>
+                <span className="dk-hint truncate" title={fullAsset}>
                   {fullAsset}
                 </span>
               </span>
             </span>
-          </RowLink>
+          </span>
         );
       },
     },
@@ -86,7 +72,7 @@ export default function LatestActivity({ trades, limit = 12, asOf }) {
       headerHint: "How the stock did against the S&P 500 since the trade",
       render: (t) =>
         t.excess_since == null ? (
-          <span style={{ color: "var(--dk-faint)" }}>—</span>
+          <span className="govuk-visually-hidden">No price data</span>
         ) : (
           <span className={t.excess_since >= 0 ? "dk-pos" : "dk-neg"}>
             {t.excess_since >= 0 ? "+" : ""}
@@ -99,9 +85,9 @@ export default function LatestActivity({ trades, limit = 12, asOf }) {
       header: "Filed",
       align: "right",
       hideBelow: "sm",
-      render: (t) => <span style={{ color: "var(--dk-muted)" }}>{relativeDate(t.filing_date, asOf)}</span>,
+      render: (t) => <span style={{ color: "var(--dk-muted)", whiteSpace: "nowrap" }}>{fmtDay(t.filing_date)}</span>,
     },
   ];
 
-  return <DataTable columns={columns} rows={rows} rowKey={(t) => t.id} />;
+  return <DataTable columns={columns} rows={rows} rowKey={(t) => t.id} expand={(t) => <TradeDetails t={t} />} />;
 }
