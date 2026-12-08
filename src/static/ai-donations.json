@@ -1,0 +1,378 @@
+{
+ "from": "2025-01-01",
+ "to": "2026-09-30",
+ "hearing": "2026-12-03",
+ "companies": [
+  "Anthropic",
+  "OpenAI",
+  "NVIDIA",
+  "Google",
+  "Meta",
+  "Microsoft",
+  "xAI"
+ ],
+ "senators": [
+  {
+   "name": "Tim Scott",
+   "party": "R",
+   "state": "SC",
+   "employees": {
+    "Meta": 99,
+    "Google": -2000
+   },
+   "pac": {},
+   "filer": null,
+   "candidate_id": "S4SC00240"
+  },
+  {
+   "name": "Mike Crapo",
+   "party": "R",
+   "state": "ID",
+   "employees": {},
+   "pac": {
+    "Google": 5000
+   },
+   "filer": "senate_michaeld_crapo",
+   "candidate_id": "S8ID00027"
+  },
+  {
+   "name": "Mike Rounds",
+   "party": "R",
+   "state": "SD",
+   "employees": {
+    "OpenAI": 3500,
+    "Anthropic": 120100,
+    "Google": 49400,
+    "Microsoft": 7000,
+    "Meta": 2082
+   },
+   "pac": {
+    "Anthropic": 1500,
+    "Google": 20000,
+    "Microsoft": 10000
+   },
+   "filer": "senate_mike_rounds",
+   "candidate_id": "S4SD00049"
+  },
+  {
+   "name": "Thom Tillis",
+   "party": "R",
+   "state": "NC",
+   "employees": {
+    "Meta": 12500
+   },
+   "pac": {
+    "Google": 3500,
+    "Meta": 2500,
+    "Microsoft": 2500
+   },
+   "filer": "senate_thomasr_tillis",
+   "candidate_id": "S4NC00162"
+  },
+  {
+   "name": "John Kennedy",
+   "party": "R",
+   "state": "LA",
+   "employees": {
+    "Google": 1000,
+    "NVIDIA": 75,
+    "Microsoft": 500
+   },
+   "pac": {
+    "Microsoft": 1000
+   },
+   "filer": "senate_johnn_kennedy",
+   "candidate_id": "S4LA00065"
+  },
+  {
+   "name": "Bill Hagerty",
+   "party": "R",
+   "state": "TN",
+   "employees": {
+    "Microsoft": 3620,
+    "Meta": 10000,
+    "Anthropic": 7000,
+    "Google": 3500
+   },
+   "pac": {
+    "Anthropic": 2000,
+    "Google": 15000,
+    "Meta": 2500,
+    "Microsoft": 5000
+   },
+   "filer": "senate_williamf_hagertyiv",
+   "candidate_id": "S0TN00169"
+  },
+  {
+   "name": "Cynthia Lummis",
+   "party": "R",
+   "state": "WY",
+   "employees": {
+    "Google": 3500
+   },
+   "pac": {
+    "Google": 1500,
+    "Microsoft": 2500
+   },
+   "filer": "senate_cynthiam_lummis",
+   "candidate_id": "S0WY00137"
+  },
+  {
+   "name": "Katie Britt",
+   "party": "R",
+   "state": "AL",
+   "employees": {
+    "Microsoft": 5000,
+    "Anthropic": 15000
+   },
+   "pac": {
+    "Anthropic": 3500
+   },
+   "filer": "senate_katie_britt",
+   "candidate_id": "S2AL00145"
+  },
+  {
+   "name": "Pete Ricketts",
+   "party": "R",
+   "state": "NE",
+   "employees": {
+    "Google": 18500,
+    "Microsoft": 7000,
+    "Anthropic": 52500,
+    "Meta": 1000
+   },
+   "pac": {
+    "Anthropic": 2000,
+    "Google": 10000,
+    "Meta": 2500,
+    "Microsoft": 7500
+   },
+   "filer": "senate_johnp_ricketts",
+   "candidate_id": "S6NE00129"
+  },
+  {
+   "name": "Jim Banks",
+   "party": "R",
+   "state": "IN",
+   "employees": {
+    "Anthropic": 15000
+   },
+   "pac": {
+    "Anthropic": 2500,
+    "Microsoft": 8000
+   },
+   "filer": "senate_james_banks",
+   "candidate_id": "S4IN00196"
+  },
+  {
+   "name": "Kevin Cramer",
+   "party": "R",
+   "state": "ND",
+   "employees": {
+    "OpenAI": 14000,
+    "Anthropic": 7000
+   },
+   "pac": {
+    "Anthropic": 1000,
+    "Microsoft": 7500
+   },
+   "filer": null,
+   "candidate_id": "S8ND00120"
+  },
+  {
+   "name": "Bernie Moreno",
+   "party": "R",
+   "state": "OH",
+   "employees": {},
+   "pac": {
+    "Anthropic": 3500,
+    "Meta": 0,
+    "Microsoft": 10000
+   },
+   "filer": "senate_bernie_moreno",
+   "candidate_id": "S4OH00192"
+  },
+  {
+   "name": "Dave McCormick",
+   "party": "R",
+   "state": "PA",
+   "employees": {
+    "Anthropic": 76000
+   },
+   "pac": {
+    "Anthropic": 2000,
+    "Google": 8500
+   },
+   "filer": "senate_davidh_mccormick",
+   "candidate_id": "S2PA00661"
+  },
+  {
+   "name": "Elizabeth Warren",
+   "party": "D",
+   "state": "MA",
+   "employees": {
+    "Google": 2399,
+    "Meta": 225,
+    "Microsoft": 90,
+    "NVIDIA": 12
+   },
+   "pac": {},
+   "filer": null,
+   "candidate_id": "S2MA00170"
+  },
+  {
+   "name": "Jack Reed",
+   "party": "D",
+   "state": "RI",
+   "employees": {
+    "Microsoft": 7000,
+    "Google": 7000,
+    "Meta": 9500,
+    "Anthropic": 52000
+   },
+   "pac": {
+    "Anthropic": 3500,
+    "Google": 12000,
+    "Meta": 7500,
+    "Microsoft": 20000
+   },
+   "filer": "senate_johnf_reed",
+   "candidate_id": "S6RI00163"
+  },
+  {
+   "name": "Mark Warner",
+   "party": "D",
+   "state": "VA",
+   "employees": {
+    "Google": 65950,
+    "Microsoft": 47450,
+    "OpenAI": 9400,
+    "NVIDIA": 3250,
+    "Anthropic": 99500,
+    "Meta": 5000
+   },
+   "pac": {
+    "Anthropic": 2500,
+    "Google": 17500,
+    "Microsoft": 15000
+   },
+   "filer": "senate_markr_warner",
+   "candidate_id": "S6VA00093"
+  },
+  {
+   "name": "Chris Van Hollen",
+   "party": "D",
+   "state": "MD",
+   "employees": {
+    "Microsoft": 1500,
+    "Google": 750,
+    "Anthropic": 84000
+   },
+   "pac": {},
+   "filer": "senate_chris_vanhollen",
+   "candidate_id": "S6MD03441"
+  },
+  {
+   "name": "Catherine Cortez Masto",
+   "party": "D",
+   "state": "NV",
+   "employees": {
+    "Google": 515,
+    "NVIDIA": 350,
+    "Anthropic": 10000,
+    "Microsoft": 500
+   },
+   "pac": {
+    "Google": 5000,
+    "Microsoft": 10000
+   },
+   "filer": null,
+   "candidate_id": "S6NV00200"
+  },
+  {
+   "name": "Raphael Warnock",
+   "party": "D",
+   "state": "GA",
+   "employees": {
+    "Google": 3183,
+    "Microsoft": 3785,
+    "NVIDIA": 2250
+   },
+   "pac": {
+    "Anthropic": 2500
+   },
+   "filer": null,
+   "candidate_id": "S0GA00559"
+  },
+  {
+   "name": "Andy Kim",
+   "party": "D",
+   "state": "NJ",
+   "employees": {
+    "Google": 1000,
+    "Microsoft": 500,
+    "Anthropic": 500
+   },
+   "pac": {},
+   "filer": null,
+   "candidate_id": "S4NJ00466"
+  },
+  {
+   "name": "Ruben Gallego",
+   "party": "D",
+   "state": "AZ",
+   "employees": {
+    "Google": 3700,
+    "NVIDIA": 2750,
+    "Microsoft": 1020
+   },
+   "pac": {
+    "Google": 7500,
+    "Meta": 7500,
+    "Microsoft": 10000
+   },
+   "filer": null,
+   "candidate_id": "S4AZ00139"
+  },
+  {
+   "name": "Lisa Blunt Rochester",
+   "party": "D",
+   "state": "DE",
+   "employees": {
+    "Google": 1033,
+    "Anthropic": 40000,
+    "Meta": 4750
+   },
+   "pac": {
+    "Anthropic": 3500,
+    "Meta": 5000,
+    "Microsoft": 7500
+   },
+   "filer": null,
+   "candidate_id": "S4DE00060"
+  },
+  {
+   "name": "Angela Alsobrooks",
+   "party": "D",
+   "state": "MD",
+   "employees": {
+    "NVIDIA": 1250,
+    "Meta": 4000
+   },
+   "pac": {
+    "Meta": 4000
+   },
+   "filer": null,
+   "candidate_id": "S4MD00327"
+  }
+ ],
+ "distinctDonors": {
+  "Anthropic": 37,
+  "OpenAI": 6,
+  "NVIDIA": 3,
+  "Google": 58,
+  "Meta": 21,
+  "Microsoft": 52,
+  "xAI": 0
+ }
+}

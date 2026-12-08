@@ -6,6 +6,15 @@
 // hub shows it as a badge and filter.
 export const INSIGHTS = [
   {
+    slug: "ai-donations-huang-hearing",
+    published: "2026-12-08",
+    format: "research",
+    title: "AI company donations to the senators who questioned Jensen Huang",
+    summary: "Anthropic employees gave $578,600 to 13 of the 23 senators, more than employees of Google, Microsoft, Meta, OpenAI, Nvidia and xAI combined.",
+    seoTitle: "AI Company Donations to the Senators at Jensen Huang's Hearing",
+    seoDescription: "FEC donations from employees and PACs of Anthropic, OpenAI, Nvidia, Google, Meta, Microsoft and xAI to the 23 senators who questioned Jensen Huang on 3 December 2026.",
+  },
+  {
     slug: "trump-nvidia",
     published: "2026-11-24",
     format: "research",
@@ -67,6 +76,6 @@ export const insightBySlug = (slug) => INSIGHTS.find((i) => i.slug === slug);
 // insight when one ships, or set it to null to take the banner down. The text is written for the banner: about 50
 // characters with the number first, so it fits a phone in one or two lines.
 export const ANNOUNCED = {
-  slug: "trump-nvidia",
-  text: "Who in Washington owns and trades Nvidia stock",
+  slug: "ai-donations-huang-hearing",
+  text: "AI company donations to the senators at Huang's hearing",
 };
