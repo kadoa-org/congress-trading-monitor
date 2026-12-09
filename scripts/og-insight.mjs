@@ -112,7 +112,7 @@ h1{font-size:${size}px;line-height:1.08;letter-spacing:-0.5px;margin:0;max-heigh
 .key{margin:14px 0 0;font-size:28px;line-height:1.25;color:${MUTED};display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:18px 0 10px}
 .row{display:flex;align-items:center;height:var(--h)}.n{width:330px;font-size:var(--font);padding-right:20px;color:${MUTED};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.s{font-weight:700;color:${INK}}.t{flex:1;display:flex;align-items:center;padding-right:190px}.t i{display:block;height:var(--bar);min-width:3px}
+.s{font-weight:700;color:${INK}}.t{flex:1;display:flex;align-items:center;padding-right:190px}.t i{flex:none;display:block;height:var(--bar);min-width:3px}
 .t em{font-style:normal;font-size:var(--font);font-weight:700;margin-left:14px;white-space:nowrap}
 .figs{display:flex;gap:40px}.fig{flex:1;min-width:0;border-top:6px solid ${INK};padding-top:18px}.fig b{display:block;line-height:1;letter-spacing:-1.5px;white-space:nowrap}.fig span{display:block;margin-top:14px;font-size:28px;line-height:1.2;color:${MUTED}}
 svg{display:block;overflow:visible}svg text{font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-feature-settings:"tnum"}
