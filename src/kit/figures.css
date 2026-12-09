@@ -27,7 +27,7 @@
 .dk-heading > :last-child { margin-bottom: 0; }
 
 .dk-figures { margin: 0 0 50px; }
-.dk-figures__context { font-size: 16px; color: var(--dk-gov-text); margin: 15px 0 0; max-width: 640px; }
+.dk-figures__context { font-size: 16px; color: var(--dk-gov-secondary); margin: 0 0 15px; max-width: 640px; }
 .dk-figures__row { display: grid; grid-template-columns: repeat(var(--dk-figures-columns), minmax(0, 1fr)); margin: 0; background: var(--dk-gov-grey); }
 .dk-figures__item { padding: 15px 20px; min-width: 0; }
 /* Each figure spans three rows shared with its neighbours (label, value, note), so a label that wraps to two lines
@@ -37,6 +37,8 @@
 .dk-figures__label { margin: 0 0 4px; font-size: 16px; color: var(--dk-gov-secondary); }
 .dk-figures__value { margin: 0; font-size: 24px; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--dk-gov-text); overflow-wrap: anywhere; }
 .dk-figures__note { margin: 4px 0 0; font-size: 16px; color: var(--dk-gov-secondary); }
+/* A figure that links somewhere is navigation, not a reference the reader has followed: it keeps the link colour after a visit. */
+.dk-figures__value a, .dk-figures__value a:visited { color: var(--dk-link, #1d70b8); }
 
 /* Chart card: 25px padding, header and tabs 30px apart, 60px between cards. */
 .dk-card { background: var(--dk-gov-grey); padding: 25px; margin: 0 0 60px; display: flex; flex-direction: column; gap: 30px; }
@@ -79,12 +81,14 @@
 
 @media (max-width: 640px) {
   .dk-heading__title { font-size: 21px; }
-  .dk-figures__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dk-figures__item:nth-child(odd) { border-left: 0; }
-  .dk-figures__item:nth-child(n + 3) { border-top: 1px solid var(--dk-gov-border); }
-  .dk-figures__row--odd { grid-template-columns: 1fr; }
-  .dk-figures__row--odd .dk-figures__item { border-left: 0; }
-  .dk-figures__row--odd .dk-figures__item + .dk-figures__item { border-top: 1px solid var(--dk-gov-border); }
+  /* Phones: one figure per full-width row, label above, value and note on one line, so a name or a note never wraps
+     inside a half-width cell and rows never leave gaps to line up with a neighbour. */
+  .dk-figures__row { grid-template-columns: 1fr; }
+  .dk-figures__item { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; grid-row: auto; }
+  .dk-figures__item + .dk-figures__item { border-left: 0; border-top: 1px solid var(--dk-gov-border); }
+  .dk-figures__label { flex-basis: 100%; }
+  .dk-figures__value { font-size: 21px; }
+  .dk-figures__note { margin: 0; }
   .dk-card { padding: 15px; gap: 20px; margin-bottom: 40px; }
   .dk-card__footer { margin-top: -8px; }
   .dk-figures__item { padding: 15px; }

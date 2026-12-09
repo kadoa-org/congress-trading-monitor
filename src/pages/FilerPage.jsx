@@ -722,7 +722,7 @@ function ImaginaryPortfolio({ trades }) {
       />
 
       <KeyFigures
-        label="Portfolio figures"
+        title={null}
         items={[
           { label: "Portfolio value", value: fmtUSD(data.value), note: `from ${fmtUSD(data.cost)} cost` },
           { label: "Estimated gain", value: `${data.gain >= 0 ? "+" : ""}${fmtUSD(data.gain)}`, note: <ChangeTag value={data.gainPct} good="up" size="small" /> },
