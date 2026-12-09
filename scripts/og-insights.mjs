@@ -77,6 +77,17 @@ const BUILDERS = {
       source: "House and Senate periodic transaction reports",
     };
   },
+  "ai-donations-huang-hearing": () => {
+    const { companies, senators } = JSON.parse(readFileSync(join(root, "src/static/ai-donations.json"), "utf8"));
+    const total = (c) => senators.reduce((sum, m) => sum + Math.max(0, m.employees[c] ?? 0), 0);
+    const rows = companies.map((c) => ({ c, v: total(c) })).sort((a, b) => b.v - a.v);
+    return {
+      title: INSIGHTS.find((i) => i.slug === "ai-donations-huang-hearing").title,
+      key: "Employee donations to the 23 senators, by company.",
+      rows: rows.map(({ c, v }) => ({ label: c, value: v, text: v < 1000 ? `$${int(v)}` : `$${int(Math.round(v / 1000))}K`, strong: c === "Anthropic" })),
+      source: "FEC",
+    };
+  },
   "trump-nvidia": () => {
     const { trump, congress } = JSON.parse(readFileSync(join(root, "src/static/nvidia-huang.json"), "utf8"));
     return {
