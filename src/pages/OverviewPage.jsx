@@ -58,13 +58,16 @@ function Headlines({ trades, asOf, stats }) {
   const allTimeLate = stats?.congressLate?.trades ? Math.round((stats.congressLate.late / stats.congressLate.trades) * 100) : null;
   const lags = recent.map((t) => t.days_to_file).filter((d) => d != null).sort((a, b) => a - b);
   const medianLag = lags.length ? lags[Math.floor(lags.length / 2)] : null;
+  // Two significant figures ($21M, $8.8M): the totals are sums of range midpoints, so a decimal would claim precision they
+  // lack, and the shorter note fits one line in a quarter-width cell.
+  const fmtMillions = (v) => (v >= 1e6 ? `$${Number((v / 1e6).toPrecision(2))}M` : fmtUSD(v));
   const fmtDay = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
   return (
     <KeyFigures
       context={`${fmtInt(recent.length)} stock trades by ${fmtInt(members)} members of Congress disclosed in the past 30 days, up to ${fmtDay(end)}.`}
       items={[
-        { label: "Buying or selling", value: <Link to="/insights/weekly-trading">{direction}</Link>, title: "Estimated from the midpoints of the disclosed amount ranges", note: `${fmtUSD(bought)} bought, ${fmtUSD(sold)} sold` },
+        { label: "Buying or selling", value: <Link to="/insights/weekly-trading">{direction}</Link>, title: "Estimated from the midpoints of the disclosed amount ranges", note: `${fmtMillions(bought)} bought, ${fmtMillions(sold)} sold` },
         top && top.buyers.size > 0 && {
           label: "Most bought stock",
           value: <Link to={`/ticker/${topTicker}`}>{topTicker}</Link>,
