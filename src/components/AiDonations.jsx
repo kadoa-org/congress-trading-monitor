@@ -6,7 +6,9 @@ import { ExtLink, fmtInt, Link } from "../ui";
 // Donations from employees and corporate PACs of seven AI companies to the 23 senators who questioned Jensen Huang
 // at the Senate Banking hearing on 3 December 2026. A frozen analysis; the data is built in the datasets repo
 // (services/custom/datasets/ai-donations).
-const STORY = "#D55E00", STORY_TEXT = "#B34700", OTHER = "#8a9196", MUTED = "#505a5f";
+const STORY = "#D55E00", STORY_TEXT = "#B34700", OTHER = "#8a9196";
+// The company chart colours where the money came from, the same for every company, so none is singled out (Okabe-Ito).
+const EMP = "#0072B2", PAC = "#E69F00";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const dayLong = (s) => `${+s.slice(8, 10)} ${MONTHS[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
 const usd = (v) => `$${fmtInt(Math.round(v))}`;
@@ -113,18 +115,17 @@ export default function AiDonations() {
             label: "Chart",
             content: (
               <>
-                <Key items={[["From employees", MUTED, false], ["From the company PAC", MUTED, true]]} />
+                <Key items={[["From employees", EMP, false], ["From the company's political action committee (PAC)", PAC, false]]} />
                 <Bars
                   scale={companyScale}
                   label={`Donations to the 23 senators by company. ${byCompany.map((r) => `${r.c} ${usd(r.emp + r.pac)}`).join(", ")}.`}
                   rows={byCompany.map((r) => ({
                     key: r.c,
                     name: r.c,
-                    focus: r.c === FOCUS,
                     value: short(r.emp + r.pac),
                     segments: [
-                      { label: "From employees", v: r.emp, color: r.c === FOCUS ? STORY : OTHER },
-                      { label: "From the company PAC", v: r.pac, color: r.c === FOCUS ? STORY : OTHER, light: true },
+                      { label: "From employees", v: r.emp, color: EMP },
+                      { label: "From the company PAC", v: r.pac, color: PAC },
                     ],
                   }))}
                 />
