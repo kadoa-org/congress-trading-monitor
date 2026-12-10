@@ -79,12 +79,14 @@ const BUILDERS = {
   },
   "ai-donations-huang-hearing": () => {
     const { companies, senators } = JSON.parse(readFileSync(join(root, "src/static/ai-donations.json"), "utf8"));
-    const total = (c) => senators.reduce((sum, m) => sum + Math.max(0, m.employees[c] ?? 0), 0);
+    // Net of refunds, as the page sums them.
+    const total = (c) => senators.reduce((sum, m) => sum + (m.employees[c] ?? 0), 0);
     const rows = companies.map((c) => ({ c, v: total(c) })).sort((a, b) => b.v - a.v);
     return {
       title: INSIGHTS.find((i) => i.slug === "ai-donations-huang-hearing").title,
       key: "Employee donations to the 23 senators, by company.",
-      rows: rows.map(({ c, v }) => ({ label: c, value: v, text: v < 1000 ? `$${int(v)}` : `$${int(Math.round(v / 1000))}K`, strong: c === "Anthropic" })),
+      // Every company in the page chart's employee blue: no company is singled out.
+      rows: rows.map(({ c, v }) => ({ label: c === "NVIDIA" ? "Nvidia" : c, value: v, text: v < 1000 ? `$${int(v)}` : `$${int(Math.round(v / 1000))}K`, colour: "#0072B2" })),
       source: "FEC",
     };
   },
