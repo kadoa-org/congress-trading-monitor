@@ -6,8 +6,7 @@ import { ExtLink, fmtInt, Link } from "../ui";
 // Donations from employees and corporate PACs of seven AI companies to the 23 senators who questioned Jensen Huang
 // at the Senate Banking hearing on 3 December 2026. A frozen analysis; the data is built in the datasets repo
 // (services/custom/datasets/ai-donations).
-const STORY = "#D55E00", STORY_TEXT = "#B34700", OTHER = "#8a9196";
-// The company chart colours where the money came from, the same for every company, so none is singled out (Okabe-Ito).
+// Both charts colour where the money came from, the same for every company and senator, so none is singled out (Okabe-Ito).
 const EMP = "#0072B2", PAC = "#E69F00";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const dayLong = (s) => `${+s.slice(8, 10)} ${MONTHS[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
@@ -27,7 +26,7 @@ function Bars({ rows, scale, label }) {
       {rows.map((r) => (
         <div key={r.key} style={{ margin: "0 0 12px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 16, lineHeight: 1.3 }}>
-            <span style={{ fontWeight: r.focus ? 700 : 400, color: r.focus ? STORY_TEXT : undefined }}>
+            <span>
               {r.senator ? <SenatorName s={r.senator} /> : r.name} {r.note && <span className="dk-hint">{r.note}</span>}
             </span>
             <span style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{r.value}</span>
@@ -77,17 +76,18 @@ export default function AiDonations() {
   const othersEmp = others.reduce((a, r) => a + r.emp, 0);
   const companyScale = Math.max(...byCompany.map((r) => r.emp + r.pac));
 
+  // Per senator, all seven companies together, split by source like the company chart. Net of refunds, floored at
+  // zero so a refund-only senator draws no bar.
   const perSenator = senators.map((s) => {
-    const a = Math.max(0, (s.employees[FOCUS] ?? 0) + (s.pac[FOCUS] ?? 0));
-    const o = Math.max(0, sum(s.employees) + sum(s.pac) - a);
-    return { ...s, a, o };
-  }).sort((x, y) => y.a + y.o - (x.a + x.o) || x.name.localeCompare(y.name));
-  const senatorScale = Math.max(...perSenator.map((s) => s.a + s.o));
-  const noFocus = perSenator.filter((s) => s.a === 0).map((s) => s.name);
+    const e = Math.max(0, sum(s.employees));
+    const p = Math.max(0, sum(s.pac));
+    return { ...s, e, p, t: e + p };
+  }).sort((x, y) => y.t - x.t || x.name.localeCompare(y.name));
+  const senatorScale = Math.max(...perSenator.map((s) => s.t));
 
   const [sort, setSort] = useState({ key: "total", dir: "desc" });
   const tableRows = [...perSenator].sort((x, y) => {
-    const v = (r) => (sort.key === "name" ? r.name : sort.key === "a" ? r.a : r.a + r.o);
+    const v = (r) => (sort.key === "name" ? r.name : sort.key === "e" ? r.e : sort.key === "p" ? r.p : r.t);
     const d = sort.key === "name" ? v(x).localeCompare(v(y)) : v(x) - v(y);
     return sort.dir === "asc" ? d : -d;
   });
@@ -156,26 +156,26 @@ export default function AiDonations() {
       <ChartCard
         id="ai-donations-senator"
         title="Donations from the seven AI companies, by senator"
-        description={`Employees and PACs combined. ${noFocus.length} senators got nothing from ${FOCUS} employees or its PAC.`}
+        description="From the seven companies' employees and PACs, net of refunds."
         date={period}
         tabs={[
           {
             label: "Chart",
             content: (
               <>
-                <Key items={[[FOCUS, STORY, false], ["Google, Microsoft, Meta, OpenAI, Nvidia, xAI", OTHER, false]]} />
+                <Key items={[["From employees", EMP, false], ["From company PACs", PAC, false]]} />
                 <Bars
                   scale={senatorScale}
-                  label={`AI company donations by senator, largest first: ${perSenator.slice(0, 5).map((s) => `${s.name} ${usd(s.a + s.o)}`).join(", ")}.`}
+                  label={`AI company donations by senator, largest first: ${perSenator.slice(0, 5).map((s) => `${s.name} ${usd(s.t)}`).join(", ")}.`}
                   rows={perSenator.map((s) => ({
                     key: s.name,
                     name: s.name,
                     note: `${s.party}-${s.state}`,
                     senator: s,
-                    value: short(s.a + s.o),
+                    value: short(s.t),
                     segments: [
-                      { label: FOCUS, v: s.a, color: STORY },
-                      { label: "Other six companies", v: s.o, color: OTHER },
+                      { label: "From employees", v: s.e, color: EMP },
+                      { label: "From company PACs", v: s.p, color: PAC },
                     ],
                   }))}
                 />
@@ -194,8 +194,9 @@ export default function AiDonations() {
                 onSort={onSort}
                 columns={[
                   { key: "name", header: "Senator", sortable: true, render: (r) => <><SenatorName s={r} /> <span className="dk-hint">{r.party}-{r.state}</span></> },
-                  { key: "a", header: FOCUS, align: "right", sortable: true, render: (r) => usd(r.a) },
-                  { key: "total", header: "All seven", align: "right", sortable: true, render: (r) => usd(r.a + r.o) },
+                  { key: "e", header: "Employees", align: "right", sortable: true, render: (r) => usd(r.e) },
+                  { key: "p", header: "PACs", align: "right", sortable: true, render: (r) => usd(r.p) },
+                  { key: "total", header: "Total", align: "right", sortable: true, render: (r) => usd(r.t) },
                 ]}
               />
             ),
