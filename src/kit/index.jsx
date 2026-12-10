@@ -225,8 +225,7 @@ export function SiteFooter({ current, dataset = current }) {
       <div className="dk-container dk-footer-inner">
         <h2 className="dk-footer-heading">Open datasets</h2>
         <nav aria-label="Open datasets">
-          {/* In columns (govuk-footer__list--columns-3): four on desktop, two on
-              a phone, so the list grows sideways instead of down. */}
+          {/* In columns: four on desktop, two on a phone, so the list grows sideways instead of down. */}
           <ul className="dk-footer-links">
             {sites.map(([key, href, label]) => (
               <li key={key}>
@@ -235,18 +234,25 @@ export function SiteFooter({ current, dataset = current }) {
             ))}
           </ul>
         </nav>
-        {/* Kadoa leads the line: the data here is already free, so the offer is everything else, built to order. */}
-        <p className="dk-footer-meta">
-          Built by <a href="https://www.kadoa.com/">Kadoa</a>, the web data layer for finance{"\u00a0"}·{" "}
-          <a href={`https://www.kadoa.com/contact/sales?${new URLSearchParams({ ref: "sample", cta: "microsite-footer", ...(dataset ? { dataset } : {}) })}`}>Get a custom web dataset</a>
-          {"\u00a0"}· <a href="https://www.kadoa.com/datasets">All open datasets</a>
-        </p>
+        {/* Who runs the sites, then the utility links: on wide screens the owner sits left and the links right. */}
+        <div className="dk-footer-meta">
+          <p>Built by <a href="https://www.kadoa.com/">Kadoa</a>, the web data layer for finance</p>
+          <nav aria-label="Kadoa">
+            <ul>
+              <li><a href="https://www.kadoa.com/datasets">All open datasets</a></li>
+              <li>
+                <a href={`https://www.kadoa.com/contact/sales?${new URLSearchParams({ ref: "sample", cta: "microsite-footer", ...(dataset ? { dataset } : {}) })}`}>Get a custom web dataset</a>
+              </li>
+              <li><a href="https://www.linkedin.com/company/kadoa">LinkedIn</a></li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </footer>
   );
 }
 
-// Related content at the end of an insight page, as GOV.UK's related navigation does it: one block under a blue rule,
+// Related content at the end of an insight page: one block under a blue rule,
 // a heading per group and plain links in the link colour, with an optional last link to everything in the group.
 // groups: [{ title, links: [{ href, label, meta?, internal? }], more?: { href, label, internal? } }]; groups without
 // links are left out. Internal links render with LinkComponent, passing the address as `linkProp` ("href" or "to").

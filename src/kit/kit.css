@@ -92,7 +92,9 @@
 .dk-footer-links li { margin-bottom: 15px; break-inside: avoid; }
 .dk-footer-links a { color: var(--dk-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .dk-footer-links a:hover { text-decoration-thickness: 3px; }
-.dk-footer-meta { margin: 25px 0 0; padding-top: 20px; border-top: 1px solid var(--dk-faint); color: var(--dk-muted); font-size: var(--dk-fs-s); line-height: 1.6; }
+.dk-footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 30px; margin: 25px 0 0; padding-top: 20px; border-top: 1px solid var(--dk-faint); color: var(--dk-muted); font-size: var(--dk-fs-s); line-height: 1.6; }
+.dk-footer-meta ul { display: flex; flex-wrap: wrap; gap: 6px 24px; list-style: none; margin: 0; padding: 0; }
+.dk-footer-meta p { margin: 0; }
 .dk-footer-meta a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .dk-footer-meta a:hover { color: var(--dk-ink); text-decoration-thickness: 2px; }
 .dk-footer a:focus-visible { outline: 3px solid var(--dk-focus); outline-offset: 2px; }
@@ -183,7 +185,7 @@
 .dk-btn:focus-visible { outline: 3px solid var(--dk-focus); outline-offset: 0; }
 
 /* Hard overrides: host apps often route through a Link component that carries
-   legacy link styling (govuk-link et al). Kit chrome owns its own look, and
+   legacy link styling. Kit chrome owns its own look, and
    focus feedback is :focus-visible only — no sticky highlight after click. */
 .dk-nav a, .dk-nav a:visited { color: var(--dk-ink) !important; text-decoration: none !important; }
 .dk-nav a:focus { background: none !important; box-shadow: none !important; outline: none !important; color: var(--dk-ink) !important; }
@@ -271,7 +273,7 @@
 @media (max-width: 640px) { .dk-table .dk-row__toggle { width: 22px; padding-left: 0; padding-right: 2px; } .dk-row__toggle-btn { padding: 2px; } }
 @media (max-width: 640px) { .dk-table th, .dk-table .dk-th-btn { white-space: normal; text-align: inherit; } }
 
-/* Related content (RelatedContent) at the end of an insight page: GOV.UK's related navigation. */
+/* Related content (RelatedContent) at the end of an insight page. */
 .dk-related { margin: 60px 0 0; padding-top: 15px; border-top: 2px solid var(--dk-link); max-width: 640px; }
 .dk-related-heading { margin: 0 0 20px; font: 700 var(--dk-fs-l)/1.25 var(--dk-font); color: var(--dk-ink); }
 .dk-related-group + .dk-related-group { margin-top: 25px; }
