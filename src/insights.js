@@ -10,7 +10,7 @@ export const INSIGHTS = [
     published: "2026-12-08",
     format: "research",
     title: "AI company donations to the senators who questioned Jensen Huang",
-    summary: "Anthropic employees gave $578,600 to 13 of the 23 senators, more than employees of Google, Microsoft, Meta, OpenAI, Nvidia and xAI combined.",
+    summary: "Employees and PACs of seven AI companies gave $1.19 million to 22 of the 23 senators before the hearing. Anthropic employees gave the most, $578,600.",
     seoTitle: "AI Company Donations to the Senators at Jensen Huang's Hearing",
     seoDescription: "FEC donations from employees and PACs of Anthropic, OpenAI, Nvidia, Google, Meta, Microsoft and xAI to the 23 senators who questioned Jensen Huang on 3 December 2026.",
   },
