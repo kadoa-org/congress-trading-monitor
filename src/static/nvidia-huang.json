@@ -1,5 +1,5 @@
 {
- "built": "2026-11-24",
+ "built": "2026-12-10",
  "sources": {
   "annual": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/69AEAA9D7455ACD585258E27002DDEE1/$FILE/Donald-J-Trump-2026-278ANNUAL.pdf"
  },
@@ -1919,10 +1919,58 @@
   },
   {
    "date": "2026-11-23",
-   "close": 166.61
+   "close": 165.05
+  },
+  {
+   "date": "2026-11-24",
+   "close": 155.38
+  },
+  {
+   "date": "2026-11-25",
+   "close": 149.3
+  },
+  {
+   "date": "2026-11-27",
+   "close": 150.49
+  },
+  {
+   "date": "2026-11-30",
+   "close": 152.55
+  },
+  {
+   "date": "2026-12-01",
+   "close": 156.67
+  },
+  {
+   "date": "2026-12-02",
+   "close": 151.72
+  },
+  {
+   "date": "2026-12-03",
+   "close": 150.57
+  },
+  {
+   "date": "2026-12-04",
+   "close": 138.81
+  },
+  {
+   "date": "2026-12-07",
+   "close": 130.87
+  },
+  {
+   "date": "2026-12-08",
+   "close": 129.86
+  },
+  {
+   "date": "2026-12-09",
+   "close": 132.82
+  },
+  {
+   "date": "2026-12-10",
+   "close": 129.02
   }
  ],
- "live": false,
+ "live": true,
  "points": {
   "yearEnd": {
    "date": "2025-12-31",
@@ -1938,11 +1986,11 @@
   },
   "reinstated": {
    "date": "2026-11-23",
-   "close": 166.61
+   "close": 165.05
   },
   "latest": {
-   "date": "2026-11-23",
-   "close": 166.61
+   "date": "2026-12-10",
+   "close": 129.02
   }
  },
  "trump": {
@@ -1997,8 +2045,8 @@
    "high": 310997.31903485255
   },
   "gain": {
-   "low": 2753352.748310993,
-   "high": 12775769.865951747
+   "low": 2648795.0490080435,
+   "high": 12290614.048257377
   },
   "trades": [
    {
@@ -2409,12 +2457,12 @@
     "party": "R",
     "state": "PA",
     "chamber": "house",
-    "trades": 9,
+    "trades": 10,
     "buys": 0,
-    "sells": 9,
-    "low": 258009,
-    "high": 620000,
-    "last": "2026-09-25"
+    "sells": 10,
+    "low": 259010,
+    "high": 635000,
+    "last": "2026-10-27"
    },
    {
     "member": "M001136",
@@ -2585,6 +2633,20 @@
     "last": "2025-03-27"
    },
    {
+    "member": "M001239",
+    "id": "house_john_mcguire",
+    "name": "John McGuire",
+    "party": "R",
+    "state": "VA",
+    "chamber": "house",
+    "trades": 4,
+    "buys": 3,
+    "sells": 1,
+    "low": 4004,
+    "high": 60000,
+    "last": "2026-11-12"
+   },
+   {
     "member": "R000619",
     "id": "house_michael_rulli",
     "name": "Michael Rulli",
@@ -2669,20 +2731,6 @@
     "last": "2026-03-24"
    },
    {
-    "member": "M001239",
-    "id": "house_john_mcguire",
-    "name": "John McGuire",
-    "party": "R",
-    "state": "VA",
-    "chamber": "house",
-    "trades": 3,
-    "buys": 3,
-    "sells": 0,
-    "low": 3003,
-    "high": 45000,
-    "last": "2026-08-18"
-   },
-   {
     "member": "B001319",
     "id": "senate_katie_britt",
     "name": "Katie Britt",
@@ -2697,6 +2745,34 @@
     "last": "2025-11-07"
    },
    {
+    "member": "S000168",
+    "id": "house_mariaelvira_salazar",
+    "name": "Maria Elvira Salazar",
+    "party": "R",
+    "state": "FL",
+    "chamber": "house",
+    "trades": 3,
+    "buys": 3,
+    "sells": 0,
+    "low": 3003,
+    "high": 45000,
+    "last": "2026-11-30"
+   },
+   {
+    "member": "P000603",
+    "id": "senate_rand_paul",
+    "name": "Rand Paul",
+    "party": "R",
+    "state": "KY",
+    "chamber": "senate",
+    "trades": 3,
+    "buys": 3,
+    "sells": 0,
+    "low": 3003,
+    "high": 45000,
+    "last": "2026-11-09"
+   },
+   {
     "member": "E000296",
     "id": "house_dwight_evans",
     "name": "Dwight Evans",
@@ -2709,6 +2785,20 @@
     "low": 2002,
     "high": 30000,
     "last": "2025-11-21"
+   },
+   {
+    "member": "H001096",
+    "id": "house_harriet_hageman",
+    "name": "Harriet Hageman",
+    "party": "R",
+    "state": "WY",
+    "chamber": "house",
+    "trades": 2,
+    "buys": 1,
+    "sells": 1,
+    "low": 2002,
+    "high": 30000,
+    "last": "2026-10-14"
    },
    {
     "member": "S001224",
@@ -2793,20 +2883,6 @@
     "low": 1001,
     "high": 15000,
     "last": "2025-01-31"
-   },
-   {
-    "member": "S000168",
-    "id": "house_mariaelvira_salazar",
-    "name": "Maria Elvira Salazar",
-    "party": "R",
-    "state": "FL",
-    "chamber": "house",
-    "trades": 1,
-    "buys": 1,
-    "sells": 0,
-    "low": 1001,
-    "high": 15000,
-    "last": "2026-10-23"
    },
    {
     "member": "V000139",
@@ -4167,6 +4243,14 @@
     "member": "M001204"
    },
    {
+    "date": "2026-04-29",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "H001096"
+   },
+   {
     "date": "2026-05-01",
     "type": "Sale",
     "label": "$1,001 - $15,000",
@@ -4351,6 +4435,14 @@
     "member": "K000389"
    },
    {
+    "date": "2026-10-14",
+    "type": "Sale (Partial)",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "H001096"
+   },
+   {
     "date": "2026-10-20",
     "type": "Sale (Partial)",
     "label": "$1,001 - $15,000",
@@ -4367,15 +4459,71 @@
     "member": "S000168"
    },
    {
+    "date": "2026-10-27",
+    "type": "Sale (Partial)",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "M001204"
+   },
+   {
     "date": "2026-10-28",
     "type": "Sale (Partial)",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
     "member": "R000619"
+   },
+   {
+    "date": "2026-11-05",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "P000603"
+   },
+   {
+    "date": "2026-11-07",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "P000603"
+   },
+   {
+    "date": "2026-11-09",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "P000603"
+   },
+   {
+    "date": "2026-11-10",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "S000168"
+   },
+   {
+    "date": "2026-11-12",
+    "type": "Sale (Partial)",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "M001239"
+   },
+   {
+    "date": "2026-11-30",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "S000168"
    }
   ],
-  "lastFiled": "2026-11-20",
-  "lastTrade": "2026-10-28"
+  "lastFiled": "2026-12-08",
+  "lastTrade": "2026-11-30"
  }
 }

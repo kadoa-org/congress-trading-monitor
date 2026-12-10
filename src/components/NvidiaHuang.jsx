@@ -117,18 +117,20 @@ export default function NvidiaHuang() {
   const { points, trump, congress, prices, live } = data;
   const { yearEnd, beforeResign, low, reinstated } = points;
   const latest = reinstated;
+  // The last close shown: the reinstatement figures stay fixed while the charts and the reporting window run to it.
+  const last = prices.at(-1);
   const out = { from: "2026-11-11", to: "2026-11-23", label: "Huang out" };
   const net = (s) => s * (beforeResign.close - latest.close);
   const lastTrump = trump.trades.at(-1);
   // The autumn high before the resignation, so the fall from 11 November is not read as the whole fall.
   const peak = prices.filter((p) => p.date >= "2026-09-01" && p.date <= beforeResign.date).reduce((a, b) => (b.close > a.close ? b : a));
-  const latestNote = live ? ` The ${dayLong(latest.date)} price is from during trading.` : "";
+  const latestNote = live ? ` The ${dayLong(last.date)} price is from during trading.` : "";
   const shares = (v) => fmtInt(Math.round(v / 1000) * 1000);
   // One row per member, the largest totals (top of the value ranges) first.
   const timelineRows = congress.members.map((r) => ({ key: r.member, name: r.name, note: party(r), href: `/filer/${encodeURIComponent(r.id)}`, trades: congress.trades.filter((t) => t.member === r.member) }));
   // Members have up to 45 days to report a trade, so the last 45 days are not complete.
-  const reportedBy = new Date(Date.parse(latest.date) - 45 * 864e5).toISOString().slice(0, 10);
-  const pending = { from: reportedBy, to: latest.date, label: "May not be reported yet", hatch: true };
+  const reportedBy = new Date(Date.parse(last.date) - 45 * 864e5).toISOString().slice(0, 10);
+  const pending = { from: reportedBy, to: last.date, label: "May not be reported yet", hatch: true };
   return (
     <>
       <h1 className="dk-h1">Who in Washington owns and trades Nvidia stock</h1>
@@ -153,7 +155,7 @@ export default function NvidiaHuang() {
         title="Members of Congress who traded Nvidia stock since January 2025"
         description={`${congress.trades.length} trades by ${congress.members.length} members, largest totals first. The latest disclosed trade is from ${dayLong(congress.lastTrade)}. Periodic transaction reports only.`}
         tabs={[
-          { label: "Chart", content: <><TimelineKey spans={[out, pending]} /><MemberTimeline rows={timelineRows} from={congress.since} to={latest.date} spans={[out, pending]} label={`Nvidia trades by members of Congress since January 2025, one row per member: ${timelineRows.slice(0, 3).map((r) => r.name).join(", ")} and others.`} /></> },
+          { label: "Chart", content: <><TimelineKey spans={[out, pending]} /><MemberTimeline rows={timelineRows} from={congress.since} to={last.date} spans={[out, pending]} label={`Nvidia trades by members of Congress since January 2025, one row per member: ${timelineRows.slice(0, 3).map((r) => r.name).join(", ")} and others.`} /></> },
           {
             label: "Tabular data",
             short: "Tabular",

@@ -19,9 +19,9 @@ export const INSIGHTS = [
     published: "2026-11-24",
     format: "research",
     title: "Who in Washington owns and trades Nvidia stock",
-    summary: "Trump held $12.5 million to $58 million of Nvidia at the end of last year and traded it 43 times since. 37 members of Congress traded it too.",
+    summary: "Trump held $12.5 million to $58 million of Nvidia at the end of last year and traded it 43 times since. 39 members of Congress traded it too.",
     seoTitle: "Who in Washington Owns and Trades Nvidia Stock",
-    seoDescription: "Trump's Nvidia stock and 43 trades this year, and the 37 members of Congress who traded NVDA, around Jensen Huang's resignation and reinstatement.",
+    seoDescription: "Trump's Nvidia stock and 43 trades this year, and the 39 members of Congress who traded NVDA, around Jensen Huang's resignation and reinstatement.",
   },
   {
     slug: "congress-generations",
