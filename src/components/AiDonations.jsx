@@ -72,9 +72,10 @@ export default function AiDonations() {
     reached: senators.filter((s) => (s.employees[c] ?? 0) > 0).length,
   })).sort((a, b) => b.emp + b.pac - (a.emp + a.pac));
   const focus = byCompany.find((r) => r.c === FOCUS);
-  const others = byCompany.filter((r) => r.c !== FOCUS);
-  const othersEmp = others.reduce((a, r) => a + r.emp, 0);
   const companyScale = Math.max(...byCompany.map((r) => r.emp + r.pac));
+  const allEmp = byCompany.reduce((a, r) => a + r.emp, 0);
+  const allPac = byCompany.reduce((a, r) => a + r.pac, 0);
+  const reachedAny = senators.filter((s) => sum(s.employees) + sum(s.pac) > 0).length;
 
   // Per senator, all seven companies together, split by source like the company chart. Net of refunds, floored at
   // zero so a refund-only senator draws no bar.
@@ -98,11 +99,14 @@ export default function AiDonations() {
     <>
       <h1 className="dk-h1">AI company donations to the senators who questioned Jensen Huang</h1>
       <p className="govuk-body-l">
-        Employees of {FOCUS} gave {usd(focus.emp)} to {focus.reached} of the 23 senators who questioned Nvidia&apos;s chief executive at the{" "}
-        <ExtLink href={HEARING}>Senate Banking hearing</ExtLink> on 3 December. That is more than employees of the other six AI companies gave them combined: {usd(othersEmp)}.
+        Employees and PACs of seven AI companies gave {usd(allEmp + allPac)} to {reachedAny} of the 23 senators who questioned
+        Nvidia&apos;s chief executive at the <ExtLink href={HEARING}>Senate Banking hearing</ExtLink> on 3 December: {usd(allEmp)} from employees and{" "}
+        {usd(allPac)} from company PACs. The count runs to {dayLong(data.to)}, before the hearing.
       </p>
       <p className="govuk-body-l">
-        The money came from {data.distinctDonors[FOCUS]} people who list {FOCUS} as their employer, not from the company. {FOCUS}&apos;s PAC gave {usd(focus.pac)}; the PACs of Microsoft and Google gave more.
+        Employees of {FOCUS} gave the most, {usd(focus.emp)} from {data.distinctDonors[FOCUS]} people, more than the other six
+        companies&apos; employees combined. Employee donations are personal; they count here because the donor listed the company as
+        their employer.
       </p>
 
       <ChartCard
