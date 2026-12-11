@@ -137,7 +137,7 @@ export default function NvidiaHuang() {
         Every disclosed Nvidia stock trade by Trump and {congress.members.length} members of Congress, around Jensen Huang&apos;s resignation and reinstatement.
       </p>
       <p className="govuk-body-l">
-        Nvidia fell {Math.abs(pct(peak.close, low.close))}% from its {new Date(peak.date).toLocaleString("en-GB", { month: "long", timeZone: "UTC" })} high to 20 November, through Huang&apos;s resignation and quarterly results. It rose {pct(low.close, latest.close)}% on {dayLong(latest.date)}, when the board reinstated him, citing input from senior levels of the US government.
+        Nvidia fell {Math.abs(pct(peak.close, low.close))}% from its {new Date(peak.date).toLocaleString("en-GB", { month: "long", timeZone: "UTC" })} high to 20 November, through Huang&apos;s resignation and quarterly results. It rose {pct(low.close, latest.close)}% on {dayLong(latest.date)}, when the board reinstated him.
       </p>
       <ChartCard
         id="trump-title"
