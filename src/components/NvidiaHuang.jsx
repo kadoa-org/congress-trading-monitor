@@ -109,8 +109,7 @@ const Key = ({ spans = [] }) => (
   </div>
 );
 
-// Sources for the board's and Trump's statements on the reinstatement.
-const REINSTATED = "https://www.nbcnews.com/politics/trump-administration/trump-nvidia-board-reinstates-jensen-huang-rcna610882";
+// Source for how Trump's accounts are managed.
 const MANAGED = "https://wtop.com/business-finance/2026/05/trump-discloses-thousands-of-stock-trades-some-in-companies-directly-influenced-by-his-policies/";
 
 export default function NvidiaHuang() {
@@ -138,7 +137,7 @@ export default function NvidiaHuang() {
         Every disclosed Nvidia stock trade by Trump and {congress.members.length} members of Congress, around Jensen Huang&apos;s resignation and reinstatement.
       </p>
       <p className="govuk-body-l">
-        Nvidia fell {Math.abs(pct(peak.close, low.close))}% from its {new Date(peak.date).toLocaleString("en-GB", { month: "long", timeZone: "UTC" })} high to 20 November, through Huang&apos;s resignation and quarterly results. It rose {pct(low.close, latest.close)}% on {dayLong(latest.date)}, when the board reinstated him, citing input from senior levels of the US government (<ExtLink href={REINSTATED}>NBC News</ExtLink>).
+        Nvidia fell {Math.abs(pct(peak.close, low.close))}% from its {new Date(peak.date).toLocaleString("en-GB", { month: "long", timeZone: "UTC" })} high to 20 November, through Huang&apos;s resignation and quarterly results. It rose {pct(low.close, latest.close)}% on {dayLong(latest.date)}, when the board reinstated him, citing input from senior levels of the US government.
       </p>
       <ChartCard
         id="trump-title"
