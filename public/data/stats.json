@@ -1,7 +1,7 @@
 {
   "totalTrades": 81023,
   "totalFilers": 458,
-  "totalFilings": 56847,
+  "totalFilings": 56852,
   "totalParsedFilings": 7255,
   "lateFilings": 22148,
   "congressLate": {
@@ -63,5 +63,5 @@
       }
     ]
   },
-  "generatedAt": "2026-12-13T09:04:40.387Z"
+  "generatedAt": "2026-12-14T16:35:42.423Z"
 }
