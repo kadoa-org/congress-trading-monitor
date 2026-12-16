@@ -19,6 +19,15 @@ const TRUMP = "#0072B2", CONGRESS = "#505a5f";
 
 // One builder per insight without a custom image, returning the spec for its h1 and key numbers.
 const BUILDERS = {
+  "congress-demographics": () => ({
+    title: "How closely does Congress reflect America?",
+    key: "Share reporting no religious affiliation, 119th Congress.",
+    rows: [
+      { label: "US adults", value: 28, text: "28%", strong: true },
+      { label: "Congress", value: 0.6, text: "0.6%" },
+    ],
+    source: "Pew Research Center, Faith on the Hill",
+  }),
   "weekly-trading": () => {
     const flows = load("flows.json");
     const buys = flows.reduce((s, r) => s + r.buys, 0), sells = flows.reduce((s, r) => s + r.sells, 0), net = buys - sells;

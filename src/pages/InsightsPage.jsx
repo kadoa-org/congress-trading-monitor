@@ -9,7 +9,7 @@ export default function InsightsPage() {
       <main className="govuk-main-wrapper" id="main-content">
         <div className="max-w-3xl">
           <h1 className="dk-h1">Insights</h1>
-          <p className="govuk-body-l">Trends across every disclosed trade by members of Congress. Each one has its own page to link to.</p>
+          <p className="govuk-body-l">Who serves in Congress, what they own and how they trade.</p>
         </div>
         <ul className="insight-cards">
           {INSIGHTS.map((i) => (

@@ -1,3 +1,4 @@
+import Demographics from "../components/Demographics";
 import React, { useMemo, useState } from "react";
 import CommitteeTrades from "../components/CommitteeTrades";
 import CongressGenerations from "../components/CongressGenerations";
@@ -124,6 +125,7 @@ export default function InsightPage({ slug, data }) {
   return (
     <div className="dk-container">
       <main className="govuk-main-wrapper" id="main-content">
+        {insight.slug === "congress-demographics" && <Demographics />}
         {insight.slug === "weekly-trading" && flows.length > 0 && <WeeklyTrading flows={flows} />}
         {insight.slug === "committee-trades" && <CommitteeTrades />}
         {insight.slug === "trump-trades" && <TrumpTrades />}

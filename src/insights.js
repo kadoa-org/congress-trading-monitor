@@ -6,6 +6,15 @@
 // hub shows it as a badge and filter.
 export const INSIGHTS = [
   {
+    slug: "congress-demographics",
+    published: "2026-12-16",
+    format: "chart",
+    title: "How closely does Congress reflect America?",
+    summary: "28% of US adults reported no religious affiliation. Just three members of the 119th Congress said the same.",
+    seoTitle: "How the 119th US Congress Compares With America by Party",
+    seoDescription: "Compare Democrats and Republicans in the House and Senate with the US public by religion, race, ethnicity and gender in January 2025.",
+  },
+  {
     slug: "ai-donations-huang-hearing",
     published: "2026-12-08",
     format: "research",
@@ -76,6 +85,6 @@ export const insightBySlug = (slug) => INSIGHTS.find((i) => i.slug === slug);
 // insight when one ships, or set it to null to take the banner down. The text is written for the banner: about 50
 // characters with the number first, so it fits a phone in one or two lines.
 export const ANNOUNCED = {
-  slug: "ai-donations-huang-hearing",
-  text: "AI company donations to the senators at Huang's hearing",
+  slug: "congress-demographics",
+  text: "How closely does Congress reflect America?",
 };
