@@ -80,3 +80,13 @@ export function values(row, [d, r], chamber = false) {
 }
 // Pew reports small public shares as below 1% (null).
 export const pct = (n) => n === null ? "<1%" : Number(n.toFixed(1)) + "%";
+
+// Binary categories have equal and opposite gaps. Count each pair once.
+export const representationGaps = groups.flatMap(({ rows, seats, base }) =>
+    rows.filter(([, us], index) => us != null && (rows.length !== 2 || index === 0))
+      .map(row => {
+        const [us, , ...parties] = values(row, seats);
+        const largest = Math.max(...parties.map(party => Math.abs(party.percent - us.percent)));
+        return { title: row[0], base, us, parties, largest };
+      })
+  ).sort((a, b) => b.largest - a.largest).slice(0, 5);

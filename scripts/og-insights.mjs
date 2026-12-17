@@ -1,6 +1,7 @@
 // Link previews for the insight pages, from the same data the pages read, with the shared layout in og-insight.mjs.
 // An insight that sets its own ogImage in src/insights.js keeps it and is skipped; every other insight gets
 // public/og/<slug>.png from the template, which the prerender points og:image at. Run with bun (it reads the .jsx).
+import { renderDemographics } from "./og-demographics.mjs";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { GROUPS, perMillion } from "../src/components/LobbyingScatter.jsx";
@@ -19,15 +20,6 @@ const TRUMP = "#0072B2", CONGRESS = "#505a5f";
 
 // One builder per insight without a custom image, returning the spec for its h1 and key numbers.
 const BUILDERS = {
-  "congress-demographics": () => ({
-    title: INSIGHTS.find(i => i.slug === "congress-demographics").title,
-    key: "Share reporting no religious affiliation, 119th Congress.",
-    rows: [
-      { label: "US adults", value: 28, text: "28%", strong: true },
-      { label: "Congress", value: 0.6, text: "0.6%" },
-    ],
-    source: "Pew Research Center, Faith on the Hill",
-  }),
   "weekly-trading": () => {
     const flows = load("flows.json");
     const buys = flows.reduce((s, r) => s + r.buys, 0), sells = flows.reduce((s, r) => s + r.sells, 0), net = buys - sells;
@@ -130,3 +122,4 @@ const images = INSIGHTS.filter((i) => !i.ogImage).map((i) => {
   return { out: join(root, "public/og", `${i.slug}.png`), thumb: join(root, "public/og/thumbs", `${i.slug}.png`), ...BUILDERS[i.slug]() };
 });
 renderOgImages({ name: "Congress Trading Monitor", icon: "🏛️", url: "kadoa.com/congress" }, images);
+renderDemographics();

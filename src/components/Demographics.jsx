@@ -2,7 +2,7 @@ import { INSIGHTS } from "../insights";
 import ChamberComparison from "./ChamberComparison";
 import { ChartCard } from "../kit";
 import { ExtLink } from "../ui";
-import { groups, pct, values, raceByChamber } from "../static/demographics";
+import { groups, pct, values, raceByChamber, representationGaps } from "../static/demographics";
 import "./demographics.css";
 
 function Comparison({ counts = false, chamber = false }) {
@@ -31,15 +31,6 @@ function Comparison({ counts = false, chamber = false }) {
 }
 
 function RepresentationGaps() {
-  // Binary categories have equal and opposite gaps. Count each pair once.
-  const comparisons = groups.flatMap(({ rows, seats, base }) =>
-    rows.filter(([, us], index) => us != null && (rows.length !== 2 || index === 0))
-      .map(row => {
-        const [us, , ...parties] = values(row, seats);
-        const largest = Math.max(...parties.map(party => Math.abs(party.percent - us.percent)));
-        return { title: row[0], base, us, parties, largest };
-      })
-  ).sort((a, b) => b.largest - a.largest).slice(0, 5);
   const position = gap => 50 + gap / 80 * 100;
   return <ChartCard id="representation-gaps" title="Where were the biggest gaps?"
     footer={<p>Sources: <ExtLink href={groups[0].href}>Pew Research Center</ExtLink>, <ExtLink href="https://github.com/unitedstates/congress-legislators">Congress Legislators</ExtLink> and the <ExtLink href={groups[3].href}>US Census Bureau</ExtLink>.</p>}>
@@ -50,7 +41,7 @@ function RepresentationGaps() {
           {tick > 0 ? "+" + tick : String(tick).replace("-", "−")}
         </span>)}</div>
       </div>
-      {comparisons.map(({ title, base, us, parties }) => {
+      {representationGaps.map(({ title, base, us, parties }) => {
         return <section key={title}>
           <h3>{title} <span>{pct(us.percent)} of {base}</span></h3>
           {parties.map(({ label, percent }) => {
