@@ -7,8 +7,8 @@
 export const INSIGHTS = [
   {
     slug: "congress-demographics",
-    ogImage: "og/congress-demographics.png?v=2",
-    ogImageAlt: "The five largest gaps between either party in the 119th Congress and the US public. Women were 36.2 percentage points below their US share among Republicans and 9 points below among Democrats.",
+    ogImage: "og/congress-demographics.png?v=3",
+    ogImageAlt: "The three largest gaps from the US public in January 2025, in percentage points for Democrats and Republicans respectively. Women −9.0 and −36.2, non-Hispanic White members −2.7 and +33.9, Protestants +2.4 and +28.1.",
     published: "2026-12-16",
     format: "chart",
     title: "How closely does Congress reflect the US population?",
