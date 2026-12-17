@@ -122,4 +122,6 @@ assert.deepEqual([totals.D.length, totals.R.length], groups[1].seats);
 const averages = [totals.D, totals.R].map(rows => rows[0].map((_, i) =>
   Math.round(10 * rows.reduce((n, row) => n + row[i], 0) / rows.length) / 10));
 assert.equal(averages[0].length, groups.slice(1).flatMap(group => group.rows).length);
-await writeFile(new URL("../src/static/district-demographics.json", import.meta.url), JSON.stringify({ areas, us: shares(""), averages }) + "\n");
+await writeFile(new URL("../src/static/district-demographics.json", import.meta.url), JSON.stringify(areas) + "\n");
+const overview = { states: areas.map(s => [s.code, s.name]), us: shares(""), averages };
+await writeFile(new URL("../src/static/district-overview.json", import.meta.url), JSON.stringify(overview) + "\n");

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import DistrictComparison from "./DistrictComparison";
 import { INSIGHTS } from "../insights";
 import ChamberComparison from "./ChamberComparison";
@@ -63,13 +64,14 @@ function RepresentationGaps() {
 }
 
 export default function Demographics() {
+  const [metric, setMetric] = useState("Women");
   const article = INSIGHTS.find(i => i.slug === "congress-demographics");
   return <>
     <h1 className="dk-h1">{article.title}</h1>
     <p className="govuk-body-l">{article.summary}</p>
     <ChartCard id="demographics" title="119th Congress, January 2025" mobileSelect="View demographic data"
       tabs={[
-        {label: "Charts", content: <ChamberComparison />},
+        {label: "Charts", content: <ChamberComparison onCompare={setMetric} />},
         {label: "By party", content: <Comparison />},
         {label: "By chamber", content: <Comparison chamber />},
         {label: "Member counts", content: <Comparison counts />},
@@ -77,12 +79,13 @@ export default function Demographics() {
       footer={<p>Source: Pew Research Center on {groups.slice(0, 3).map(({ name, href }, i) =>
         <span key={name}>{i === 1 ? ", " : i === 2 ? " and " : ""}<ExtLink href={href}>{name.toLowerCase()}</ExtLink></span>)}. Age data from <ExtLink href="https://github.com/unitedstates/congress-legislators">Congress Legislators</ExtLink> and the <ExtLink href={groups[3].href}>US Census Bureau</ExtLink>. The overview groups smaller faiths, including some Christian denominations, under “Other affiliations.”</p>}
     />
+    <DistrictComparison metric={metric} onMetric={setMetric} />
     <RepresentationGaps />
-    <DistrictComparison />
     <section className="insight-about">
       <h2>About the data</h2>
       <ul>
         <li>We compare 533 voting members on January 3, 2025, with the US public, including nonvoters. Individual districts and party electorates can differ.</li>
+        <li>For each party, we averaged the population shares in each occupied House district and each senator’s state. Each seat has equal weight, so a resident can count more than once. We used the <ExtLink href="https://www.census.gov/programs-surveys/acs/geography-acs/geography-boundaries-by-year/2024.html">2024 American Community Survey</ExtLink> (B01001 and B03002). These estimates can differ from the national figures above. The survey does not ask about religion.</li>
         <li>We ranked groups by the largest percentage-point difference between either party and the public. For two-part breakdowns, we show one side of the gap.</li>
         <li>Democratic totals include the two independents who caucused with Democrats.</li>
         <li>Pew’s religion survey covered 532 members because it assumed different vacancies. “No affiliation” includes atheists, agnostics and people who chose “nothing in particular.” Pew did not ask about belief or worship. Pew used 2023 surveys of US adults and a 2019–20 survey for the Jewish share.</li>

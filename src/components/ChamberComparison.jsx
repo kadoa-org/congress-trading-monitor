@@ -49,7 +49,7 @@ function Pie({ rows, column, total, colors, active, interactions }) {
   </svg>;
 }
 
-function Distribution({ group }) {
+function Distribution({ group, onCompare }) {
   const { name, base, seats: [d, r] } = group;
   const colors = palette[name];
   const rows = name === "Religion" ? religions(group) : group.rows;
@@ -97,14 +97,16 @@ function Distribution({ group }) {
         </tr>)}</tbody>
       </table>
     </div>
+    {name !== "Religion" && pinned !== null && <a className="district-jump" href="#district-comparison"
+      onClick={() => onCompare(rows[pinned][0])}>Compare {rows[pinned][0]} by party and district</a>}
     {name === "Religion" && <p className="bench-note">Three of 532 members (0.6%) reported no religious affiliation, compared with 28% of US adults. Pew listed 21 members as unknown.</p>}
     {name === "Race and ethnicity" && <p className="bench-note">Hispanic includes people of any race. All other groups exclude Hispanic people.</p>}
     {name === "Age" && <p className="bench-note">Only 38 members were under 40, including two senators. See <Link to="/insights/congress-generations">how the age of Congress has changed since 1945</Link>.</p>}
   </section>;
 }
 
-export default function ChamberComparison() {
+export default function ChamberComparison({ onCompare }) {
   return <div className="benches">
-    {groups.map(group => <Distribution group={group} key={group.name} />)}
+    {groups.map(group => <Distribution onCompare={onCompare} group={group} key={group.name} />)}
   </div>;
 }
