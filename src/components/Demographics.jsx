@@ -1,6 +1,7 @@
+import { INSIGHTS } from "../insights";
 import ChamberComparison from "./ChamberComparison";
 import { ChartCard } from "../kit";
-import { ExtLink, Link } from "../ui";
+import { ExtLink } from "../ui";
 import { groups, pct, values, raceByChamber } from "../static/demographics";
 import "./demographics.css";
 
@@ -29,33 +30,68 @@ function Comparison({ counts = false, chamber = false }) {
   </div>;
 }
 
+function RepresentationGaps() {
+  // Binary categories have equal and opposite gaps. Count each pair once.
+  const comparisons = groups.flatMap(({ rows, seats, base }) =>
+    rows.filter(([, us], index) => us != null && (rows.length !== 2 || index === 0))
+      .map(row => {
+        const [us, , ...parties] = values(row, seats);
+        const largest = Math.max(...parties.map(party => Math.abs(party.percent - us.percent)));
+        return { title: row[0], base, us, parties, largest };
+      })
+  ).sort((a, b) => b.largest - a.largest).slice(0, 5);
+  const position = gap => 50 + gap / 80 * 100;
+  return <ChartCard id="representation-gaps" title="Where were the biggest gaps?"
+    footer={<p>Sources: <ExtLink href={groups[0].href}>Pew Research Center</ExtLink>, <ExtLink href="https://github.com/unitedstates/congress-legislators">Congress Legislators</ExtLink> and the <ExtLink href={groups[3].href}>US Census Bureau</ExtLink>.</p>}>
+    <div className="representation">
+      <strong>Difference from the US share in percentage points, January 2025</strong>
+      <div className="gap-line gap-scale" aria-hidden="true">
+        <div>{[-40, -20, 0, 20, 40].map(tick => <span key={tick} style={{ left: position(tick) + "%" }}>
+          {tick > 0 ? "+" + tick : String(tick).replace("-", "−")}
+        </span>)}</div>
+      </div>
+      {comparisons.map(({ title, base, us, parties }) => {
+        return <section key={title}>
+          <h3>{title} <span>{pct(us.percent)} of {base}</span></h3>
+          {parties.map(({ label, percent }) => {
+            const gap = percent - us.percent;
+            return <div className="gap-line" key={label}>
+              <span>{label}</span>
+              <div className="gap-track" aria-hidden="true">
+                <i style={{ left: position(Math.min(gap, 0)) + "%", width: Math.abs(gap) / 80 * 100 + "%" }} />
+              </div>
+              <strong>{gap < 0 ? "−" : "+"}{Math.abs(gap).toFixed(1)}<span className="dk-visually-hidden"> percentage points</span></strong>
+            </div>;
+          })}
+        </section>;
+      })}
+    </div>
+  </ChartCard>;
+}
+
 export default function Demographics() {
+  const article = INSIGHTS.find(i => i.slug === "congress-demographics");
   return <>
-    <h1 className="dk-h1">How closely does Congress reflect America?</h1>
-    <p className="govuk-body-l">When the 119th Congress opened, three of the 532 members in Pew’s study reported no religious affiliation (0.6%), compared with 28% of US adults. Another 21 members’ affiliations were unknown.</p>
-    <ChartCard id="demographics" title="The 119th Congress at the start of its term, January 2025"
-      description="The US comparison includes nonvoters. Democrats include two independents who caucused with them."
+    <h1 className="dk-h1">{article.title}</h1>
+    <p className="govuk-body-l">{article.summary}</p>
+    <ChartCard id="demographics" title="119th Congress, January 2025" mobileSelect="View demographic data"
       tabs={[
-        {label: "Overview", short: "Chart", content: <ChamberComparison />},
-        {label: "By party", short: "Party", content: <Comparison />},
-        {label: "By chamber", short: "Chamber", content: <Comparison chamber />},
-        {label: "Member counts", short: "Counts", content: <Comparison counts />},
+        {label: "Charts", content: <ChamberComparison />},
+        {label: "By party", content: <Comparison />},
+        {label: "By chamber", content: <Comparison chamber />},
+        {label: "Member counts", content: <Comparison counts />},
       ]}
       footer={<p>Source: Pew Research Center on {groups.slice(0, 3).map(({ name, href }, i) =>
         <span key={name}>{i === 1 ? ", " : i === 2 ? " and " : ""}<ExtLink href={href}>{name.toLowerCase()}</ExtLink></span>)}. Age data from <ExtLink href="https://github.com/unitedstates/congress-legislators">Congress Legislators</ExtLink> and the <ExtLink href={groups[3].href}>US Census Bureau</ExtLink>. The overview groups smaller faiths, including some Christian denominations, under “Other affiliations.”</p>}
     />
-    <section className="insight-about">
-      <h2>Where did the parties differ from the public?</h2>
-      <p className="govuk-body">Catholics made up a larger share of both parties in Congress than of US adults. They accounted for 32% of Democrats, 25% of Republicans and 20% of the public.</p>
-      <p className="govuk-body">Women held <ExtLink href={groups[2].href}>150 seats</ExtLink>, up from <ExtLink href="https://cawp.rutgers.edu/news-media/press-releases/women-officeholders-2019">127 in 2019</ExtLink>. Republicans accounted for 19 of the 23 additional seats held by women.</p>
-      <p className="govuk-body">Both parties skewed older. Only 38 of 533 members (7%) were under 40, compared with 29% of US residents aged 25 and older.</p>
-      <p className="govuk-body"><Link to="/insights/congress-generations">How the age of Congress has changed since 1945</Link></p>
-    </section>
+    <RepresentationGaps />
     <section className="insight-about">
       <h2>About the data</h2>
       <ul>
-        <li>We compare 533 voting members on January 3, 2025, with the US public. The figures describe the country as a whole. Individual districts and party electorates can differ.</li>
-        <li>Pew’s religion survey covered 532 members because it assumed different vacancies. Members reported their religious affiliation. Pew did not ask about belief or worship. Pew used 2023 surveys of US adults and a 2019–20 survey for the Jewish share.</li>
+        <li>We compare 533 voting members on January 3, 2025, with the US public, including nonvoters. Individual districts and party electorates can differ.</li>
+        <li>We ranked groups by the largest percentage-point difference between either party and the public. For two-part breakdowns, we show one side of the gap.</li>
+        <li>Democratic totals include the two independents who caucused with Democrats.</li>
+        <li>Pew’s religion survey covered 532 members because it assumed different vacancies. “No affiliation” includes atheists, agnostics and people who chose “nothing in particular.” Pew did not ask about belief or worship. Pew used 2023 surveys of US adults and a 2019–20 survey for the Jewish share.</li>
         <li>Hispanic people can be of any race. Five House members appear in two groups in the chamber table. Each counts once in the party totals. Pew’s 84%–16% split of 139 minority members implies 117 Democrats and 22 Republicans.</li>
         <li>Race and ethnicity cover the full US population. Gender and age use residents aged 25 and older. We calculated members’ ages on opening day and used July 2025 Census estimates for the public.</li>
       </ul>

@@ -52,7 +52,6 @@
 .benches table { width: 100%; max-width: 610px; margin: 14px auto 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .benches th, .benches td { padding: 6px 0; text-align:right; width: 19%; }
 .benches th:first-child { width:43%; text-align:left; }
-.benches tbody th { font-weight:400; padding-left: 1.25em; text-indent:-1.25em; }
 .benches tr { border-bottom: 1px solid var(--dk-rule-soft); }
 .benches i { display:inline-block; width:.82em; height:.82em; margin-right:.43em; border-radius:50%; }
 @media(max-width:760px) {
@@ -62,24 +61,61 @@
   .benches h3 { font-size: 18px; }
 
 }
-@media (max-width: 380px) {
-  [aria-labelledby="demographics"] .dk-tabs__tab { font-size: 14px; padding-inline: 5px; }
-  [aria-labelledby="demographics"] .dk-tabs__item { margin-right: 2px; }
-}
 .bench-note { max-width: 610px; margin: 12px auto 0; color: var(--dk-muted); line-height: 1.45; }
 .benches section + section { margin-top: 12px; }
 .benches tbody tr:hover, .demo-grid tbody tr:hover { background: var(--dk-bg-hover); }
 
 @media (max-width: 640px) {
   .bench { width: 100%; }
-  .bench-head { font-size: clamp(12px, 3.4vw, 16px); }
+  .bench-head { font-size: clamp(12px, 3.75vw, 16px); }
   .bench-note { font-size: 15px; }
-  .benches table { font-size: 15px; }
+  .benches table { font-size: 16px; }
 }
 /* These four tables vary in height. Keep the source immediately below each. */
 [aria-labelledby="demographics"] .dk-tabs__panel { min-height: auto !important; }
 [aria-labelledby="demographics"] .dk-tabs__tab { min-height: 44px; }
 @media (max-width: 360px) {
-  .bench-head { font-size: 11.5px; }
+  .bench-head { font-size: 12px; }
   .benches table { font-size: 14px; }
+}
+
+.representation { font: 16px/1.4 var(--dk-font); font-variant-numeric: tabular-nums; }
+.representation section { border-top: 1px solid var(--dk-rule-soft); padding: 12px 0; }
+.representation section:last-child { padding-bottom: 0; }
+.representation h3 { margin: 0 0 6px; font: inherit; font-weight: bold; }
+.representation h3 span { color: var(--dk-muted); font-weight: normal; margin-left: 10px; }
+.gap-line { display: grid; grid-template-columns: 118px 1fr 62px; align-items: center; gap: 12px; }
+.gap-line strong { text-align: right; }
+.gap-scale { margin: 14px 0 6px; color: var(--dk-muted); }
+.gap-scale div { grid-column: 2; position: relative; height: 24px; }
+.gap-scale span { position: absolute; transform: translateX(-50%); }
+.gap-track { position: relative; height: 32px; background: linear-gradient(to right, var(--dk-rule-soft) 1px, transparent 1px) 0 0 / 25% 100%; }
+.gap-track::after { content: ""; position: absolute; left: 50%; height: 100%; border-left: 1px solid var(--dk-ink); }
+.gap-track i { position: absolute; top: 7px; height: 18px; background: #155fa6; }
+.gap-line:last-child i { background: #b93827; }
+@media(max-width: 540px) {
+  .representation { font-size: 14px; }
+  .representation h3 { font-size: 16px; }
+  .representation h3 span { display:block; margin:0; font-size:14px; }
+  .gap-line { grid-template-columns: 84px 1fr 40px; gap: 10px; }
+}
+
+.bench g, .benches tbody tr { cursor: pointer; }
+.bench text { pointer-events: none; }
+.benches tbody th { padding: 0; text-indent: 0; }
+.benches tbody button { display: block; width: 100%; min-height: 36px; padding: 6px 0 6px 1.25em; text-indent: -1.25em; text-align: left; color: inherit; font: inherit; background: transparent; border: 0; cursor: pointer; }
+.benches tbody button:focus-visible { outline: 3px solid #fd0; box-shadow: inset 0 -3px #0b0c0c; }
+.benches tbody tr.is-active { background: #e6f2fa; }
+.benches tbody tr.is-active td { font-weight: bold; }
+@media (pointer: coarse) {
+  .benches tbody button { min-height: 44px; }
+}
+@media (max-width: 420px) {
+  .gap-scale span:nth-child(even) { display: none; }
+}
+@media (max-width: 640px) {
+  [aria-labelledby="demographics"] .dk-tabs__panel { padding: 10px 8px; }
+  .benches section:first-child { border-top: 0; padding-top: 4px; }
+  .benches tbody button { font-weight: 400; }
+  .demo-grid th, .demo-grid td { font-size: 15px; }
 }

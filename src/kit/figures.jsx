@@ -65,7 +65,7 @@ export function KeyFigures({ title = "Headlines", description, date, right, cont
 }
 
 // Tabs with keyboard behaviour: arrow keys move between tabs.
-export function Tabs({ tabs, initial = 0 }) {
+export function Tabs({ tabs, initial = 0, mobileSelect }) {
   const [active, setActive] = useState(initial);
   const refs = useRef([]);
   const panels = useRef([]);
@@ -87,6 +87,10 @@ export function Tabs({ tabs, initial = 0 }) {
   const move = (to) => { const next = (to + tabs.length) % tabs.length; setActive(next); refs.current[next]?.focus(); };
   return (
     <div className="dk-tabs">
+      {mobileSelect && <select className="dk-tabs__select" aria-label={mobileSelect} value={active}
+        aria-controls={`${id}-panel-${active}`} onChange={event => setActive(Number(event.target.value))}>
+        {tabs.map((tab, i) => <option key={tab.label} value={i}>{tab.label}</option>)}
+      </select>}
       <ul className="dk-tabs__list" role="tablist">
         {tabs.map((t, i) => (
           <li key={t.label} className={`dk-tabs__item${i === active ? " dk-tabs__item--selected" : ""}`} role="presentation">
@@ -118,11 +122,11 @@ export function Tabs({ tabs, initial = 0 }) {
 }
 
 // A grey card with a heading and either tabs or plain content in a white panel.
-export function ChartCard({ title, description, date, right, tabs, footer, children, id }) {
+export function ChartCard({ title, description, date, right, tabs, mobileSelect, footer, children, id }) {
   return (
     <section className="dk-card" aria-labelledby={id}>
       <SectionHeading title={title} description={description} date={date} right={right} id={id} />
-      {tabs ? <Tabs tabs={tabs} /> : <div className="dk-card__panel">{children}</div>}
+      {tabs ? <Tabs tabs={tabs} mobileSelect={mobileSelect} /> : <div className="dk-card__panel">{children}</div>}
       {footer && <div className="dk-card__footer">{footer}</div>}
     </section>
   );

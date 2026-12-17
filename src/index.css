@@ -315,3 +315,9 @@ a.ct-chip:hover{text-decoration:underline}
 @media (max-width: 40.0525em) { .trade-details .govuk-summary-list__key { width: auto; padding-bottom: 0; } }
 .trade-card__toggle { display: block; margin-top: 6px; padding: 2px 0; font: inherit; font-size: 16px; color: #1d70b8; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .trade-card__toggle:focus-visible { outline: 3px solid #fd0; background: #fd0; color: #0b0c0c; }
+
+@media (max-width: 355px) {
+  .dk-header-brand .dk-brand-icon { display: none; }
+  .dk-header-brand .dk-brand-name { white-space: normal; font-size: 15px; }
+  .dk-header .dk-header-brand-group > .dk-header-link { margin-left: 0; }
+}

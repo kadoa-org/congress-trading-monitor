@@ -20,7 +20,7 @@ const TRUMP = "#0072B2", CONGRESS = "#505a5f";
 // One builder per insight without a custom image, returning the spec for its h1 and key numbers.
 const BUILDERS = {
   "congress-demographics": () => ({
-    title: "How closely does Congress reflect America?",
+    title: INSIGHTS.find(i => i.slug === "congress-demographics").title,
     key: "Share reporting no religious affiliation, 119th Congress.",
     rows: [
       { label: "US adults", value: 28, text: "28%", strong: true },

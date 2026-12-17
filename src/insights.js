@@ -9,9 +9,9 @@ export const INSIGHTS = [
     slug: "congress-demographics",
     published: "2026-12-16",
     format: "chart",
-    title: "How closely does Congress reflect America?",
-    summary: "28% of US adults reported no religious affiliation. Just three members of the 119th Congress said the same.",
-    seoTitle: "How the 119th US Congress Compares With America by Party",
+    title: "How closely does Congress reflect the US population?",
+    summary: "We compared each party in the House and Senate with the US public by age, gender, race and ethnicity, and religion.",
+    seoTitle: "How Representative Is the US Congress? Demographics by Party",
     seoDescription: "Compare Democrats and Republicans in the House and Senate with the US public by religion, race, ethnicity, gender and age in January 2025.",
   },
   {
@@ -86,5 +86,5 @@ export const insightBySlug = (slug) => INSIGHTS.find((i) => i.slug === slug);
 // characters with the number first, so it fits a phone in one or two lines.
 export const ANNOUNCED = {
   slug: "congress-demographics",
-  text: "How closely does Congress reflect America?",
+  text: "How closely does Congress reflect the US population?",
 };
