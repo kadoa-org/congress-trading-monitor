@@ -1,4 +1,5 @@
-import { useState } from "react";
+import HouseAssets from "./HouseAssets";
+import { useEffect, useState } from "react";
 import LinkedChartCard from "./LinkedChartCard";
 import DistrictComparison from "./DistrictComparison";
 import { INSIGHTS } from "../insights";
@@ -79,6 +80,13 @@ function RepresentationGaps() {
 }
 
 export default function Demographics() {
+  // Restore links to static charts after the router resets scroll on page load.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id !== "house-assets" && id !== "representation-gaps") return;
+    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const [metric, setMetric] = useState("Women");
   const article = INSIGHTS.find(i => i.slug === "congress-demographics");
   return <>
@@ -96,6 +104,7 @@ export default function Demographics() {
     />
     <DistrictComparison metric={metric} onMetric={setMetric} />
     <RepresentationGaps />
+    <HouseAssets />
     <section className="insight-about">
       <h2>About the data</h2>
       <ul>
@@ -103,6 +112,10 @@ export default function Demographics() {
         <li>For each party, we averaged the population shares in each occupied House district and each senator’s state. Each seat has equal weight, so a resident can count more than once. We used the <ExtLink href="https://www.census.gov/programs-surveys/acs/geography-acs/geography-boundaries-by-year/2024.html">2024 American Community Survey</ExtLink> (B01001 and B03002). These estimates can differ from the national figures above. The survey does not ask about religion.</li>
         <li>The <ExtLink href="https://www.everycrsreport.com/reports/R48535.html">Congressional Research Service</ExtLink> reports education by chamber at the start of the term. The US comparison uses the <ExtLink href="https://data.census.gov/table/ACSDT1Y2024.B15003">2024 American Community Survey</ExtLink>. We subtracted the graduate share from the share with at least a bachelor’s degree. Chamber figures are approximate because the source rounds percentages.</li>
         <li>We ranked groups by the largest percentage-point difference between either party and the public. For two-part breakdowns, we show one side of the gap.</li>
+        <li>We used 176 of 434 House members’ 2024 reports. We excluded scans, amendments, missing annual reports and reports without a priced asset or with any open-ended or undetermined amount. This can exclude very wealthy members. The sample does not represent all of Congress.</li>
+        <li>For each report we added the midpoints of the asset ranges and subtracted the midpoints of the debt ranges. The low estimate uses minimum assets and maximum debts. The high estimate reverses those choices. We recalculated each party’s median and share with at least $1 million in each scenario. The ranges show how the choice of values affects the estimates. They do not account for missing assets or debts.</li>
+        <li>The <ExtLink href="https://ethics.house.gov/wp-content/uploads/2025/04/2024-Final-Instruction-Guide-4-15-2025.pdf">House rules</ExtLink> include spouse and dependent child holdings, generally omit personal homes and federal retirement benefits, and usually require the highest debt balance during the year. A filing cannot establish actual net worth.</li>
+        <li>We used the Census Bureau’s 2024 median excluding home equity. We estimated the US share with at least $1 million on the same basis from 13,893 households in the 2025 Survey of Income and Program Participation. We used December household weights based on the reference person, averaging person weights when there was no unique reference person. We excluded 39 households with inconsistent values.</li>
         <li>Democratic totals include the two independents who caucused with Democrats.</li>
         <li>Pew’s religion survey covered 532 members because it assumed different vacancies. “No affiliation” includes atheists, agnostics and people who chose “nothing in particular.” Pew did not ask about belief or worship. Pew used 2023 surveys of US adults and a 2019–20 survey for the Jewish share.</li>
         <li>We calculated party breakdowns from Pew’s opening-day totals and the <ExtLink href="https://www.everycrsreport.com/files/2025-05-21_R48535_a362bf7c235428f18436e1abbcbf9a30881b0002.pdf">Congressional Research Service</ExtLink>. We excluded nonvoting delegates and derived the Hispanic count by subtraction.</li>
