@@ -12,9 +12,9 @@ export const INSIGHTS = [
     published: "2026-12-16",
     format: "chart",
     title: "How closely does Congress reflect the US population?",
-    summary: "We compared each party in the House and Senate with the US public by age, gender, race and ethnicity, and religion.",
+    summary: "We compared Congress with the US public by age, gender, race and ethnicity, religion and education.",
     seoTitle: "How Representative Is the US Congress? Demographics by Party",
-    seoDescription: "Compare Democrats and Republicans in the House and Senate with the US public by religion, race, ethnicity, gender and age in January 2025.",
+    seoDescription: "Compare the House and Senate with the US public by religion, race, ethnicity, gender, age and education in January 2025.",
   },
   {
     slug: "ai-donations-huang-hearing",

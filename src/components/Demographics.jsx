@@ -5,8 +5,21 @@ import { INSIGHTS } from "../insights";
 import ChamberComparison from "./ChamberComparison";
 import { ChartCard } from "../kit";
 import { ExtLink } from "../ui";
-import { groups, pct, values, raceByChamber, representationGaps } from "../static/demographics";
+import { education, groups, pct, values, raceByChamber, representationGaps } from "../static/demographics";
 import "./demographics.css";
+
+function Education() {
+  return <table className="education-comparison">
+    <caption>Education <span>US adults aged 25+ compared with each chamber</span></caption>
+    <thead><tr><th scope="col">Highest degree</th><th scope="col">US</th><th scope="col">House</th><th scope="col">Senate</th></tr></thead>
+    <tbody>{education.rows.map(([label, ...shares]) => <tr key={label}>
+      <th scope="row">{label}</th>
+      {shares.map((share, i) => <td key={i}>{share}%
+        <span className="demo-track" aria-hidden="true"><i style={{ width: share + "%" }} /></span>
+      </td>)}
+    </tr>)}</tbody>
+  </table>;
+}
 
 function Comparison({ counts = false, chamber = false }) {
   return <div className={chamber ? "demo-grid demo-chamber" : counts ? "demo-grid demo-counts" : "demo-grid"}>
@@ -31,12 +44,13 @@ function Comparison({ counts = false, chamber = false }) {
         {chamber && name === "Race and ethnicity" && <tfoot><tr><td colSpan={5} style={{ textAlign: "left" }}>Pew counts five House members in two groups. This table uses Pew’s original US estimates.</td></tr></tfoot>}
       </table>;
     })}
+    {chamber && <Education />}
   </div>;
 }
 
 function RepresentationGaps() {
   const position = gap => 50 + gap / 80 * 100;
-  return <ChartCard id="representation-gaps" title="Where were the biggest gaps?"
+  return <ChartCard id="representation-gaps" title="Where were the biggest gaps by party?"
     footer={<p>Sources: <ExtLink href={groups[0].href}>Pew Research Center</ExtLink>, <ExtLink href="https://github.com/unitedstates/congress-legislators">Congress Legislators</ExtLink> and the <ExtLink href={groups[3].href}>US Census Bureau</ExtLink>.</p>}>
     <div className="representation">
       <strong>Difference from the US share in percentage points, January 2025</strong>
@@ -87,6 +101,7 @@ export default function Demographics() {
       <ul>
         <li>We compare 533 voting members on January 3, 2025, with the US public, including nonvoters. Individual districts and party electorates can differ.</li>
         <li>For each party, we averaged the population shares in each occupied House district and each senator’s state. Each seat has equal weight, so a resident can count more than once. We used the <ExtLink href="https://www.census.gov/programs-surveys/acs/geography-acs/geography-boundaries-by-year/2024.html">2024 American Community Survey</ExtLink> (B01001 and B03002). These estimates can differ from the national figures above. The survey does not ask about religion.</li>
+        <li>The <ExtLink href="https://www.everycrsreport.com/reports/R48535.html">Congressional Research Service</ExtLink> reports education by chamber at the start of the term. The US comparison uses the <ExtLink href="https://data.census.gov/table/ACSDT1Y2024.B15003">2024 American Community Survey</ExtLink>. We subtracted the graduate share from the share with at least a bachelor’s degree. Chamber figures are approximate because the source rounds percentages.</li>
         <li>We ranked groups by the largest percentage-point difference between either party and the public. For two-part breakdowns, we show one side of the gap.</li>
         <li>Democratic totals include the two independents who caucused with Democrats.</li>
         <li>Pew’s religion survey covered 532 members because it assumed different vacancies. “No affiliation” includes atheists, agnostics and people who chose “nothing in particular.” Pew did not ask about belief or worship. Pew used 2023 surveys of US adults and a 2019–20 survey for the Jewish share.</li>

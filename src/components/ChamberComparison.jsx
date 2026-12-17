@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "../ui";
-import { groups, pct } from "../static/demographics";
+import { education, groups, pct } from "../static/demographics";
 
 // Group smaller affiliations for the overview. Use the residual for the
 // public because Pew reports several small survey shares as less than 1%.
@@ -18,6 +18,7 @@ const palette = {
   Religion: ["#07243b", "#279989", "#60205e", "#498fc2", "#454954", "#c34700"],
   "Race and ethnicity": ["#07243b", "#da7900", "#60205e", "#279989", "#454954", "#498fc2"],
   Gender: ["#532258", "#498fc2"],
+  Education: ["#da7900", "#07243b", "#279989"],
   Age: ["#da7900", "#60205e", "#279989", "#07243b"],
 };
 
@@ -50,9 +51,12 @@ function Pie({ rows, column, total, colors, active, interactions }) {
 }
 
 function Distribution({ group, onCompare }) {
-  const { name, base, seats: [d, r] } = group;
+  const { name, base, rows: sourceRows } = group;
+  const byChamber = group === education;
+  const [left, right] = byChamber ? ["House", "Senate"] : ["Democrats", "Republicans"];
+  const [leftTotal, rightTotal] = group.seats ?? [100, 100];
   const colors = palette[name];
-  const rows = name === "Religion" ? religions(group) : group.rows;
+  const rows = name === "Religion" ? religions(group) : sourceRows;
   const [hover, setHover] = useState(null);
   const [pinned, setPinned] = useState(null);
   const [focus, setFocus] = useState(null);
@@ -75,29 +79,29 @@ function Distribution({ group, onCompare }) {
   const pie = { rows, colors, active, interactions };
   return <section onKeyDown={event => { if (event.key === "Escape") clear(); }}
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) clear(); }}>
-    <div className="bench-grid">
-      <h3>{name === "Religion" ? "Religious affiliation" : name}</h3>
+    <div className={byChamber ? "bench-grid bench-chambers" : "bench-grid"}>
+      <h3>{byChamber ? "Highest degree" : name === "Religion" ? "Religious affiliation" : name}</h3>
       <div className="bench-head">
-        <span><img src="/congress/demographics/democratic.svg" alt="" />Democrats</span>
+        <span>{!byChamber && <img src="/congress/demographics/democratic.svg" alt="" />}{left}</span>
         <span><img src="/congress/demographics/us.svg" alt="" />{base}</span>
-        <span><img src="/congress/demographics/republican.svg" alt="" />Republicans</span>
+        <span>{!byChamber && <img src="/congress/demographics/republican.svg" alt="" />}{right}</span>
       </div>
       <div className="bench-row">
-        <Pie {...pie} column={2} total={d} />
+        <Pie {...pie} column={2} total={leftTotal} />
         <Pie {...pie} column={1} total={100} />
-        <Pie {...pie} column={3} total={r} />
+        <Pie {...pie} column={3} total={rightTotal} />
       </div>
-      <table aria-label={name + " by party compared with " + base}>
-        <thead><tr><th scope="col">Group</th><th scope="col">Dem.</th><th scope="col">US</th><th scope="col">Rep.</th></tr></thead>
-        <tbody>{rows.map(([label, us, dem, rep], k) => <tr key={label} {...interactions(k)} className={active === k ? "is-active" : undefined}>
+      <table aria-label={name + (byChamber ? " by chamber" : " by party") + " compared with " + base}>
+        <thead><tr><th scope="col">Group</th><th scope="col">{byChamber ? left : "Dem."}</th><th scope="col">US</th><th scope="col">{byChamber ? right : "Rep."}</th></tr></thead>
+        <tbody>{rows.map(([label, us, leftValue, rightValue], k) => <tr key={label} {...interactions(k)} className={active === k ? "is-active" : undefined}>
           <th scope="row"><button type="button" aria-pressed={pinned === k}
             onFocus={event => { if (event.target.matches(":focus-visible")) setFocus(k); }}
             onBlur={() => setFocus(null)}><i style={{ backgroundColor: colors[k] }} />{label.replace("Unknown or no answer", "Unknown").replace("Ages ", "")}</button></th>
-          <td>{pct(dem * 100 / d)}</td><td>{pct(us)}</td><td>{pct(rep * 100 / r)}</td>
+          <td>{pct(leftValue * 100 / leftTotal)}</td><td>{pct(us)}</td><td>{pct(rightValue * 100 / rightTotal)}</td>
         </tr>)}</tbody>
       </table>
     </div>
-    {name !== "Religion" && pinned !== null && <a className="district-jump" href="#district-comparison"
+    {onCompare && name !== "Religion" && pinned !== null && <a className="district-jump" href="#district-comparison"
       onClick={() => onCompare(rows[pinned][0])}>Compare {rows[pinned][0]} by party and district</a>}
     {name === "Religion" && <p className="bench-note">Three of 532 members (0.6%) reported no religious affiliation, compared with 28% of US adults. Pew listed 21 members as unknown.</p>}
     {name === "Race and ethnicity" && <p className="bench-note">Hispanic includes people of any race. All other groups exclude Hispanic people.</p>}
@@ -108,5 +112,6 @@ function Distribution({ group, onCompare }) {
 export default function ChamberComparison({ onCompare }) {
   return <div className="benches">
     {groups.map(group => <Distribution onCompare={onCompare} group={group} key={group.name} />)}
+    <Distribution group={education} />
   </div>;
 }

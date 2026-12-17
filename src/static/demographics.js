@@ -101,3 +101,20 @@ export const representationGaps = groups.flatMap(({ rows, seats, base }) =>
         return { title: row[0], base, us, parties, largest };
       })
   ).sort((a, b) => b.largest - a.largest).slice(0, 5);
+
+// Percentages, not seat counts. CRS R48535 gives rounded shares at each
+// threshold. ACS 2024 B15003 (022–025) rounds to 37% and 15% nationally.
+const degreeShares = [
+  [37, 15], // US residents aged 25+
+  [96, 66], // House
+  [99, 78], // Senate
+];
+export const education = {
+  name: "Education",
+  base: "US adults aged 25+",
+  rows: [
+    ["No bachelor’s degree", ...degreeShares.map(([bachelors]) => 100 - bachelors)],
+    ["Bachelor’s only", ...degreeShares.map(([bachelors, graduate]) => bachelors - graduate)],
+    ["Graduate or professional degree", ...degreeShares.map(([, graduate]) => graduate)],
+  ],
+};
