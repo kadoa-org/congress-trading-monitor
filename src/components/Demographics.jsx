@@ -1,4 +1,5 @@
 import { useState } from "react";
+import LinkedChartCard from "./LinkedChartCard";
 import DistrictComparison from "./DistrictComparison";
 import { INSIGHTS } from "../insights";
 import ChamberComparison from "./ChamberComparison";
@@ -69,12 +70,12 @@ export default function Demographics() {
   return <>
     <h1 className="dk-h1">{article.title}</h1>
     <p className="govuk-body-l">{article.summary}</p>
-    <ChartCard id="demographics" title="119th Congress, January 2025" mobileSelect="View demographic data"
+    <LinkedChartCard id="demographics" title="119th Congress, January 2025" mobileSelect="View demographic data"
       tabs={[
-        {label: "Charts", content: <ChamberComparison onCompare={setMetric} />},
-        {label: "By party", content: <Comparison />},
-        {label: "By chamber", content: <Comparison chamber />},
-        {label: "Member counts", content: <Comparison counts />},
+        {anchor: "demographics", label: "Charts", content: <ChamberComparison onCompare={setMetric} />},
+        {anchor: "by-party", label: "By party", content: <Comparison />},
+        {anchor: "by-chamber", label: "By chamber", content: <Comparison chamber />},
+        {anchor: "member-counts", label: "Member counts", content: <Comparison counts />},
       ]}
       footer={<p>Source: Pew Research Center on {groups.slice(0, 3).map(({ name, href }, i) =>
         <span key={name}>{i === 1 ? ", " : i === 2 ? " and " : ""}<ExtLink href={href}>{name.toLowerCase()}</ExtLink></span>)}. Age data from <ExtLink href="https://github.com/unitedstates/congress-legislators">Congress Legislators</ExtLink> and the <ExtLink href={groups[3].href}>US Census Bureau</ExtLink>. The overview groups smaller faiths, including some Christian denominations, under “Other affiliations.”</p>}

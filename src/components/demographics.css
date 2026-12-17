@@ -189,3 +189,7 @@
 }
 .district-controls select:focus-visible, .district-jump:focus-visible { outline: 3px solid #fd0; box-shadow: inset 0 -3px #0b0c0c; }
 [aria-labelledby="district-comparison"] button:not([role="tab"]) { text-decoration: underline; cursor: pointer; }
+
+#demographics { scroll-margin-top: 80px; }
+.tab-permalink { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -10px; vertical-align: middle; }
+.tab-permalink:focus-visible { outline: 3px solid #fd0; box-shadow: inset 0 -3px #0b0c0c; }

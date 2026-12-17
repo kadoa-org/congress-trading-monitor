@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ChartCard, FilterSelect } from "../kit";
+import LinkedChartCard from "./LinkedChartCard";
+import { FilterSelect } from "../kit";
 import { groups, pct } from "../static/demographics";
 import { states, averages, us } from "../static/district-overview.json";
 
@@ -72,9 +73,9 @@ export default function DistrictComparison({ metric, onMetric }) {
   const filter = <FilterSelect label="Population group" options={metrics} value={metric} onChange={onMetric} />;
   const base = index < groups[1].rows.length ? "all residents" : "residents aged 25+";
   const group = "Share of " + base;
-  return <ChartCard id="district-comparison" title="How did lawmakers compare with their constituents?"
+  return <LinkedChartCard id="district-comparison" title="How did lawmakers compare with their constituents?"
     tabs={[
-      { label: "By party", content: <>
+      { anchor: "district-comparison", label: "By party", content: <>
         <div className="district-controls">{filter}</div>
         <div aria-live="polite">
           {["Democrats", "Republicans"].map((party, i) => <Bars key={party} title={party} items={[
@@ -84,7 +85,7 @@ export default function DistrictComparison({ metric, onMetric }) {
         </div>
         <p className="district-base">Each seat counts equally. Figures include {base}.</p>
       </> },
-      { label: "By district", content: <LocalArea filter={filter} index={index} group={group} /> },
+      { anchor: "by-district", label: "By district", content: <LocalArea filter={filter} index={index} group={group} /> },
     ]}
     footer={<p>January 2025 · 2024 American Community Survey</p>}
   />;

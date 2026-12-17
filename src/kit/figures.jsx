@@ -65,8 +65,10 @@ export function KeyFigures({ title = "Headlines", description, date, right, cont
 }
 
 // Tabs with keyboard behaviour: arrow keys move between tabs.
-export function Tabs({ tabs, initial = 0, mobileSelect }) {
-  const [active, setActive] = useState(initial);
+export function Tabs({ tabs, initial = 0, mobileSelect, activeTab, onTabChange }) {
+  const [localTab, setLocalTab] = useState(initial);
+  const active = activeTab ?? localTab;
+  const setActive = onTabChange ?? setLocalTab;
   const refs = useRef([]);
   const panels = useRef([]);
   const id = useId();
@@ -122,11 +124,11 @@ export function Tabs({ tabs, initial = 0, mobileSelect }) {
 }
 
 // A grey card with a heading and either tabs or plain content in a white panel.
-export function ChartCard({ title, description, date, right, tabs, mobileSelect, footer, children, id }) {
+export function ChartCard({ title, description, date, right, tabs, mobileSelect, activeTab, onTabChange, footer, children, id }) {
   return (
     <section className="dk-card" aria-labelledby={id}>
       <SectionHeading title={title} description={description} date={date} right={right} id={id} />
-      {tabs ? <Tabs tabs={tabs} mobileSelect={mobileSelect} /> : <div className="dk-card__panel">{children}</div>}
+      {tabs ? <Tabs tabs={tabs} mobileSelect={mobileSelect} activeTab={activeTab} onTabChange={onTabChange} /> : <div className="dk-card__panel">{children}</div>}
       {footer && <div className="dk-card__footer">{footer}</div>}
     </section>
   );
