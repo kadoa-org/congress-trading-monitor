@@ -21,7 +21,7 @@ function Comparison({ counts = false, chamber = false }) {
           <th scope="row">{row[0]}</th>
           {values(row, seats, chamber).map(({ label, percent, count }) => counts && count == null ? null : <td key={label}>
             {counts ? count : pct(percent)}
-            {!counts && <span className="demo-track" aria-hidden="true"><i style={{ width: percent + "%" }} /></span>}
+            {!counts && percent !== null && <span className="demo-track" aria-hidden="true"><i style={{ width: percent + "%" }} /></span>}
           </td>)}
         </tr>)}</tbody>
       </table>;
@@ -32,31 +32,33 @@ function Comparison({ counts = false, chamber = false }) {
 export default function Demographics() {
   return <>
     <h1 className="dk-h1">How closely does Congress reflect America?</h1>
-    <p className="govuk-body-l">28% of US adults reported no religious affiliation. Just three of the 532 members in Pew’s study of the 119th Congress said the same. Another 21 members’ affiliations were unknown.</p>
-    <ChartCard id="demographics" title="The 119th Congress, January 2025"
-      description="The US figures cover the public, including nonvoters. Democratic totals include two independents who caucused with the party."
+    <p className="govuk-body-l">When the 119th Congress opened, three of the 532 members in Pew’s study reported no religious affiliation (0.6%), compared with 28% of US adults. Another 21 members’ affiliations were unknown.</p>
+    <ChartCard id="demographics" title="The 119th Congress at the start of its term, January 2025"
+      description="The US comparison includes nonvoters. Democrats include two independents who caucused with them."
       tabs={[
         {label: "Overview", short: "Chart", content: <ChamberComparison />},
         {label: "By party", short: "Party", content: <Comparison />},
         {label: "By chamber", short: "Chamber", content: <Comparison chamber />},
         {label: "Member counts", short: "Counts", content: <Comparison counts />},
       ]}
-      footer={<p>Source: Pew Research Center on {groups.map(({ name, href }, i) =>
-        <span key={name}>{i === 1 ? ", " : i === 2 ? " and " : ""}<ExtLink href={href}>{name.toLowerCase()}</ExtLink></span>)}. Selected religious groups shown.</p>}
+      footer={<p>Source: Pew Research Center on {groups.slice(0, 3).map(({ name, href }, i) =>
+        <span key={name}>{i === 1 ? ", " : i === 2 ? " and " : ""}<ExtLink href={href}>{name.toLowerCase()}</ExtLink></span>)}. Age data from <ExtLink href="https://github.com/unitedstates/congress-legislators">Congress Legislators</ExtLink> and the <ExtLink href={groups[3].href}>US Census Bureau</ExtLink>. The overview groups smaller faiths, including some Christian denominations, under “Other affiliations.”</p>}
     />
     <section className="insight-about">
-      <h2>What changed in six years?</h2>
-      <p className="govuk-body">In the <ExtLink href="https://www.pewresearch.org/religion/2019/01/03/faith-on-the-hill-116/">116th Congress</ExtLink>, one member reported no religious affiliation. In the 119th, three did. The corresponding share of US adults rose from 23% to 28% in the surveys Pew used.</p>
-      <p className="govuk-body">Catholics made up a larger share of both parties in Congress than of US adults in both studies. In the 119th Congress, 32% of Democrats and 25% of Republicans identified as Catholic, compared with 20% of US adults.</p>
-      <p className="govuk-body">Women held <ExtLink href="https://cawp.rutgers.edu/news-media/press-releases/women-officeholders-2019">127 seats in 2019</ExtLink> and <ExtLink href={groups[2].href}>150 in 2025</ExtLink>. Republicans accounted for 19 of the 23 additional seats held by women.</p>
+      <h2>Where did the parties differ from the public?</h2>
+      <p className="govuk-body">Catholics made up a larger share of both parties in Congress than of US adults. They accounted for 32% of Democrats, 25% of Republicans and 20% of the public.</p>
+      <p className="govuk-body">Women held <ExtLink href={groups[2].href}>150 seats</ExtLink>, up from <ExtLink href="https://cawp.rutgers.edu/news-media/press-releases/women-officeholders-2019">127 in 2019</ExtLink>. Republicans accounted for 19 of the 23 additional seats held by women.</p>
+      <p className="govuk-body">Both parties skewed older. Only 38 of 533 members (7%) were under 40, compared with 29% of US residents aged 25 and older.</p>
       <p className="govuk-body"><Link to="/insights/congress-generations">How the age of Congress has changed since 1945</Link></p>
     </section>
     <section className="insight-about">
-      <h2>Who’s included?</h2>
-      <p className="govuk-body">Pew counted 533 voting members of the House and Senate on January 3, 2025. Its earlier religion survey covered 532 members because it anticipated different vacancies.</p>
-      <p className="govuk-body">Pew recorded how members described their religion. Affiliation alone can’t tell us what someone believes or how often they worship. “No religious affiliation” includes atheists, agnostics and people who chose “nothing in particular.” Unknown answers are separate.</p>
-      <p className="govuk-body">Five House members appear in two racial or ethnic groups in the chamber view. Each counts once in the party totals. Pew counted 139 racial or ethnic minority members. Its 84%–16% split implies 117 Democrats and 22 Republicans.</p>
-      <p className="govuk-body">Pew used US adults for religion, the full population for race and ethnicity, and adults aged 25 and older for gender. The 28% figure comes from a 2023 survey. The US benchmark for Native Americans includes Alaska Natives.</p>
+      <h2>About the data</h2>
+      <ul>
+        <li>We compare 533 voting members on January 3, 2025, with the US public. The figures describe the country as a whole. Individual districts and party electorates can differ.</li>
+        <li>Pew’s religion survey covered 532 members because it assumed different vacancies. Members reported their religious affiliation. Pew did not ask about belief or worship. Pew used 2023 surveys of US adults and a 2019–20 survey for the Jewish share.</li>
+        <li>Hispanic people can be of any race. Five House members appear in two groups in the chamber table. Each counts once in the party totals. Pew’s 84%–16% split of 139 minority members implies 117 Democrats and 22 Republicans.</li>
+        <li>Race and ethnicity cover the full US population. Gender and age use residents aged 25 and older. We calculated members’ ages on opening day and used July 2025 Census estimates for the public.</li>
+      </ul>
     </section>
   </>;
 }

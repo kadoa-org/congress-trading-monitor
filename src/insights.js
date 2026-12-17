@@ -12,7 +12,7 @@ export const INSIGHTS = [
     title: "How closely does Congress reflect America?",
     summary: "28% of US adults reported no religious affiliation. Just three members of the 119th Congress said the same.",
     seoTitle: "How the 119th US Congress Compares With America by Party",
-    seoDescription: "Compare Democrats and Republicans in the House and Senate with the US public by religion, race, ethnicity and gender in January 2025.",
+    seoDescription: "Compare Democrats and Republicans in the House and Senate with the US public by religion, race, ethnicity, gender and age in January 2025.",
   },
   {
     slug: "ai-donations-huang-hearing",

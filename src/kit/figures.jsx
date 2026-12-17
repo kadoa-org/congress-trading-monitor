@@ -104,7 +104,7 @@ export function Tabs({ tabs, initial = 0 }) {
                 if (e.key === "ArrowRight") { e.preventDefault(); move(i + 1); }
                 else if (e.key === "ArrowLeft") { e.preventDefault(); move(i - 1); }
               }}
-            >{t.short ? <><span className="dk-tabs__long">{t.label}</span><span className="dk-tabs__short" aria-hidden="true">{t.short}</span></> : t.label}</button>
+            >{t.short ? <><span className="dk-tabs__long">{t.label}</span><span className="dk-tabs__short">{t.short}</span></> : t.label}</button>
           </li>
         ))}
       </ul>

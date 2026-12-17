@@ -15,6 +15,10 @@ export const groups = [
       ["Muslim", 1, 4, 0, 0],
       ["Hindu", 1, 4, 0, 0],
       ["Buddhist", 1, 3, 0, 1],
+      ["Messianic Jewish", null, 0, 1, 0],
+      ["Unitarian Universalist", null, 3, 0, 0],
+      ["Humanist", null, 1, 0, 0],
+      ["Something else", 3, 0, 0, 0],
       ["Unknown or no answer", 2, 20, 1, 4],
     ],
   },
@@ -31,6 +35,18 @@ export const groups = [
     name: "Gender", base: "US adults aged 25+", seats: [262, 271],
     href: "https://www.pewresearch.org/short-reads/2025/02/21/women-account-for-28-of-lawmakers-in-the-119th-congress-unchanged-from-the-last-congress/",
     rows: [["Women", 51, 110, 40, 25], ["Men", 49, 152, 231, 74]],
+  },
+  {
+    // Jan 3, 2025 voting roster, using the party affiliation on that day.
+    // Census NC-EST2025-AGESEX-RES, SEX=0, AGE=25..100, July 1, 2025.
+    name: "Age", base: "US adults aged 25+", seats: [262, 271],
+    href: "https://www.census.gov/data/tables/time-series/demo/popest/2020s-national-detail.html",
+    rows: [
+      ["Ages 25–39", 29, 22, 16, 2],
+      ["Ages 40–49", 18, 51, 55, 10],
+      ["Ages 50–64", 26, 91, 122, 38],
+      ["Ages 65+", 27, 98, 78, 49],
+    ],
   },
 ];
 
@@ -62,4 +78,5 @@ export function values(row, [d, r], chamber = false) {
     ]),
   ];
 }
-export const pct = (n) => Number(n.toFixed(1)) + "%";
+// Pew reports small public shares as below 1% (null).
+export const pct = (n) => n === null ? "<1%" : Number(n.toFixed(1)) + "%";
