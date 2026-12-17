@@ -1,10 +1,9 @@
 import HouseAssets from "./HouseAssets";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import LinkedChartCard from "./LinkedChartCard";
 import DistrictComparison from "./DistrictComparison";
 import { INSIGHTS } from "../insights";
 import ChamberComparison from "./ChamberComparison";
-import { ChartCard } from "../kit";
 import { ExtLink } from "../ui";
 import { education, groups, pct, values, raceByChamber, representationGaps } from "../static/demographics";
 import "./demographics.css";
@@ -51,7 +50,7 @@ function Comparison({ counts = false, chamber = false }) {
 
 function RepresentationGaps() {
   const position = gap => 50 + gap / 80 * 100;
-  return <ChartCard id="representation-gaps" title="Where were the biggest gaps by party?"
+  return <LinkedChartCard id="representation-gaps" title="Where were the biggest gaps by party?"
     footer={<p>Sources: <ExtLink href={groups[0].href}>Pew Research Center</ExtLink>, <ExtLink href="https://github.com/unitedstates/congress-legislators">Congress Legislators</ExtLink> and the <ExtLink href={groups[3].href}>US Census Bureau</ExtLink>.</p>}>
     <div className="representation">
       <strong>Difference from the US share in percentage points, January 2025</strong>
@@ -76,17 +75,10 @@ function RepresentationGaps() {
         </section>;
       })}
     </div>
-  </ChartCard>;
+  </LinkedChartCard>;
 }
 
 export default function Demographics() {
-  // Restore links to static charts after the router resets scroll on page load.
-  useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (id !== "house-assets" && id !== "representation-gaps") return;
-    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
-    return () => cancelAnimationFrame(frame);
-  }, []);
   const [metric, setMetric] = useState("Women");
   const article = INSIGHTS.find(i => i.slug === "congress-demographics");
   return <>

@@ -1,4 +1,4 @@
-import { ChartCard } from "../kit";
+import LinkedChartCard from "./LinkedChartCard";
 import { ExtLink } from "../ui";
 import sample from "../static/house-assets.json";
 
@@ -39,7 +39,7 @@ function WealthPlot({ title, share = false }) {
 }
 
 export default function HouseAssets() {
-  return <ChartCard id="house-assets" title="How wealthy are members of Congress?"
+  return <LinkedChartCard id="house-assets" title="How wealthy are members of Congress?"
     description="We could estimate wealth for 176 of 434 House members from their 2024 disclosures. The ranges overlap too much to say which party was wealthier."
     footer={<p>Sources: <ExtLink href="https://disclosures-clerk.house.gov/FinancialDisclosure">US House Clerk</ExtLink>, <ExtLink href="https://www.census.gov/data/tables/2024/demo/wealth/wealth-asset-ownership.html">US Census Bureau</ExtLink> and our analysis of the <ExtLink href="https://www.census.gov/data/datasets/2025/demo/sipp/2025-data.html">2025 SIPP survey</ExtLink>.</p>}>
     <div className="wealth">
@@ -47,5 +47,5 @@ export default function HouseAssets() {
       <WealthPlot title="Share with at least $1 million after debts" share />
       <p><strong>How the figures differ</strong> US household figures exclude home equity. House members generally report mortgages but leave out the value of their homes. The sample covers {sample.D.reports} Democrats and {sample.R.reports} Republicans in the House.</p>
     </div>
-  </ChartCard>;
+  </LinkedChartCard>;
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ChartCard } from "../kit";
 
-function TabLink({ anchor, label }) {
+function ChartLink({ anchor, label }) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -17,7 +17,7 @@ function TabLink({ anchor, label }) {
       await navigator.clipboard.writeText(link);
       setCopied(true);
     } catch {
-      window.prompt("Copy this tab link", link);
+      window.prompt("Copy chart link", link);
     }
   }
 
@@ -32,7 +32,7 @@ function TabLink({ anchor, label }) {
 
 export default function LinkedChartCard({ id, tabs, ...props }) {
   const [active, setActive] = useState(0);
-  const anchors = tabs.map(tab => tab.anchor).join(" ");
+  const anchors = tabs?.map(tab => tab.anchor).join(" ") ?? id;
   useEffect(() => {
     const names = anchors.split(" ");
     let frame;
@@ -59,7 +59,7 @@ export default function LinkedChartCard({ id, tabs, ...props }) {
     const hash = "#" + tabs[index].anchor;
     if (window.location.hash !== hash) window.history.pushState(window.history.state, "", hash);
   }
-  const tab = tabs[active];
+  const { anchor, label } = tabs?.[active] ?? { anchor: id, label: props.title };
   return <ChartCard {...props} id={id} tabs={tabs} activeTab={active} onTabChange={select}
-    right={<TabLink key={tab.anchor} anchor={tab.anchor} label={tab.label} />} />;
+    right={<ChartLink key={anchor} anchor={anchor} label={label} />} />;
 }
