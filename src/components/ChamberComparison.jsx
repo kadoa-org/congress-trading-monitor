@@ -16,12 +16,12 @@ function religions({ rows, seats: [d, r] }) {
 
 const palette = {
   Religion: ["#07243b", "#279989", "#60205e", "#498fc2", "#454954", "#c34700"],
-  "Race and ethnicity": ["#07243b", "#498fc2"],
+  "Race and ethnicity": ["#07243b", "#da7900", "#60205e", "#279989", "#454954", "#498fc2"],
   Gender: ["#532258", "#498fc2"],
-  Age: ["#062942", "#184d72", "#146f89", "#399caa"],
+  Age: ["#da7900", "#60205e", "#279989", "#07243b"],
 };
 
-const lightFills = new Set(["#279989", "#498fc2", "#399caa"]);
+const lightFills = new Set(["#279989", "#498fc2", "#da7900"]);
 
 function point(fraction, radius = 100) {
   const angle = fraction * Math.PI * 2;
@@ -43,7 +43,7 @@ function Pie({ rows, column, total, colors, active, interactions }) {
         <path fill={colors[k]} stroke="white" strokeWidth={share < 0.013 ? 0 : share < 0.03 ? 1.25 : 2.6}
           d={`M0 0L${start}A100 100 0 ${arc} 1 ${point(offset / total).join(" ")}Z`} />
         {share >= 0.24 && (active == null || active === k) && <text x={x} y={y} textAnchor="middle" dy=".34em" fill={lightFills.has(colors[k]) ? "black" : "white"}
-          fontWeight="700" fontSize="26">{Math.round(share * 100)}%</text>}
+          fontWeight="700" fontSize="26">{column === 1 ? pct(count) : Math.round(share * 100) + "%"}</text>}
       </g>;
     })}
   </svg>;
@@ -98,6 +98,7 @@ function Distribution({ group }) {
       </table>
     </div>
     {name === "Religion" && <p className="bench-note">Three of 532 members (0.6%) reported no religious affiliation, compared with 28% of US adults. Pew listed 21 members as unknown.</p>}
+    {name === "Race and ethnicity" && <p className="bench-note">Hispanic includes people of any race. All other groups exclude Hispanic people.</p>}
     {name === "Age" && <p className="bench-note">Only 38 members were under 40, including two senators. See <Link to="/insights/congress-generations">how the age of Congress has changed since 1945</Link>.</p>}
   </section>;
 }

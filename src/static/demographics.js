@@ -25,10 +25,20 @@ export const groups = [
   {
     name: "Race and ethnicity", base: "US population", seats: [262, 271],
     href: "https://www.pewresearch.org/short-reads/2025/01/21/119th-congress-brings-new-growth-in-racial-ethnic-diversity-to-capitol-hill/",
-    // 139 members, 84% Democratic. Only 117 of 139 rounds to 84%.
+    // July 2024 resident estimates, age 999 (all ages), divided by TOT_POP.
+    // NHWA, H, NHBA, NHAA, NHIA, NHTOM + NHNA. Round after combining sexes.
+    // Pew: 117 D, 22 R. CRS: 5 Black, 3 Native and 2 Asian Republicans
+    // (5 Asian/Pacific Islander Republicans less 3 nonvoting delegates).
+    // The remaining 12 are Hispanic. All five overlapping members are Democrats.
+    // Count three Black/Hispanic members as Hispanic and two Black/Asian
+    // members as multiracial. Pew's original counts remain in the chamber view.
     rows: [
-      ["White, non-Hispanic", 58, 145, 249, 83],
-      ["All other groups", 42, 117, 22, 16],
+      ["White, non-Hispanic", 57.5, 145, 249, 83],
+      ["Hispanic", 20, 41, 12, 7],
+      ["Black", 12.6, 56, 5, 5],
+      ["Asian", 6.5, 17, 2, 3],
+      ["Native American", 0.7, 1, 3, 1],
+      ["Multiracial or other", 2.7, 2, 0, 0],
     ],
   },
   {
@@ -54,6 +64,7 @@ export const groups = [
 // chamber counts for these groups. Do not infer their party from names.
 // [label, US percentage, Congress, Senate]
 export const raceByChamber = [
+  ["White, non-Hispanic", 58, 394, 83],
   ["Black", 14, 66, 5],
   ["Hispanic", 20, 53, 7],
   ["Asian American", 6, 21, 3],

@@ -10,7 +10,7 @@ function Comparison({ counts = false, chamber = false }) {
     {groups.map(({ name, base, seats, rows }) => {
       const columns = values(rows[0], seats, chamber);
       const visible = chamber && name === "Race and ethnicity"
-        ? [rows[0], ...raceByChamber]
+        ? raceByChamber
         : rows;
       return <table key={name}>
         <caption>{name} <span>{counts ? `${seats[0]} Democrats · ${seats[1]} Republicans` : "US comparison · " + base}</span></caption>
@@ -25,6 +25,7 @@ function Comparison({ counts = false, chamber = false }) {
             {!counts && percent !== null && <span className="demo-track" aria-hidden="true"><i style={{ width: percent + "%" }} /></span>}
           </td>)}
         </tr>)}</tbody>
+        {chamber && name === "Race and ethnicity" && <tfoot><tr><td colSpan={5} style={{ textAlign: "left" }}>Pew counts five House members in two groups. This table uses Pew’s original US estimates.</td></tr></tfoot>}
       </table>;
     })}
   </div>;
@@ -83,7 +84,8 @@ export default function Demographics() {
         <li>We ranked groups by the largest percentage-point difference between either party and the public. For two-part breakdowns, we show one side of the gap.</li>
         <li>Democratic totals include the two independents who caucused with Democrats.</li>
         <li>Pew’s religion survey covered 532 members because it assumed different vacancies. “No affiliation” includes atheists, agnostics and people who chose “nothing in particular.” Pew did not ask about belief or worship. Pew used 2023 surveys of US adults and a 2019–20 survey for the Jewish share.</li>
-        <li>Hispanic people can be of any race. Five House members appear in two groups in the chamber table. Each counts once in the party totals. Pew’s 84%–16% split of 139 minority members implies 117 Democrats and 22 Republicans.</li>
+        <li>We calculated party breakdowns from Pew’s opening-day totals and the <ExtLink href="https://www.everycrsreport.com/files/2025-05-21_R48535_a362bf7c235428f18436e1abbcbf9a30881b0002.pdf">Congressional Research Service</ExtLink>. We excluded nonvoting delegates and derived the Hispanic count by subtraction.</li>
+        <li>For the pies and party tables, we used <ExtLink href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/national/asrh/nc-est2024-alldata-r-file10.csv">July 2024 Census estimates (CSV)</ExtLink>. We counted three Black Hispanic members as Hispanic and two Black Asian members as multiracial. “Multiracial or other” includes Native Hawaiians and Pacific Islanders. “Native American” includes Alaska Natives.</li>
         <li>Race and ethnicity cover the full US population. Gender and age use residents aged 25 and older. We calculated members’ ages on opening day and used July 2025 Census estimates for the public.</li>
       </ul>
     </section>
