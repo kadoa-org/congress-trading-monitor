@@ -1,7 +1,4 @@
 import { useState } from "react";
-import democratic from "../assets/demographics/democratic.svg";
-import republican from "../assets/demographics/republican.svg";
-import usMap from "../assets/demographics/us.svg";
 import { Link } from "../ui";
 import { groups, pct } from "../static/demographics";
 
@@ -81,9 +78,9 @@ function Distribution({ group }) {
     <div className="bench-grid">
       <h3>{name === "Religion" ? "Religious affiliation" : name}</h3>
       <div className="bench-head">
-        <span><img src={democratic} alt="" />Democrats</span>
-        <span><img src={usMap} alt="" />{base}</span>
-        <span><img src={republican} alt="" />Republicans</span>
+        <span><img src="/congress/demographics/democratic.svg" alt="" />Democrats</span>
+        <span><img src="/congress/demographics/us.svg" alt="" />{base}</span>
+        <span><img src="/congress/demographics/republican.svg" alt="" />Republicans</span>
       </div>
       <div className="bench-row">
         <Pie {...pie} column={2} total={d} />
