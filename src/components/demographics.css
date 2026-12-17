@@ -44,7 +44,7 @@
 .bench-head { font-weight: 700; font-size: 18px; align-items: stretch; }
 .bench-head span { padding: 8px 0; border-top: 3px solid currentColor; }
 .bench-head span:first-child { color: #155fa6; }
-.bench-head span:nth-child(2) { color: #08766c; }
+.bench-head span:nth-child(2) { color: #263e56; }
 .bench-head span:last-child { color: #b93827; }
 .benches section { padding: 16px 0 20px; border-top: 1px solid var(--dk-rule-soft); }
 .benches h3 { font: 700 22px/1.3 var(--dk-font); text-align: center; margin: 0 0 13px; }
@@ -118,4 +118,48 @@
   .benches section:first-child { border-top: 0; padding-top: 4px; }
   .benches tbody button { font-weight: 400; }
   .demo-grid th, .demo-grid td { font-size: 15px; }
+}
+
+.bench-head img { display: none; }
+.benches section:first-child .bench-head span { border-top: 0; padding-top: 0; }
+.benches section:first-child .bench-head img {
+  display: block;
+  margin: 0 auto 7px;
+  box-sizing: border-box;
+  width: clamp(44px, 11vw, 72px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 7px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: white;
+  position: relative;
+  z-index: 1;
+}
+.benches section:first-child .bench-head span:nth-child(2) img { padding: 4px; }
+@media (min-width: 761px) {
+  .bench-grid { display: grid; grid-template-columns: 28% 72%; align-items: center; position: relative; }
+  .bench-grid h3 { grid-column: 1; grid-row: 2; text-align: left; margin: 0; padding-right: 10px; }
+  .bench-head, .bench-row { grid-column: 2; gap: 0; }
+  .bench-head { grid-row: 1; }
+  .bench-head span { border: 0; }
+  .bench-row { grid-row: 2; }
+  .bench-grid table { grid-column: 1 / -1; max-width: none; table-layout: fixed; }
+  .bench-grid thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bench-grid th:first-child { width: 28%; padding-right: 10px; }
+  .bench-grid td { text-align: center; width: 24%; padding-inline: 0; }
+  .bench-grid::before, .bench-grid::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: 24%;
+    box-sizing: border-box;
+    pointer-events: none;
+    border: 2px solid;
+    border-radius: 4px;
+  }
+  .bench-grid::before { left: 28%; border-color: #155fa6; }
+  .bench-grid::after { right: 0; border-color: #b93827; }
+  .benches section:first-child .bench-grid::before, .benches section:first-child .bench-grid::after { top: 36px; }
+  .bench-note { max-width: none; }
 }
