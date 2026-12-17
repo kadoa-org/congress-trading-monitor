@@ -163,3 +163,24 @@
   .benches section:first-child .bench-grid::before, .benches section:first-child .bench-grid::after { top: 36px; }
   .bench-note { max-width: none; }
 }
+
+.district-lookup { border-top: 1px solid var(--dk-rule); font: 18px/1.4 var(--dk-font); }
+.district-lookup summary { gap: 16px; }
+.district-lookup > div { max-width: 680px; }
+.district-lookup h3, .district-lookup caption { text-align: left; font-weight: 700; margin: 20px 0 8px; }
+.district-controls { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.district-controls label { flex: 1 1 190px; max-width: 100%; font-size: 16px; font-weight: 700; }
+.district-controls select { display: block; width: 100%; margin-top: 4px; min-height: 44px; border: 2px solid; background: white; color: var(--dk-ink); font: 400 16px var(--dk-font); padding: 4px; }
+.district-lookup table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+.district-lookup th, .district-lookup td { text-align: right; padding: 7px 4px; border-bottom: 1px solid var(--dk-rule-soft); }
+.district-lookup th:first-child { text-align: left; padding-left: 0; }
+.district-lookup tbody th { font-weight: 400; }
+.district-lookup td { width: 20%; --bar: #59636d; }
+.district-lookup td:nth-child(3) { --bar: #116b9e; }
+.district-lookup td:nth-child(4) { --bar: #00786b; }
+.district-lookup .district-note { color: var(--dk-muted); font-size: 15px; }
+.district-lookup button { text-decoration: underline; }
+@media (max-width: 480px) {
+  .district-lookup table { font-size: 14px; }
+  .district-lookup th, .district-lookup td { padding-inline: 2px; }
+}

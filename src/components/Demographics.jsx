@@ -1,3 +1,4 @@
+import DistrictComparison from "./DistrictComparison";
 import { INSIGHTS } from "../insights";
 import ChamberComparison from "./ChamberComparison";
 import { ChartCard } from "../kit";
@@ -77,6 +78,7 @@ export default function Demographics() {
         <span key={name}>{i === 1 ? ", " : i === 2 ? " and " : ""}<ExtLink href={href}>{name.toLowerCase()}</ExtLink></span>)}. Age data from <ExtLink href="https://github.com/unitedstates/congress-legislators">Congress Legislators</ExtLink> and the <ExtLink href={groups[3].href}>US Census Bureau</ExtLink>. The overview groups smaller faiths, including some Christian denominations, under “Other affiliations.”</p>}
     />
     <RepresentationGaps />
+    <DistrictComparison />
     <section className="insight-about">
       <h2>About the data</h2>
       <ul>
