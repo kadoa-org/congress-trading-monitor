@@ -5,16 +5,16 @@ import DistrictComparison from "./DistrictComparison";
 import { INSIGHTS } from "../insights";
 import ChamberComparison from "./ChamberComparison";
 import { ExtLink } from "../ui";
-import { education, groups, pct, values, raceByChamber, representationGaps } from "../static/demographics";
+import { combinedEducation, education, groups, pct, values, raceByChamber, representationGaps } from "../static/demographics";
 import "./demographics.css";
 
 function Education() {
   return <table className="education-comparison">
-    <caption>Education <span>US adults aged 25+ compared with each chamber</span></caption>
-    <thead><tr><th scope="col">Highest degree</th><th scope="col">US</th><th scope="col">House</th><th scope="col">Senate</th></tr></thead>
-    <tbody>{education.rows.map(([label, ...shares]) => <tr key={label}>
+    <caption>Education <span>US adults aged 25+ compared with Congress</span></caption>
+    <thead><tr><th scope="col">Highest degree</th><th scope="col">US</th><th scope="col"><span className="demo-long">Congress</span><span className="demo-short">All</span></th><th scope="col">House</th><th scope="col">Senate</th></tr></thead>
+    <tbody>{education.rows.map(([label, us, house, senate]) => <tr key={label}>
       <th scope="row">{label}</th>
-      {shares.map((share, i) => <td key={i}>{share}%
+      {[us, combinedEducation(house, senate), house, senate].map((share, i) => <td key={i}>{i === 1 ? "≈" + Math.round(share) : share}%
         <span className="demo-track" aria-hidden="true"><i style={{ width: share + "%" }} /></span>
       </td>)}
     </tr>)}</tbody>
@@ -104,7 +104,7 @@ export default function Demographics() {
         <li>Age and gender comparisons cover US residents aged 25 and older. Race and ethnicity cover the <ExtLink href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/national/asrh/nc-est2024-alldata-r-file10.csv">full population</ExtLink>.</li>
         <li>Party charts use Pew and <ExtLink href="https://www.everycrsreport.com/files/2025-05-21_R48535_a362bf7c235428f18436e1abbcbf9a30881b0002.pdf">Congressional Research Service</ExtLink> data. They count Black Hispanic members as Hispanic and Black Asian members as multiracial.</li>
         <li>Pew’s religion survey covered 532 members. “No affiliation” includes atheists, agnostics and people who chose “nothing in particular.”</li>
-        <li>We compared <ExtLink href="https://www.everycrsreport.com/reports/R48535.html">rounded education figures for each chamber</ExtLink> with the <ExtLink href="https://data.census.gov/table/ACSDT1Y2024.B15003">2024 American Community Survey</ExtLink>.</li>
+        <li>We compared <ExtLink href="https://www.everycrsreport.com/reports/R48535.html">rounded education figures for each chamber</ExtLink> with the <ExtLink href="https://data.census.gov/table/ACSDT1Y2024.B15003">2024 American Community Survey</ExtLink>. We weighted each chamber by its number of voting members.</li>
         <li>Each seat counts equally in <ExtLink href="https://www.census.gov/programs-surveys/acs/geography-acs/geography-boundaries-by-year/2024.html">district and state comparisons</ExtLink>. We ranked demographic gaps by how far either party differed from the public.</li>
         <li>We estimated wealth for 176 House members. Excluding scans, amendments and incomplete or open-ended ranges may leave out some of the wealthiest members.</li>
         <li>We used the midpoint of each <ExtLink href="https://ethics.house.gov/wp-content/uploads/2025/04/2024-Final-Instruction-Guide-4-15-2025.pdf">reported range</ExtLink> to subtract debts from assets. Lines show the lowest and highest estimates.</li>

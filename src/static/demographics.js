@@ -109,6 +109,9 @@ const degreeShares = [
   [96, 66], // House
   [99, 78], // Senate
 ];
+// Opening-day voting seats. The chamber percentages are rounded at source.
+export const combinedEducation = (house, senate) => (434 * house + 99 * senate) / 533;
+
 export const education = {
   name: "Education",
   base: "US adults aged 25+",

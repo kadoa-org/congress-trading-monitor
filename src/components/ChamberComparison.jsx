@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "../ui";
-import { education, groups, pct } from "../static/demographics";
+import { combinedEducation, education, groups, pct } from "../static/demographics";
 
 // Group smaller affiliations for the overview. Use the residual for the
 // public because Pew reports several small survey shares as less than 1%.
@@ -50,13 +50,22 @@ function Pie({ rows, column, total, colors, active, interactions }) {
   </svg>;
 }
 
+function Heading({ label, short }) {
+  return short ? <><span className="bench-full">{label}</span><span className="bench-short">{short}</span></> : label;
+}
+
 function Distribution({ group, onCompare }) {
   const { name, base, rows: sourceRows } = group;
   const byChamber = group === education;
   const [left, right] = byChamber ? ["House", "Senate"] : ["Democrats", "Republicans"];
   const [leftTotal, rightTotal] = group.seats ?? [100, 100];
   const colors = palette[name];
-  const rows = name === "Religion" ? religions(group) : sourceRows;
+  const data = name === "Religion" ? religions(group) : sourceRows;
+  // Education reports rounded percentages by chamber. Other rows are member counts.
+  const rows = data.map(([label, us, a, b]) => [
+    label, us, a, b, byChamber ? combinedEducation(a, b) : a + b,
+  ]);
+  const combinedTotal = byChamber ? 100 : leftTotal + rightTotal;
   const [hover, setHover] = useState(null);
   const [pinned, setPinned] = useState(null);
   const [focus, setFocus] = useState(null);
@@ -82,22 +91,26 @@ function Distribution({ group, onCompare }) {
     <div className={byChamber ? "bench-grid bench-chambers" : "bench-grid"}>
       <h3>{byChamber ? "Highest degree" : name === "Religion" ? "Religious affiliation" : name}</h3>
       <div className="bench-head">
-        <span>{!byChamber && <img src="/congress/demographics/democratic.svg" alt="" />}{left}</span>
-        <span><img src="/congress/demographics/us.svg" alt="" />{base}</span>
-        <span>{!byChamber && <img src="/congress/demographics/republican.svg" alt="" />}{right}</span>
+        <span>{!byChamber && <img src="/congress/demographics/democratic.svg" alt="" />}<Heading label={left} short={!byChamber && "Dem."} /></span>
+        <span><img src="/congress/demographics/us.svg" alt="" /><Heading label={base} short={base === "US population" && "US public"} /></span>
+        <span><img src="/congress/demographics/congress.svg" alt="" />Congress</span>
+        <span>{!byChamber && <img src="/congress/demographics/republican.svg" alt="" />}<Heading label={right} short={!byChamber && "Rep."} /></span>
       </div>
       <div className="bench-row">
         <Pie {...pie} column={2} total={leftTotal} />
         <Pie {...pie} column={1} total={100} />
+        <Pie {...pie} column={4} total={combinedTotal} />
         <Pie {...pie} column={3} total={rightTotal} />
       </div>
       <table aria-label={name + (byChamber ? " by chamber" : " by party") + " compared with " + base}>
-        <thead><tr><th scope="col">Group</th><th scope="col">{byChamber ? left : "Dem."}</th><th scope="col">US</th><th scope="col">{byChamber ? right : "Rep."}</th></tr></thead>
-        <tbody>{rows.map(([label, us, leftValue, rightValue], k) => <tr key={label} {...interactions(k)} className={active === k ? "is-active" : undefined}>
+        <thead><tr><th scope="col">Group</th><th scope="col">{byChamber ? left : "Dem."}</th><th scope="col">US</th><th scope="col">Congress</th><th scope="col">{byChamber ? right : "Rep."}</th></tr></thead>
+        <tbody>{rows.map(([label, us, leftValue, rightValue, combined], k) => <tr key={label} {...interactions(k)} className={active === k ? "is-active" : undefined}>
           <th scope="row"><button type="button" aria-pressed={pinned === k}
             onFocus={event => { if (event.target.matches(":focus-visible")) setFocus(k); }}
             onBlur={() => setFocus(null)}><i style={{ backgroundColor: colors[k] }} />{label.replace("Unknown or no answer", "Unknown").replace("Ages ", "")}</button></th>
-          <td>{pct(leftValue * 100 / leftTotal)}</td><td>{pct(us)}</td><td>{pct(rightValue * 100 / rightTotal)}</td>
+          <td>{pct(leftValue * 100 / leftTotal)}</td><td>{pct(us)}</td>
+          <td>{byChamber ? "≈" + Math.round(combined) + "%" : pct(combined * 100 / combinedTotal)}</td>
+          <td>{pct(rightValue * 100 / rightTotal)}</td>
         </tr>)}</tbody>
       </table>
     </div>
