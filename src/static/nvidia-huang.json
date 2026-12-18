@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10",
+ "built": "2026-12-18",
  "sources": {
   "annual": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/69AEAA9D7455ACD585258E27002DDEE1/$FILE/Donald-J-Trump-2026-278ANNUAL.pdf"
  },
@@ -1967,10 +1967,30 @@
   },
   {
    "date": "2026-12-10",
-   "close": 129.02
+   "close": 125.57
+  },
+  {
+   "date": "2026-12-11",
+   "close": 127.53
+  },
+  {
+   "date": "2026-12-14",
+   "close": 123.62
+  },
+  {
+   "date": "2026-12-15",
+   "close": 119.22
+  },
+  {
+   "date": "2026-12-16",
+   "close": 123.28
+  },
+  {
+   "date": "2026-12-17",
+   "close": 137.77
   }
  ],
- "live": true,
+ "live": false,
  "points": {
   "yearEnd": {
    "date": "2025-12-31",
@@ -1989,8 +2009,8 @@
    "close": 165.05
   },
   "latest": {
-   "date": "2026-12-10",
-   "close": 129.02
+   "date": "2026-12-17",
+   "close": 137.77
   }
  },
  "trump": {
@@ -2429,12 +2449,12 @@
     "party": "D",
     "state": "CA",
     "chamber": "house",
-    "trades": 23,
+    "trades": 24,
     "buys": 15,
-    "sells": 8,
-    "low": 550023,
-    "high": 1400000,
-    "last": "2026-10-07"
+    "sells": 9,
+    "low": 551024,
+    "high": 1415000,
+    "last": "2026-11-09"
    },
    {
     "member": "W000802",
@@ -2465,6 +2485,20 @@
     "last": "2026-10-27"
    },
    {
+    "member": "C001123",
+    "id": "house_gilbert_cisneros",
+    "name": "Gilbert Cisneros",
+    "party": "D",
+    "state": "CA",
+    "chamber": "house",
+    "trades": 14,
+    "buys": 5,
+    "sells": 9,
+    "low": 56014,
+    "high": 315000,
+    "last": "2026-11-20"
+   },
+   {
     "member": "M001136",
     "id": "house_lisa_mcclain",
     "name": "Lisa McClain",
@@ -2491,20 +2525,6 @@
     "low": 100001,
     "high": 250000,
     "last": "2025-12-29"
-   },
-   {
-    "member": "C001123",
-    "id": "house_gilbert_cisneros",
-    "name": "Gilbert Cisneros",
-    "party": "D",
-    "state": "CA",
-    "chamber": "house",
-    "trades": 11,
-    "buys": 5,
-    "sells": 6,
-    "low": 39011,
-    "high": 235000,
-    "last": "2026-10-20"
    },
    {
     "member": "B001327",
@@ -2673,6 +2693,20 @@
     "low": 15001,
     "high": 50000,
     "last": "2026-08-11"
+   },
+   {
+    "member": "J000309",
+    "id": "house_jonathan_jackson",
+    "name": "Jonathan Jackson",
+    "party": "D",
+    "state": "IL",
+    "chamber": "house",
+    "trades": 1,
+    "buys": 0,
+    "sells": 1,
+    "low": 15001,
+    "high": 50000,
+    "last": "2026-11-02"
    },
    {
     "member": "J000310",
@@ -4475,6 +4509,14 @@
     "member": "R000619"
    },
    {
+    "date": "2026-11-02",
+    "type": "Sale (Partial)",
+    "label": "$15,001 - $50,000",
+    "low": 15001,
+    "high": 50000,
+    "member": "J000309"
+   },
+   {
     "date": "2026-11-05",
     "type": "Purchase",
     "label": "$1,001 - $15,000",
@@ -4499,6 +4541,14 @@
     "member": "P000603"
    },
    {
+    "date": "2026-11-09",
+    "type": "Sale (Partial)",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "K000389"
+   },
+   {
     "date": "2026-11-10",
     "type": "Purchase",
     "label": "$1,001 - $15,000",
@@ -4515,6 +4565,30 @@
     "member": "M001239"
    },
    {
+    "date": "2026-11-13",
+    "type": "Sale (Partial)",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "C001123"
+   },
+   {
+    "date": "2026-11-20",
+    "type": "Sale (Partial)",
+    "label": "$15,001 - $50,000",
+    "low": 15001,
+    "high": 50000,
+    "member": "C001123"
+   },
+   {
+    "date": "2026-11-20",
+    "type": "Sale (Partial)",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "C001123"
+   },
+   {
     "date": "2026-11-30",
     "type": "Purchase",
     "label": "$1,001 - $15,000",
@@ -4523,7 +4597,7 @@
     "member": "S000168"
    }
   ],
-  "lastFiled": "2026-12-08",
+  "lastFiled": "2026-12-15",
   "lastTrade": "2026-11-30"
  }
 }
