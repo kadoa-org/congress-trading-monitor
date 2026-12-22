@@ -71,15 +71,14 @@ function OwnerChip({ owner }) {
   );
 }
 
-function assetTypeTag(type) {
-  if (!type) return null;
-  const t = String(type).toUpperCase();
-  if (t === "OP" || t === "OPTION" || t.includes("OPTION")) return { label: "OP", title: "Option" };
-  if (t === "BD" || t.includes("BOND") || t === "CS") return { label: "BD", title: "Bond / corporate debt" };
-  if (t === "CT" || t.includes("CRYPTO")) return { label: "CR", title: "Cryptocurrency" };
-  if (t === "MF" || t.includes("FUND")) return { label: "FD", title: "Fund" };
-  return null;
-}
+const ASSET_TAGS = {
+  option: { label: "OP", title: "Option" },
+  bond: { label: "BD", title: "Bond" },
+  structured_note: { label: "SN", title: "Structured note" },
+  preferred: { label: "PF", title: "Preferred stock" },
+  crypto: { label: "CR", title: "Cryptocurrency" },
+  fund: { label: "FD", title: "Fund" },
+};
 
 function AssetTypeChip({ tag }) {
   if (!tag) return null;
@@ -108,7 +107,7 @@ function sideOf(t) {
         : "Sell"
       : isExchange
         ? "Exch"
-        : (t.transaction_type || "—").slice(0, 6);
+        : (t.transaction_type || "–").slice(0, 6);
   const tone = isBuy ? "buy" : isSell ? "sell" : "neutral";
   return { isBuy, isSell, label, tone };
 }
@@ -130,9 +129,7 @@ export default function TradesTable({ trades, tall = false, sortCol, onSort, fil
     const mul = dir === "asc" ? 1 : -1;
     const valueFor = (t) => {
       if (key === "amount") {
-        return t.amount_range_low != null && t.amount_range_high != null
-          ? (t.amount_range_low + t.amount_range_high) / 2
-          : -Infinity;
+        return t.est_value ?? -Infinity;
       }
       if (key === "excess_since" || key === "days_to_file" || key === "ret_since") {
         const v = t[key];
@@ -223,7 +220,7 @@ export default function TradesTable({ trades, tall = false, sortCol, onSort, fil
               </tr>
             )}
             {displayed.map((t) => {
-              const assetTag = assetTypeTag(t.asset_type);
+              const assetTag = ASSET_TAGS[t.asset_class];
               const side = sideOf(t);
               const filerPhoto = filersById?.get?.(t.filer_id);
               const open = openId === t.id;
@@ -274,7 +271,7 @@ export default function TradesTable({ trades, tall = false, sortCol, onSort, fil
                           <TickerBadge ticker={t.ticker} size="sm" />
                         </RowLink>
                       ) : (
-                        <span className="text-[#b1b4b6]">—</span>
+                        <span className="text-[#b1b4b6]">–</span>
                       )}
                       <AssetTypeChip tag={assetTag} />
                     </div>
@@ -315,7 +312,7 @@ export default function TradesTable({ trades, tall = false, sortCol, onSort, fil
                     className="govuk-table__cell govuk-table__cell--numeric tabular-nums whitespace-nowrap"
                     title={
                       t.days_to_file != null
-                        ? `${t.days_to_file} days from transaction to filing${t.is_late ? " (late — STOCK Act requires ≤45)" : ""}`
+                        ? `${t.days_to_file} days from transaction to filing${t.is_late ? " (late: the limit is 45 days)" : ""}`
                         : undefined
                     }
                   >
@@ -334,7 +331,7 @@ export default function TradesTable({ trades, tall = false, sortCol, onSort, fil
 
                   <td className="govuk-table__cell govuk-table__cell--numeric tabular-nums whitespace-nowrap font-medium">
                     {t.excess_since == null ? (
-                      <span className="text-[#b1b4b6]">—</span>
+                      <span className="text-[#b1b4b6]">–</span>
                     ) : (
                       <span style={{ color: t.excess_since >= 0 ? GREEN : RED }}>
                         {`${t.excess_since >= 0 ? "+" : ""}${t.excess_since.toFixed(1)}%`}
@@ -397,7 +394,7 @@ export default function TradesTable({ trades, tall = false, sortCol, onSort, fil
 function MobileTradeCard({ t, filersById, open, onToggle }) {
   const side = sideOf(t);
   const filerPhoto = filersById?.get?.(t.filer_id);
-  const assetTag = assetTypeTag(t.asset_type);
+  const assetTag = ASSET_TAGS[t.asset_class];
   const officeLine = t.chamber
     ? `${t.chamber === "senate" ? "Senate" : "House"} · ${t.party ?? "-"}${t.state ? ` · ${t.state}` : ""}`
     : `${t.level ?? ""} ${t.agency ?? ""}`.trim();
@@ -453,7 +450,7 @@ function MobileTradeCard({ t, filersById, open, onToggle }) {
             <TickerBadge ticker={t.ticker} size="sm" />
           </RowLink>
         ) : (
-          <span className="text-[#b1b4b6] shrink-0">—</span>
+          <span className="text-[#b1b4b6] shrink-0">–</span>
         )}
         <AssetTypeChip tag={assetTag} />
         {cleanAsset && (

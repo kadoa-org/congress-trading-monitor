@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import FilterBar, { applyFilters, defaultFilters } from "../components/FilterBar";
 import { useQueryState } from "../router";
 import TradesTable from "../TradesTable";
-import { fmtInt } from "../ui";
+import { fmtInt, Link } from "../ui";
 
 const FILTER_KEYS = ["q", "source", "type", "size", "late", "party", "state", "asset"];
 const QUERY_DEFAULTS = {
@@ -58,7 +58,7 @@ export default function TradesPage({ data }) {
     const { key, dir } = sortCol;
     const mul = dir === "asc" ? 1 : -1;
     const valued = (t) => {
-      if (key === "amount") return t.amount_range_low != null ? (t.amount_range_low + t.amount_range_high) / 2 : -1;
+      if (key === "amount") return t.est_value ?? -1;
       if (key === "ret_since" || key === "excess_since" || key === "days_to_file") {
         const v = t[key];
         return v == null ? (dir === "asc" ? Infinity : -Infinity) : v;
@@ -77,10 +77,11 @@ export default function TradesPage({ data }) {
   return (
     <div className="dk-container page-main">
       <h1 className="dk-h1">
-        All trades
+        Latest trades
       </h1>
       <p className="govuk-hint">
-        {fmtInt(filtered.length)} of {fmtInt(trades.length)}
+        The {fmtInt(trades.length)} newest of {fmtInt(data.stats?.totalTrades)} disclosed trades. {filtered.length < trades.length && `${fmtInt(filtered.length)} match the filters. `}
+        Older ones are on the pages of each <Link to="/filers">politician</Link> and <Link to="/tickers">stock</Link>.
       </p>
 
       <div className="mb-4">

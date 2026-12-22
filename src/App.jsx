@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import TradingSkeleton from "./components/TradingSkeleton";
 import CommandPalette from "./components/CommandPalette";
 import { SiteFooter } from "./kit";
@@ -10,50 +10,29 @@ import LobbyingPage from "./pages/LobbyingPage";
 import { insightBySlug } from "./insights";
 import FilerPage from "./pages/FilerPage";
 import FilersPage from "./pages/FilersPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import OverviewPage from "./pages/OverviewPage";
 import TickerPage from "./pages/TickerPage";
 import TickersPage from "./pages/TickersPage";
 import TradesPage from "./pages/TradesPage";
 import { useRoute } from "./router";
 import { fetchData } from "./data";
+import { filerTitle, isIndexedTicker, tickerTitle, TITLES } from "./seo";
 
 async function loadAll(seed = {}) {
-  const [stats, trades, filers, tickers, scatter, returns, prices, alphaIndex, adminStats, flows, oversight, lobbyingMcap] = await Promise.all(
-    ["stats", "trades", "filers", "tickers", "scatter", "returns", "prices", "alpha-index", "admin-stats", "flows", "oversight", "lobbying-mcap"]
+  const [stats, trades, filers, tickers, returns, prices, flows, oversight, lobbyingMcap] = await Promise.all(
+    ["stats", "trades", "filers", "tickers", "returns", "prices", "flows", "oversight", "lobbying-mcap"]
       .map((name) => seed[name] ?? fetchData(`${import.meta.env.BASE_URL}data/${name}.json`)),
   );
 
-  return prepareData({ stats, trades, filers, tickers, scatter, returns, prices, "alpha-index": alphaIndex, "admin-stats": adminStats, flows, oversight, "lobbying-mcap": lobbyingMcap });
+  return prepareData({ stats, trades, filers, tickers, returns, prices, flows, oversight, "lobbying-mcap": lobbyingMcap });
 }
 
-function prepareData({ stats = null, trades = [], filers = [], tickers = [], scatter = { filers: [], trades: [] }, returns = [], prices = {}, "alpha-index": alphaIndex, "admin-stats": adminStats, flows = [], oversight = null, "lobbying-mcap": lobbyingMcap = null } = {}) {
-  // Per-filer admin participation. A filer is considered "in" an administration
-  // if they have at least one disclosed trade while that admin was sitting.
-  // Trump II cabinet members are further flagged with `cabinet: true` — executive
-  // branch officials with trades dated on/after 2025-01-20.
-  const T2 = "2025-01-20",
-    T1S = "2017-01-20",
-    T1E = "2021-01-20",
-    BIDS = T1E,
-    BIDE = T2,
-    OBAS = "2009-01-20",
-    OBAE = T1S;
-  const filerAdmins = new Map(); // id -> Set of admin.k
-  for (const t of trades) {
-    const d = t.transaction_date;
-    if (!d || !t.filer_id) continue;
-    if (!filerAdmins.has(t.filer_id)) filerAdmins.set(t.filer_id, new Set());
-    const set = filerAdmins.get(t.filer_id);
-    if (d >= T2) set.add("trump2");
-    else if (d >= BIDS && d < BIDE) set.add("biden");
-    else if (d >= T1S && d < T1E) set.add("trump1");
-    else if (d >= OBAS && d < OBAE) set.add("obama");
-  }
-
+function prepareData({ stats = null, trades = [], filers = [], tickers = [], returns = [], prices = {}, flows = [], oversight = null, "lobbying-mcap": lobbyingMcap = null } = {}) {
+  // An official "of the Trump II cabinet" is anyone in the executive branch with a trade since January 20, 2025.
   const decoratedFilers = filers.map((f) => {
-    const admins = [...(filerAdmins.get(f.id) || [])];
-    const cabinet = f.branch === "executive" && admins.includes("trump2");
-    return { ...f, admins, cabinet };
+    const admins = Object.keys(f.byAdmin ?? {});
+    return { ...f, admins, cabinet: f.branch === "executive" && admins.includes("trump2") };
   });
   const filersById = new Map(decoratedFilers.map((f) => [f.id, f]));
 
@@ -68,11 +47,8 @@ function prepareData({ stats = null, trades = [], filers = [], tickers = [], sca
     trades,
     filers: decoratedFilers,
     tickers,
-    scatter,
     returns: returnsEnriched,
     prices,
-    alphaIndex,
-    adminStats,
     flows,
     oversight,
     lobbyingMcap,
@@ -80,35 +56,19 @@ function prepareData({ stats = null, trades = [], filers = [], tickers = [], sca
   };
 }
 
-const SUFFIX = "Congress Trading Monitor";
-
-// Client-nav title, mirroring the prerendered <title> intent so the browser tab
-// and any JS-rendering crawler stay in sync after pushState navigation. The
-// prerendered static HTML remains the source of truth for first paint.
+// The prerendered page carries the same title (scripts/prerender.mjs); this keeps the tab right after client navigation.
 function routeTitle(route, data) {
   switch (route.name) {
     case "ticker":
-      return `Who Traded ${route.symbol}? Congress Stock Trades | ${SUFFIX}`;
+      return tickerTitle(route.symbol);
     case "filer": {
       const f = data.filersById.get(route.id);
-      return f ? `${f.full_name} Stock Trades | ${SUFFIX}` : `Filer not found | ${SUFFIX}`;
+      return f ? filerTitle(f) : "Page not found";
     }
-    case "filers":
-      return `All Politicians | ${SUFFIX}`;
-    case "tickers":
-      return `Most-Traded Stocks by Congress | ${SUFFIX}`;
-    case "trades":
-      return `Latest Congressional Stock Trades | ${SUFFIX}`;
-    case "insights":
-      return `Insights | ${SUFFIX}`;
     case "insight":
-      return `${insightBySlug(route.slug)?.seoTitle ?? "Insight not found"} | ${SUFFIX}`;
-    case "lobbying":
-      return `Lobbying: Stock Trades in Companies That Lobby Their Committees | ${SUFFIX}`;
-    case "about":
-      return `About the Data | ${SUFFIX}`;
+      return insightBySlug(route.slug)?.seoTitle ?? "Page not found";
     default:
-      return `Congress & Executive Branch Stock Trades | ${SUFFIX}`;
+      return TITLES[route.name] ?? "Page not found";
   }
 }
 
@@ -139,47 +99,24 @@ export default function App({ initialPage = null }) {
     window.scrollTo(0, 0);
   }, [route.name, route.id, route.symbol]);
 
-  // Per-route <head> management. Prerendered pages ship a correct
-  // self-referencing canonical, title, and (implicitly) indexable status. But
-  // an unknown entity URL — a delisted ticker, a deduped/renamed filer, or a
-  // stale inbound link — is served the raw index.html shell via the SPA
-  // rewrite: it returns HTTP 200 while inheriting the *homepage* canonical and
-  // title, i.e. a soft-404 duplicate Google may index. Fix on the client:
-  //   - re-point canonical + title at the current route on every navigation
-  //   - noindex,follow entity pages whose key isn't in the loaded data
-  // notFound is derived from the already-loaded indexes rather than the page's
-  // async fetch state: a ticker in tickers.json always has a detail file and a
-  // filer in filers.json is always prerendered, so "key missing from index"
-  // is exactly the set of pages that fall through to the raw shell.
+  // Title, canonical and robots follow client-side navigation. Addresses that never existed are answered with a real
+  // 404 by the host; here they only occur through an old in-page link.
+  const notFound = route.name === "notFound" || (!loading && !error && (
+    (route.name === "ticker" && !data.tickers.some((t) => t.ticker === route.symbol))
+    || (route.name === "filer" && !data.filersById.has(route.id))
+    || (route.name === "insight" && !insightBySlug(route.slug))));
+  const prerendered = useRef(Boolean(initialPage));
   useEffect(() => {
     if (loading || error) return;
-    const url = `${window.location.origin}${window.location.pathname}`;
-
-    let link = document.head.querySelector('link[rel="canonical"]');
-    if (!link) {
-      link = document.createElement("link");
-      link.rel = "canonical";
-      document.head.appendChild(link);
-    }
-    link.href = url;
-
-    document.title = routeTitle(route, data);
-
-    const notFound =
-      (route.name === "ticker" && !data.tickers.some((t) => t.ticker === route.symbol)) ||
-      (route.name === "filer" && !data.filersById.has(route.id));
-    let robots = document.head.querySelector('meta[name="robots"]');
-    if (notFound) {
-      if (!robots) {
-        robots = document.createElement("meta");
-        robots.name = "robots";
-        document.head.appendChild(robots);
-      }
-      robots.content = "noindex,follow";
-    } else if (robots) {
-      robots.remove();
-    }
-  }, [route.name, route.symbol, route.id, loading, error, data.tickers, data.filersById]);
+    if (prerendered.current) { prerendered.current = false; return; } // the page already carries its own head
+    const link = document.head.querySelector('link[rel="canonical"]') ?? document.head.appendChild(Object.assign(document.createElement("link"), { rel: "canonical" }));
+    link.href = `https://www.kadoa.com${window.location.pathname}`;
+    document.title = notFound ? "Page not found" : routeTitle(route, data);
+    const stock = route.name === "ticker" ? data.tickers.find((t) => t.ticker === route.symbol) : null;
+    document.head.querySelector('meta[name="robots"]')?.remove();
+    if (notFound || (stock && !isIndexedTicker(stock)))
+      document.head.appendChild(Object.assign(document.createElement("meta"), { name: "robots", content: "noindex, follow" }));
+  }, [route.name, route.symbol, route.id, route.slug, loading, error, notFound, data.tickers, data.filersById]);
 
   // Global Cmd+K / Ctrl+K
   useEffect(() => {
@@ -220,15 +157,15 @@ export default function App({ initialPage = null }) {
         <p>Search and dashboard data could not load.</p>
         <button type="button" className="govuk-button" onClick={() => window.location.reload()}>Reload page</button>
       </div>}
-      {/* data.trades already available */}
+      {notFound && <NotFoundPage />}
       {route.name === "filers" && <FilersPage data={data} />}
       {route.name === "tickers" && <TickersPage data={data} />}
       {route.name === "trades" && <TradesPage data={data} />}
       {route.name === "insights" && <InsightsPage data={data} />}
-      {route.name === "insight" && <InsightPage slug={route.slug} data={data} />}
+      {route.name === "insight" && !notFound && <InsightPage slug={route.slug} data={data} />}
       {route.name === "lobbying" && <LobbyingPage data={data} />}
       {route.name === "about" && <AboutPage data={data} />}
-      {route.name === "filer" && (
+      {route.name === "filer" && !notFound && (
         <FilerPage
           key={route.id}
           filerId={route.id}
@@ -240,7 +177,7 @@ export default function App({ initialPage = null }) {
           returns={data.returns}
         />
       )}
-      {route.name === "ticker" && <TickerPage key={route.symbol} symbol={route.symbol} filersById={data.filersById} initialData={initialPage?.route.symbol === route.symbol ? initialPage.tickerData : null} />}
+      {route.name === "ticker" && !notFound && <TickerPage key={route.symbol} symbol={route.symbol} filersById={data.filersById} initialData={initialPage?.route.symbol === route.symbol ? initialPage.tickerData : null} />}
 
       <CommandPalette open={cmdkOpen} onClose={() => setCmdkOpen(false)} filers={data.filers} tickers={data.tickers} />
       <SiteFooter current="congress" />

@@ -2,115 +2,115 @@
   "to": "2026-08",
   "totals": {
     "trump": 31877,
-    "congress": 20973,
-    "members": 175,
+    "congress": 21640,
+    "members": 174,
     "accounts": 8,
     "trumpLo": 1619550877,
     "trumpHi": 5241110000,
-    "congressLo": 614347969,
-    "congressHi": 1830530000,
+    "congressLo": 661256920,
+    "congressHi": 1863801308,
     "monthsAhead": 16
   },
   "months": [
     {
       "month": "2025-01",
       "trump": 1201,
-      "congress": 1278
+      "congress": 1339
     },
     {
       "month": "2025-02",
       "trump": 2563,
-      "congress": 1093
+      "congress": 1105
     },
     {
       "month": "2025-03",
       "trump": 2021,
-      "congress": 1375
+      "congress": 1392
     },
     {
       "month": "2025-04",
       "trump": 2361,
-      "congress": 2012
+      "congress": 2027
     },
     {
       "month": "2025-05",
       "trump": 2644,
-      "congress": 1140
+      "congress": 1148
     },
     {
       "month": "2025-06",
       "trump": 960,
-      "congress": 1254
+      "congress": 1280
     },
     {
       "month": "2025-07",
       "trump": 1367,
-      "congress": 939
+      "congress": 968
     },
     {
       "month": "2025-08",
       "trump": 1658,
-      "congress": 1097
+      "congress": 1115
     },
     {
       "month": "2025-09",
       "trump": 2078,
-      "congress": 982
+      "congress": 1086
     },
     {
       "month": "2025-10",
       "trump": 2236,
-      "congress": 1444
+      "congress": 1471
     },
     {
       "month": "2025-11",
       "trump": 1877,
-      "congress": 835
+      "congress": 850
     },
     {
       "month": "2025-12",
       "trump": 1693,
-      "congress": 910
+      "congress": 934
     },
     {
       "month": "2026-01",
       "trump": 773,
-      "congress": 1411
+      "congress": 1437
     },
     {
       "month": "2026-02",
       "trump": 847,
-      "congress": 765
+      "congress": 793
     },
     {
       "month": "2026-03",
       "trump": 2349,
-      "congress": 1243
+      "congress": 1281
     },
     {
       "month": "2026-04",
       "trump": 1375,
-      "congress": 718
+      "congress": 782
     },
     {
       "month": "2026-05",
       "trump": 1150,
-      "congress": 588
+      "congress": 611
     },
     {
       "month": "2026-06",
       "trump": 1051,
-      "congress": 542
+      "congress": 576
     },
     {
       "month": "2026-07",
       "trump": 1156,
-      "congress": 623
+      "congress": 679
     },
     {
       "month": "2026-08",
       "trump": 517,
-      "congress": 724
+      "congress": 766
     }
   ],
   "chance": {

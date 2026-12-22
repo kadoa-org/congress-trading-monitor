@@ -55,8 +55,8 @@ export default function TickerPage({ symbol, filersById, initialData = null }) {
       if (isBuy) buys++;
       else if (isSell) sells++;
       if (t.is_late) late++;
-      if (t.amount_range_low && t.amount_range_high) vol += (t.amount_range_low + t.amount_range_high) / 2;
-      if (t.excess_since != null) {
+      vol += t.est_value ?? 0;
+      if (isBuy && t.excess_since != null) {
         excessSum += t.excess_since;
         excessCount++;
       }
@@ -76,7 +76,7 @@ export default function TickerPage({ symbol, filersById, initialData = null }) {
       f.count++;
       if (isBuy) f.buys++;
       else if (isSell) f.sells++;
-      if (t.amount_range_low && t.amount_range_high) f.vol += (t.amount_range_low + t.amount_range_high) / 2;
+      f.vol += t.est_value ?? 0;
     }
     const avgExcess = excessCount > 0 ? excessSum / excessCount : null;
     const topFilers = [...byFiler.values()].sort((a, b) => b.count - a.count).slice(0, 12);
@@ -87,6 +87,7 @@ export default function TickerPage({ symbol, filersById, initialData = null }) {
       vol,
       count: trades.length,
       filerCount: byFiler.size,
+      memberCount: [...byFiler.values()].filter((f) => f.branch !== "executive").length,
       topFilers,
       avgExcess,
       scored: excessCount,
@@ -138,8 +139,9 @@ export default function TickerPage({ symbol, filersById, initialData = null }) {
             </p>
           )}
           <p className="govuk-body-s" style={{ color: "#505a5f", marginBottom: 0 }}>
-            traded by <strong style={{ color: "#0b0c0c" }}>{stats.filerCount}</strong> filers,{" "}
-            <strong style={{ color: "#0b0c0c" }}>{fmtInt(stats.count)}</strong> times
+            <strong style={{ color: "#0b0c0c" }}>{fmtInt(stats.memberCount)}</strong> {stats.memberCount === 1 ? "member" : "members"} of Congress
+            {stats.filerCount > stats.memberCount && <> and <strong style={{ color: "#0b0c0c" }}>{fmtInt(stats.filerCount - stats.memberCount)}</strong> {stats.filerCount - stats.memberCount === 1 ? "official" : "officials"}</>} disclosed{" "}
+            <strong style={{ color: "#0b0c0c" }}>{fmtInt(stats.count)}</strong> {stats.count === 1 ? "trade" : "trades"} in {ticker}
             <a
               href={`https://finance.yahoo.com/quote/${encodeURIComponent(ticker)}`}
               target="_blank"
@@ -176,19 +178,19 @@ export default function TickerPage({ symbol, filersById, initialData = null }) {
           <dd className="govuk-summary-list__value tabular-nums">{fmtUSD(stats.vol)}</dd>
         </div>
         <div className="govuk-summary-list__row">
-          <dt className="govuk-summary-list__key">Late filings</dt>
+          <dt className="govuk-summary-list__key">Reported late</dt>
           <dd className="govuk-summary-list__value tabular-nums">{fmtInt(stats.late)}</dd>
         </div>
         {stats.avgExcess != null && (
           <div className="govuk-summary-list__row">
-            <dt className="govuk-summary-list__key">Avg cumulative vs SPY</dt>
+            <dt className="govuk-summary-list__key">Average buy against the S&P 500</dt>
             <dd className="govuk-summary-list__value tabular-nums">
               <span style={{ color: stats.avgExcess >= 0 ? "#0f7a52" : "#ca3535" }}>
                 {stats.avgExcess >= 0 ? "+" : ""}
                 {stats.avgExcess.toFixed(0)}%
               </span>
               <span className="govuk-hint" style={{ marginBottom: 0, display: "block" }}>
-                {stats.scored} scored buys, trade-date to today
+                {fmtInt(stats.scored)} share purchases, from the trade date to today
               </span>
             </dd>
           </div>
@@ -198,7 +200,7 @@ export default function TickerPage({ symbol, filersById, initialData = null }) {
       <ChartCard
         id="timeline-title"
         title="Trades and price"
-        description={`Disclosed ${ticker} trades by members of Congress on the stock's price. Tap or hover for names.`}
+        description={`Disclosed ${ticker} trades by members of Congress and officials on the stock's price. Tap or hover for names.`}
         tabs={[
           { label: "Chart", content: <TradePriceChart trades={trades} history={data?.history ?? []} /> },
           {
@@ -234,7 +236,7 @@ export default function TickerPage({ symbol, filersById, initialData = null }) {
       />
 
       <div className="mb-10">
-        <SectionHeader title="Top holders" subtitle="Ranked by number of trades in this ticker" />
+        <SectionHeader title="Most active traders" subtitle={`By number of ${ticker} trades, with the estimated amount.`} />
         <div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4" style={{ gap: 10 }}>
             {stats.topFilers.map((f) => {
@@ -278,11 +280,11 @@ function PriceTicker({ price }) {
   return (
     <div className="text-right">
       <div className="text-[16px] text-[#505a5f]">
-        Last close <span className="tabular-nums">{price.latest?.date ?? "—"}</span>
+        Last close <span className="tabular-nums">{price.latest?.date ?? "–"}</span>
       </div>
       <div className="flex items-baseline gap-2 justify-end">
         <span className="text-[24px] font-bold tabular-nums text-[#0b0c0c]">
-          ${last != null ? last.toFixed(2) : "—"}
+          ${last != null ? last.toFixed(2) : "–"}
         </span>
         <span className="text-[16px] font-bold tabular-nums" style={{ color: tone }}>
           {change == null ? "" : `${change >= 0 ? "+" : ""}${change.toFixed(2)}%`}

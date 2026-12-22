@@ -38,10 +38,10 @@ export default function CommandPalette({ open, onClose, filers = [], tickers = [
     const out = [];
     // Always offer tab navigation up top
     const tabs = [
-      { type: "page", id: "/", label: "Overview", hint: "Hero + KPIs + scatter" },
-      { type: "page", id: "/filers", label: "Politicians", hint: "Every member of Congress and official" },
-      { type: "page", id: "/tickers", label: "Stocks", hint: "Every stock Congress traded" },
-      { type: "page", id: "/trades", label: "Trades", hint: "Filterable transaction table" },
+      { type: "page", id: "/", label: "Overview", hint: "Headline figures and newest trades" },
+      { type: "page", id: "/filers", label: "Politicians", hint: "Members of Congress and officials" },
+      { type: "page", id: "/tickers", label: "Stocks", hint: "Stocks traded by Congress" },
+      { type: "page", id: "/trades", label: "Trades", hint: "The newest trades, with filters" },
       { type: "page", id: "/about", label: "About", hint: "How the STOCK Act works" },
     ];
     for (const t of tabs) if (!query || t.label.toLowerCase().includes(query)) out.push(t);

@@ -1,70 +1,19 @@
 import React, { useMemo } from "react";
 import { DataTable } from "../kit";
-import { dateInAdmin, findAdmin, fmtInt, fmtUSD, Link, RowLink, SectionHeader } from "../ui";
+import { fmtInt, fmtUSD, Link, RowLink, SectionHeader } from "../ui";
 import { FilerAvatar } from "./TablePrimitives";
 
-// Trump II cabinet spotlight. Surfaces executive-branch officials with any
-// disclosed activity since the 2025 inauguration. Ordered by est. volume,
-// which is more telling than raw trade counts for senior officials who may
-// trade large one-off positions rather than many small ones.
-//
-// Inspired by open-cabinet.org's "What is Trump's cabinet buying?" hero block.
-
-// Buy/sell text colours.
-const BUY = "text-[#0f7a52]";
-const SELL = "text-[#ca3535]";
-
-export default function CabinetSpotlight({ filers, trades }) {
-  const admin = findAdmin("trump2");
-
+// Executive branch officials with trades since the 2025 inauguration, largest estimated volume first. The figures are
+// the pipeline's totals per official and administration (filers.json `byAdmin`), counted over every trade.
+export default function CabinetSpotlight({ filers }) {
   const spotlight = useMemo(() => {
-    const byFiler = new Map();
-    let totalTrades = 0,
-      totalLate = 0,
-      totalVol = 0;
-    const tickerCount = new Map();
-    for (const t of trades) {
-      if (!dateInAdmin(t.transaction_date, admin)) continue;
-      const fid = t.filer_id;
-      if (!fid) continue;
-      const filer = filers.find((f) => f.id === fid);
-      if (!filer || filer.branch !== "executive") continue;
-      if (!byFiler.has(fid)) {
-        byFiler.set(fid, {
-          id: fid,
-          name: t.filer_name,
-          agency: filer.agency,
-          level: filer.level,
-          photo_url: filer.photo_url,
-          branch: filer.branch,
-          trades: 0,
-          buys: 0,
-          sells: 0,
-          volume: 0,
-          late: 0,
-          latest: null,
-        });
-      }
-      const e = byFiler.get(fid);
-      e.trades++;
-      totalTrades++;
-      const tt = (t.transaction_type || "").toLowerCase();
-      if (tt.includes("urchase") || tt === "p") e.buys++;
-      else if (tt.includes("ale") || tt === "s") e.sells++;
-      const mid = t.amount_range_low && t.amount_range_high ? (t.amount_range_low + t.amount_range_high) / 2 : 0;
-      e.volume += mid;
-      totalVol += mid;
-      if (t.is_late) {
-        e.late++;
-        totalLate++;
-      }
-      if (!e.latest || (t.filing_date && t.filing_date > e.latest)) e.latest = t.filing_date;
-      if (t.ticker) tickerCount.set(t.ticker, (tickerCount.get(t.ticker) || 0) + 1);
-    }
-    const officials = [...byFiler.values()].sort((a, b) => b.volume - a.volume);
-    const topTickers = [...tickerCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
-    return { officials, totalTrades, totalLate, totalVol, topTickers };
-  }, [filers, trades, admin]);
+    const officials = filers
+      .filter((f) => f.cabinet)
+      .map((f) => ({ ...f, name: f.full_name, ...f.byAdmin.trump2 }))
+      .sort((a, b) => b.volume - a.volume);
+    const sum = (key) => officials.reduce((total, o) => total + o[key], 0);
+    return { officials, totalTrades: sum("trades"), totalVol: sum("volume") };
+  }, [filers]);
 
   if (spotlight.officials.length === 0) return null;
 
@@ -72,7 +21,7 @@ export default function CabinetSpotlight({ filers, trades }) {
     <div>
       <SectionHeader
         title="Cabinet activity"
-        subtitle={`${fmtInt(spotlight.officials.length)} officials, ${fmtInt(spotlight.totalTrades)} trades, an estimated ${fmtUSD(spotlight.totalVol)} since Jan 20, 2025.`}
+        subtitle={`${fmtInt(spotlight.officials.length)} officials, ${fmtInt(spotlight.totalTrades)} trades, an estimated ${fmtUSD(spotlight.totalVol)} since January 20, 2025.`}
         right={<Link to="/filers?admin=trump2&branch=executive">See all</Link>}
       />
       <DataTable
@@ -107,7 +56,7 @@ export default function CabinetSpotlight({ filers, trades }) {
             key: "agency",
             header: "Agency",
             hideBelow: "sm",
-            render: (o) => <span style={{ color: "var(--dk-muted)" }}>{o.agency || "—"}</span>,
+            render: (o) => <span style={{ color: "var(--dk-muted)" }}>{o.agency || "Not stated"}</span>,
           },
           { key: "trades", header: "Trades", align: "right", render: (o) => fmtInt(o.trades) },
           {

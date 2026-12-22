@@ -4,7 +4,7 @@ import { Section as DkSection, SectionHeading, Tag as DkTag } from "./kit";
 import { navigate, withBase } from "./router";
 
 // Canonical Tailwind class for table column headers.
-// Matches Linear's data-table convention: small, muted, regular case, no tracking —
+// Matches Linear's data-table convention: small, muted, regular case, no tracking:
 // the row content is the hero, headers should barely register.
 // (Uppercase + tracking is Linear's *sidebar-label* style, too shouty for tables
 // and causes narrower columns to wrap on two-word headers like "Buy / Sell mix".)
@@ -12,7 +12,7 @@ export const TABLE_HEADER_CLS = "text-small font-bold text-ink_muted";
 
 // Clickable table-column header with ascending/descending sort indicator.
 // `sort` is a string key (matches sortKey when active). `setSort(newKey)` is
-// called with the column's key — the parent decides how to toggle direction.
+// called with the column's key, the parent decides how to toggle direction.
 export function SortHeader({ label, sortKey, sort, setSort, align = "left" }) {
   const active = sort === sortKey;
   const justify = align === "right" ? "justify-end" : align === "center" ? "justify-center" : "justify-start";
@@ -37,7 +37,7 @@ export function SortHeader({ label, sortKey, sort, setSort, align = "left" }) {
 }
 
 // Soft zebra striping for data tables. Adds a near-invisible band to every other
-// row — the eye catches the pattern and tracks rows across columns without the
+// row, the eye catches the pattern and tracks rows across columns without the
 // noise of full vertical gridlines (which feel Excel-era on a Linear-style canvas).
 export const TABLE_ZEBRA_CLS = "[&>*:nth-child(even)]:bg-muted/30";
 
@@ -62,7 +62,7 @@ function tidyAssetCandidate(raw) {
     .trim();
   // Strip leading "F S: New" / "New" PTR account-state labels
   s = s.replace(/^(?:F\s+S\s*:\s*)?New\s+(?=[A-Z])/, "").trim();
-  // "S O: <account label> D: <description-or-equity>" — keep the post-"D:" tail.
+  // "S O: <account label> D: <description-or-equity>", keep the post-"D:" tail.
   const dCut = s.match(/\bD:\s*([^]*)$/);
   if (dCut && dCut[1].trim().length > 4) s = dCut[1].trim();
   // "DESCRIPTION: Shares received in spinoff from Pentair PLC (PNR) JTnVent Electric"
@@ -134,7 +134,7 @@ export function cleanAssetName(s) {
   out = out.replace(/\s\([A-Za-z]{2,5}\)\s*$/, "").trim();
   // A leading comma/period + lowercase means we're looking at a sentence
   // fragment that bled in from the PTR comment field. Nothing we can salvage.
-  // (Do NOT blank lowercase-starting names — iShares, eBay, iRobot, etc. are valid.)
+  // (Do NOT blank lowercase-starting names, iShares, eBay, iRobot, etc. are valid.)
   if (/^[,.]\s[a-z]/.test(out)) out = "";
   return out;
 }
@@ -149,7 +149,7 @@ export function fmtUSD(n, signed = false) {
   return `${s}$${abs.toFixed(0)}`;
 }
 
-// Compact USD value used inside a range — drops the dollar sign so "$15K - $50K"
+// Compact USD value used inside a range, drops the dollar sign so "$15K - $50K"
 // renders as "$15-50K", and uses "M" where appropriate.
 function fmtShort(n) {
   if (!Number.isFinite(n)) return "";
@@ -158,31 +158,12 @@ function fmtShort(n) {
   return String(n);
 }
 
-// Render a PTR/278-T amount range as "$15-50K", "$1-5M", etc. Prefer the
-// numeric bounds; fall back to the verbatim label if the bounds aren't on
-// the trade; finally fall back to a midpoint placeholder. Used to distinguish
-// otherwise-identical-looking filing rows (e.g. Burgum's same-asset purchases
-// at $15K-50K vs $1K-15K).
+// "$15K-50K", or "$1M+" for the open-ended bands.
 export function fmtAmountRange(t) {
-  const lo = t?.amount_range_low;
-  const hi = t?.amount_range_high;
-  if (Number.isFinite(lo) && Number.isFinite(hi)) {
-    if (lo === hi) return `$${fmtShort(lo)}`;
-    return `$${fmtShort(lo)}-${fmtShort(hi)}`;
-  }
-  if (t?.amount_range_label) {
-    // Compact verbatim labels: "$15,001 - $50,000" → "$15-50K", "Over $50,000,000" → "$50M+". Some filings drop the dash.
-    const overMatch = t.amount_range_label.match(/Over \$([\d,]+)/i);
-    if (overMatch) return `${fmtShort(parseInt(overMatch[1].replace(/,/g, ""), 10))}+`;
-    const m = t.amount_range_label.match(/\$([\d,]+)\s*-?\s*\$([\d,]+)/);
-    if (m) {
-      const a = parseInt(m[1].replace(/,/g, ""), 10);
-      const b = parseInt(m[2].replace(/,/g, ""), 10);
-      return `$${fmtShort(a)}-${fmtShort(b)}`;
-    }
-    return t.amount_range_label;
-  }
-  return "--";
+  const { amount_range_low: low, amount_range_high: high } = t;
+  if (low == null) return t.amount_range_label ?? "Not stated";
+  if (high == null) return `$${fmtShort(low - 1)}+`;
+  return low === high ? `$${fmtShort(low)}` : `$${fmtShort(low)}-${fmtShort(high)}`;
 }
 
 export function fmtInt(n) {
@@ -196,7 +177,7 @@ export function pct(n, digits = 0) {
 }
 
 // Categorical chip. Linear uses lightly-rounded squares (4px radius), regular
-// weight, translucent color backgrounds — not capsule shapes with bold text.
+// weight, translucent color backgrounds, not capsule shapes with bold text.
 // The semantic `buy/sell/warn` tones keep the same rounded-square shape too,
 // since our earlier capsule pill read as "loud status chip" rather than a
 // calm category label.
@@ -241,7 +222,7 @@ export function RowLink({ to, href, onClick, className = "", children, ...rest }
 // External-link icon + uniform tooltip for the "Source" column on every
 // trade row. House/OGE doc_urls open the original PDF directly; Senate
 // doc_urls open the eFD portal detail page (and require one-time terms
-// acceptance — see tooltip). Both look identical in the UI so the column
+// acceptance, see tooltip). Both look identical in the UI so the column
 // reads as one consistent "source" affordance instead of a PDF/non-PDF mix.
 export function SourceLink({ url, className = "" }) {
   if (!url) return null;
@@ -354,7 +335,7 @@ export function PropertyLabel({ children, className = "" }) {
 }
 
 // U.S. presidential administrations. `start` is the inauguration ISO date.
-// `end` is exclusive — left null for the current admin so filtering works.
+// `end` is exclusive, left null for the current administration.
 export const ADMINISTRATIONS = [
   { k: "all", label: "All time", short: "All", start: null, end: null },
   { k: "trump2", label: "Trump II", short: "Trump II", start: "2025-01-20", end: null, party: "R" },
@@ -362,19 +343,6 @@ export const ADMINISTRATIONS = [
   { k: "trump1", label: "Trump I", short: "Trump I", start: "2017-01-20", end: "2021-01-20", party: "R" },
   { k: "obama", label: "Obama", short: "Obama", start: "2009-01-20", end: "2017-01-20", party: "D" },
 ];
-
-export function findAdmin(k) {
-  return ADMINISTRATIONS.find((a) => a.k === k) || ADMINISTRATIONS[0];
-}
-
-// Was the ISO date `d` (YYYY-MM-DD) inside this administration?
-export function dateInAdmin(d, admin) {
-  if (!admin || admin.k === "all") return true;
-  if (!d) return false;
-  if (admin.start && d < admin.start) return false;
-  if (admin.end && d >= admin.end) return false;
-  return true;
-}
 
 // Linear-style segmented control used for admin + scope toggles.
 export function Segmented({ value, onChange, options, size = "default" }) {

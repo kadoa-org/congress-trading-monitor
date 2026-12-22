@@ -32,6 +32,20 @@ import {
 const GREEN = "text-[#0f7a52]";
 const RED = "text-[#ca3535]";
 
+/** What the totals on this page leave out: whole paper reports, and rows in the paper reports that were read. */
+function Unread({ reports, rows, first, last }) {
+  const years = first && (first.slice(0, 4) === last.slice(0, 4) ? `in ${first.slice(0, 4)}` : `from ${first.slice(0, 4)} to ${last.slice(0, 4)}`);
+  const missing = [
+    reports > 0 && `${fmtInt(reports)} ${reports === 1 ? "report" : "reports"} filed on paper ${years}`,
+    rows > 0 && `${fmtInt(rows)} ${rows === 1 ? "row" : "rows"} in other paper reports`,
+  ].filter(Boolean);
+  return (
+    <p className="govuk-inset-text">
+      Not included because the scans are hard to read: {missing.join(", and ")}. The totals here are too low. <Link to="/about#coverage">What is missing</Link>
+    </p>
+  );
+}
+
 function role(f) {
   if (!f) return "";
   if (f.branch === "executive") return `${f.level ?? ""} ${f.agency ?? ""}`.trim() || "Executive branch official";
@@ -88,7 +102,7 @@ export default function FilerPage({ filerId, filersIndex, filersById, prices: pr
       else if (isSell) sells++;
       if (t.is_late) late++;
       if (t.days_to_file != null && t.days_to_file >= 0) lagValues.push(t.days_to_file);
-      const mid = t.amount_range_low && t.amount_range_high ? (t.amount_range_low + t.amount_range_high) / 2 : null;
+      const mid = t.est_value;
       if (mid) volume += mid;
       if (t.ticker) {
         if (!byTicker.has(t.ticker))
@@ -159,14 +173,14 @@ export default function FilerPage({ filerId, filersIndex, filersById, prices: pr
       const totalContribAbs = trades.reduce((s, t) => {
         const tt = (t.transaction_type || "").toLowerCase();
         const isBuy = tt.includes("urchase") || tt === "p";
-        const mid = t.amount_range_low && t.amount_range_high ? (t.amount_range_low + t.amount_range_high) / 2 : null;
+        const mid = t.est_value;
         if (isBuy && t.excess_since != null && mid) return s + Math.abs(t.excess_since * mid);
         return s;
       }, 0);
       for (const t of trades) {
         const tt = (t.transaction_type || "").toLowerCase();
         const isBuy = tt.includes("urchase") || tt === "p";
-        const mid = t.amount_range_low && t.amount_range_high ? (t.amount_range_low + t.amount_range_high) / 2 : null;
+        const mid = t.est_value;
         if (!isBuy || t.excess_since == null || !mid || !t.transaction_date) continue;
         const contribution = t.excess_since * mid;
         alphaDrivers.push({
@@ -286,12 +300,18 @@ export default function FilerPage({ filerId, filersIndex, filersById, prices: pr
             {coverageStart && (
               <span>
                 {" "}
-                · {coverageStart} → {coverageEnd}
+                · trades from {coverageStart} to {coverageEnd}
               </span>
             )}
           </p>
         </div>
       </div>
+
+      <p className="govuk-body-l" style={{ maxWidth: "42em" }}>
+        {filer.full_name} disclosed {fmtInt(stats.count)} {stats.count === 1 ? "trade" : "trades"}: {fmtInt(stats.buys)} {stats.buys === 1 ? "buy" : "buys"} and {fmtInt(stats.sells)} {stats.sells === 1 ? "sale" : "sales"}
+        {stats.topTickers.length > 1 && <>, most often in {stats.topTickers.slice(0, 3).map((t) => t.ticker).join(", ").replace(/, (?=[^,]*$)/, " and ")}</>}.
+      </p>
+      {filer.unread && <Unread {...filer.unread} />}
 
       {/* Key facts as a summary list. */}
       <dl className="govuk-summary-list" style={{ marginBottom: 40 }}>
@@ -299,8 +319,8 @@ export default function FilerPage({ filerId, filersIndex, filersById, prices: pr
           {filer.branch === "executive" ? "Executive branch" : filer.chamber === "senate" ? "Senate" : "House"}
         </FactRow>
         {filer.branch === "executive" && filer.agency && <FactRow label="Agency">{filer.agency}</FactRow>}
-        <FactRow label="Party">{filer.party || "—"}</FactRow>
-        <FactRow label="State">{filer.state || "—"}</FactRow>
+        <FactRow label="Party">{filer.party || "–"}</FactRow>
+        <FactRow label="State">{filer.state || "–"}</FactRow>
         <FactRow label="Trades">
           <span className="tabular-nums">
             {fmtInt(stats.count)} (<span className={GREEN}>{stats.buys} buys</span> ·{" "}
@@ -308,18 +328,18 @@ export default function FilerPage({ filerId, filersIndex, filersById, prices: pr
           </span>
         </FactRow>
         <FactRow label="Estimated volume">
-          <span className="tabular-nums">{stats.volume ? fmtUSD(stats.volume) : "—"}</span>
+          <span className="tabular-nums">{stats.volume ? fmtUSD(stats.volume) : "–"}</span>
         </FactRow>
-        <FactRow label="Late filings">
+        <FactRow label="Reported late">
           {stats.lateShare != null ? (
             <span
               className={`tabular-nums ${stats.lateShare >= 0.25 ? RED : ""}`}
-              title={`${stats.late} of ${stats.count} filings were disclosed more than 45 days after the trade`}
+              title={`${stats.late} of ${stats.count} trades were reported more than 45 days after they were made`}
             >
               {(stats.lateShare * 100).toFixed(0)}% ({stats.late} of {stats.count})
             </span>
           ) : (
-            "—"
+            "–"
           )}
         </FactRow>
         {stats.medianLag != null && (
@@ -410,7 +430,7 @@ function FactRow({ label, children }) {
 
 // Performance by ticker: net contribution to weighted alpha per symbol.
 // Quant desks want to see: 'is alpha from one lucky name or broad-based?'
-const signedPct = (v) => (v == null ? "—" : `${v >= 0 ? "+" : ""}${v.toFixed(0)}%`);
+const signedPct = (v) => (v == null ? "–" : `${v >= 0 ? "+" : ""}${v.toFixed(0)}%`);
 
 function TickerAttributionSection({ rows }) {
   const top = rows.slice(0, 15);
@@ -480,7 +500,7 @@ function TickerAttributionSection({ rows }) {
                               : "text-[#505a5f]"
                       }`}
                     >
-                      {r.tickerHitRate == null ? "—" : `${r.wins} of ${r.scored}`}
+                      {r.tickerHitRate == null ? "–" : `${r.wins} of ${r.scored}`}
                     </td>
                     <td
                       className={`govuk-table__cell govuk-table__cell--numeric tabular-nums font-bold whitespace-nowrap ${
@@ -585,7 +605,7 @@ function AlphaDriversSection({ drivers, trades, asOf }) {
                         {d.ticker ? (
                           <TickerLabel ticker={d.ticker} size="sm" />
                         ) : (
-                          <span className="text-[#505a5f]">—</span>
+                          <span className="text-[#505a5f]">–</span>
                         )}
                       </RowLink>
                     </td>
@@ -652,7 +672,7 @@ function AlphaDriversSection({ drivers, trades, asOf }) {
 
 // Imaginary portfolio: what this filer would be sitting on today if they held
 // every disclosed buy to today's close. Reframes the hold-to-today methodology
-// as a feature rather than a caveat — "If Marshall never sold his 2017 NVDA,
+// as a feature rather than a caveat, "If Marshall never sold his 2017 NVDA,
 // he'd have a $3M tech portfolio today." The math is mid_amount × ret_since.
 function ImaginaryPortfolio({ trades }) {
   const bestNames = useMemo(() => bestAssetNameByTicker(trades), [trades]);
@@ -660,7 +680,7 @@ function ImaginaryPortfolio({ trades }) {
     const buys = trades.filter((t) => {
       const tt = (t.transaction_type || "").toLowerCase();
       const isBuy = tt.includes("urchase") || tt === "p";
-      return isBuy && t.ret_since != null && t.excess_since != null && t.amount_range_low != null;
+      return isBuy && t.ret_since != null && t.excess_since != null && t.est_value;
     });
     if (!buys.length) return null;
 
@@ -669,7 +689,7 @@ function ImaginaryPortfolio({ trades }) {
       spyValue = 0;
     const byTicker = new Map();
     for (const t of buys) {
-      const mid = (t.amount_range_low + t.amount_range_high) / 2;
+      const mid = t.est_value;
       const v = mid * (1 + t.ret_since / 100);
       const sv = mid * (1 + (t.ret_since - t.excess_since) / 100);
       cost += mid;
@@ -718,7 +738,7 @@ function ImaginaryPortfolio({ trades }) {
     <div className="mb-10">
       <SectionHeader
         title="Estimated portfolio"
-        subtitle="Their disclosed buys at today's prices, assuming nothing was sold. Trades are disclosed as ranges, so we use the midpoint."
+        subtitle="Their disclosed buys at today's prices, assuming nothing was sold. Trades are disclosed as ranges, so we use the midpoint. Shares only, without options, bonds and funds."
       />
 
       <KeyFigures

@@ -17,27 +17,8 @@ export const defaultFilters = {
   asset: "all",
 };
 
-// Asset-type buckets we treat as NOT publicly-traded equity. Drawn from raw
-// PTR/278-T asset_type values present in the dataset.
-const NON_PUBLIC_ASSET_TYPES = new Set([
-  "Municipal Security",
-  "Corporate Bond",
-  "Corporate Debt",
-  "Non-Public Stock",
-  "Non-Public Equity",
-  "Commodities/Futures Contract",
-  "Commodity",
-  "Futures",
-  "Cryptocurrency",
-  "Other",
-]);
-
-export function isPubliclyTraded(t) {
-  if (!t.ticker) return false;
-  const at = t.asset_type;
-  if (!at) return true;
-  return !NON_PUBLIC_ASSET_TYPES.has(at);
-}
+const LISTED = new Set(["stock", "option", "fund", "preferred"]);
+export const isPubliclyTraded = (t) => Boolean(t.ticker) && LISTED.has(t.asset_class);
 
 export function applyFilters(trades, filters) {
   return trades.filter((t) => {
@@ -53,7 +34,7 @@ export function applyFilters(trades, filters) {
       if (filters.type === "sell" && !isSell) return false;
     }
     if (filters.size !== "all") {
-      const mid = t.amount_range_low && t.amount_range_high ? (t.amount_range_low + t.amount_range_high) / 2 : null;
+      const mid = t.est_value;
       if (!mid) return false;
       if (filters.size === "small" && !(mid < 50000)) return false;
       if (filters.size === "medium" && !(mid >= 50000 && mid <= 500000)) return false;
@@ -400,7 +381,7 @@ export function InlineSearchInput({ value, onChange, placeholder = "Search…", 
 
 // Linear-style single-select chip. Reuses the filter-chip look for cases where
 // a page has one small enum filter (e.g. chamber on the Filers page). Not
-// removable — the chip stays, its value cycles.
+// removable, the chip stays, its value cycles.
 export function SingleSelectChip({ label, icon: chipIcon, options, value, onChange }) {
   const [open, setOpen] = useState(false);
   const btnRef = useRef(null);

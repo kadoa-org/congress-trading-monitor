@@ -43,7 +43,7 @@ export function FilerAvatar({ filer, size = 28 }) {
 }
 
 // Horizontal proportion bar: buys on the left, sells on the right.
-// The total width represents 100% — each half's width is that side's share
+// The total width represents 100%, each half's width is that side's share
 // of (buys+sells). Neutral-width mode: fixed width, proportion inside.
 export function BuySellBar({ buys = 0, sells = 0, width = 72 }) {
   const total = buys + sells;
@@ -60,7 +60,7 @@ export function BuySellBar({ buys = 0, sells = 0, width = 72 }) {
   );
 }
 
-// Single-color proportion bar — width is value / max.
+// Single-color proportion bar, width is value / max.
 export function ProportionBar({ value, max, color = "#5e6ad2", width = 120 }) {
   const pct = max > 0 ? Math.min(100, (value / max) * 100) : 0;
   return (

@@ -35,7 +35,7 @@ export function parseRoute(pathname = window.location.pathname, search = window.
   if (segments[0] === "insights" && segments[1]) return { name: "insight", slug: decodeURIComponent(segments[1]), query };
   if (segments[0] === "insights") return { name: "insights", query };
   if (segments[0] === "about") return { name: "about", query };
-  return { name: "overview", query };
+  return { name: "notFound", query };
 }
 
 export function useRoute(initialRoute) {

@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18",
+ "built": "2026-12-22",
  "sources": {
   "annual": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/69AEAA9D7455ACD585258E27002DDEE1/$FILE/Donald-J-Trump-2026-278ANNUAL.pdf"
  },
@@ -1988,6 +1988,14 @@
   {
    "date": "2026-12-17",
    "close": 137.77
+  },
+  {
+   "date": "2026-12-18",
+   "close": 141.22
+  },
+  {
+   "date": "2026-12-21",
+   "close": 141.44
   }
  ],
  "live": false,
@@ -2009,8 +2017,8 @@
    "close": 165.05
   },
   "latest": {
-   "date": "2026-12-17",
-   "close": 137.77
+   "date": "2026-12-21",
+   "close": 141.44
   }
  },
  "trump": {
@@ -2113,14 +2121,14 @@
    },
    {
     "date": "2026-03-02",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$500,001 - $1,000,000",
     "low": 500001,
     "high": 1000000
    },
    {
     "date": "2026-03-06",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$250,001 - $500,000",
     "low": 250001,
     "high": 500000
@@ -2141,21 +2149,21 @@
    },
    {
     "date": "2026-03-17",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$500,001 - $1,000,000",
     "low": 500001,
     "high": 1000000
    },
    {
     "date": "2026-03-17",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$500,001 - $1,000,000",
     "low": 500001,
     "high": 1000000
    },
    {
     "date": "2026-03-18",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$50,001 - $100,000",
     "low": 50001,
     "high": 100000
@@ -2169,7 +2177,7 @@
    },
    {
     "date": "2026-03-26",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000
@@ -2197,7 +2205,7 @@
    },
    {
     "date": "2026-04-17",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$1,000,001 - $5,000,000",
     "low": 1000001,
     "high": 5000000
@@ -2225,7 +2233,7 @@
    },
    {
     "date": "2026-05-18",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$500,001 - $1,000,000",
     "low": 500001,
     "high": 1000000
@@ -2239,7 +2247,7 @@
    },
    {
     "date": "2026-06-12",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000
@@ -2260,28 +2268,28 @@
    },
    {
     "date": "2026-06-23",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000
    },
    {
     "date": "2026-06-24",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000
    },
    {
     "date": "2026-07-17",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000
    },
    {
     "date": "2026-07-17",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$500,001 - $1,000,000",
     "low": 500001,
     "high": 1000000
@@ -2316,7 +2324,7 @@
    },
    {
     "date": "2026-08-21",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$500,001 - $1,000,000",
     "low": 500001,
     "high": 1000000
@@ -2365,7 +2373,7 @@
    },
    {
     "date": "2026-09-24",
-    "type": "Sale (Full)",
+    "type": "Sale",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000
@@ -2387,35 +2395,35 @@
   "since": "2025-01-01",
   "members": [
    {
-    "member": "F000110",
+    "member": "house_cleo_fields",
     "id": "house_cleo_fields",
     "name": "Cleo Fields",
     "party": "D",
     "state": "LA",
     "chamber": "house",
-    "trades": 34,
-    "buys": 33,
+    "trades": 50,
+    "buys": 49,
     "sells": 1,
-    "low": 3623034,
-    "high": 10995000,
+    "low": 4592050,
+    "high": 13405000,
     "last": "2026-10-01"
    },
    {
-    "member": "P000197",
+    "member": "house_nancy_pelosi",
     "id": "house_nancy_pelosi",
     "name": "Nancy Pelosi",
     "party": "D",
     "state": "CA",
     "chamber": "house",
-    "trades": 4,
-    "buys": 3,
+    "trades": 2,
+    "buys": 1,
     "sells": 1,
-    "low": 1600004,
-    "high": 6250000,
+    "low": 1250002,
+    "high": 5500000,
     "last": "2026-01-16"
    },
    {
-    "member": "M001157",
+    "member": "house_michaelt_mccaul",
     "id": "house_michaelt_mccaul",
     "name": "Michael T. McCaul",
     "party": "R",
@@ -2429,7 +2437,7 @@
     "last": "2026-02-26"
    },
    {
-    "member": "S001229",
+    "member": "house_jefferson_shreve",
     "id": "house_jefferson_shreve",
     "name": "Jefferson Shreve",
     "party": "R",
@@ -2443,21 +2451,21 @@
     "last": "2025-05-12"
    },
    {
-    "member": "K000389",
+    "member": "house_rohit_khanna",
     "id": "house_rohit_khanna",
-    "name": "Rohit Khanna",
+    "name": "Ro Khanna",
     "party": "D",
     "state": "CA",
     "chamber": "house",
-    "trades": 24,
+    "trades": 22,
     "buys": 15,
-    "sells": 9,
-    "low": 551024,
-    "high": 1415000,
+    "sells": 7,
+    "low": 549022,
+    "high": 1385000,
     "last": "2026-11-09"
    },
    {
-    "member": "W000802",
+    "member": "senate_sheldon_whitehouse",
     "id": "senate_sheldon_whitehouse",
     "name": "Sheldon Whitehouse",
     "party": "D",
@@ -2471,7 +2479,7 @@
     "last": "2026-08-13"
    },
    {
-    "member": "M001204",
+    "member": "house_daniel_meuser",
     "id": "house_daniel_meuser",
     "name": "Daniel Meuser",
     "party": "R",
@@ -2485,9 +2493,9 @@
     "last": "2026-10-27"
    },
    {
-    "member": "C001123",
+    "member": "house_gilbert_cisneros",
     "id": "house_gilbert_cisneros",
-    "name": "Gilbert Cisneros",
+    "name": "Gilbert Ray Cisneros, Jr.",
     "party": "D",
     "state": "CA",
     "chamber": "house",
@@ -2499,9 +2507,9 @@
     "last": "2026-11-20"
    },
    {
-    "member": "M001136",
+    "member": "house_lisa_mcclain",
     "id": "house_lisa_mcclain",
-    "name": "Lisa McClain",
+    "name": "Lisa C. McClain",
     "party": "R",
     "state": "MI",
     "chamber": "house",
@@ -2513,7 +2521,21 @@
     "last": "2025-10-31"
    },
    {
-    "member": "M001190",
+    "member": "senate_ashley_moody",
+    "id": "senate_ashley_moody",
+    "name": "Ashley Moody",
+    "party": "R",
+    "state": "FL",
+    "chamber": "senate",
+    "trades": 2,
+    "buys": 2,
+    "sells": 0,
+    "low": 115002,
+    "high": 300000,
+    "last": "2025-03-21"
+   },
+   {
+    "member": "senate_markwayne_mullin",
     "id": "senate_markwayne_mullin",
     "name": "Markwayne Mullin",
     "party": "R",
@@ -2527,23 +2549,23 @@
     "last": "2025-12-29"
    },
    {
-    "member": "B001327",
+    "member": "house_rob_bresnahan",
     "id": "house_rob_bresnahan",
-    "name": "Rob Bresnahan",
+    "name": "Robert P. Bresnahan, Jr.",
     "party": "R",
     "state": "PA",
     "chamber": "house",
-    "trades": 13,
+    "trades": 14,
     "buys": 8,
-    "sells": 5,
-    "low": 13013,
-    "high": 195000,
+    "sells": 6,
+    "low": 14014,
+    "high": 210000,
     "last": "2025-05-29"
    },
    {
-    "member": "H001094",
+    "member": "house_valerie_hoyle",
     "id": "house_valerie_hoyle",
-    "name": "Valerie Hoyle",
+    "name": "Val T. Hoyle",
     "party": "D",
     "state": "OR",
     "chamber": "house",
@@ -2555,7 +2577,7 @@
     "last": "2025-09-23"
    },
    {
-    "member": "A000383",
+    "member": "senate_alan_armstrong",
     "id": "senate_alan_armstrong",
     "name": "Alan Armstrong",
     "party": "R",
@@ -2569,7 +2591,21 @@
     "last": "2026-03-30"
    },
    {
-    "member": "W000821",
+    "member": "house_jared_moskowitz",
+    "id": "house_jared_moskowitz",
+    "name": "Jared Moskowitz",
+    "party": "D",
+    "state": "FL",
+    "chamber": "house",
+    "trades": 7,
+    "buys": 7,
+    "sells": 0,
+    "low": 7007,
+    "high": 105000,
+    "last": "2025-04-16"
+   },
+   {
+    "member": "house_bruce_westerman",
     "id": "house_bruce_westerman",
     "name": "Bruce Westerman",
     "party": "R",
@@ -2583,35 +2619,7 @@
     "last": "2025-04-21"
    },
    {
-    "member": "M001217",
-    "id": "house_jared_moskowitz",
-    "name": "Jared Moskowitz",
-    "party": "D",
-    "state": "FL",
-    "chamber": "house",
-    "trades": 6,
-    "buys": 6,
-    "sells": 0,
-    "low": 6006,
-    "high": 90000,
-    "last": "2025-04-16"
-   },
-   {
-    "member": "B001236",
-    "id": "senate_john_boozman",
-    "name": "John Boozman",
-    "party": "R",
-    "state": "AR",
-    "chamber": "senate",
-    "trades": 6,
-    "buys": 6,
-    "sells": 0,
-    "low": 6006,
-    "high": 90000,
-    "last": "2026-03-19"
-   },
-   {
-    "member": "G000583",
+    "member": "house_josh_gottheimer",
     "id": "house_josh_gottheimer",
     "name": "Josh Gottheimer",
     "party": "D",
@@ -2625,7 +2633,7 @@
     "last": "2025-06-24"
    },
    {
-    "member": "G000596",
+    "member": "house_marjorietaylor_greene",
     "id": "house_marjorietaylor_greene",
     "name": "Marjorie Taylor Greene",
     "party": "R",
@@ -2639,7 +2647,7 @@
     "last": "2025-05-14"
    },
    {
-    "member": "L000601",
+    "member": "house_greg_landsman",
     "id": "house_greg_landsman",
     "name": "Greg Landsman",
     "party": "D",
@@ -2653,9 +2661,37 @@
     "last": "2025-03-27"
    },
    {
-    "member": "M001239",
+    "member": "senate_john_boozman",
+    "id": "senate_john_boozman",
+    "name": "John Boozman",
+    "party": "R",
+    "state": "AR",
+    "chamber": "senate",
+    "trades": 5,
+    "buys": 5,
+    "sells": 0,
+    "low": 5005,
+    "high": 75000,
+    "last": "2026-03-19"
+   },
+   {
+    "member": "house_mariaelvira_salazar",
+    "id": "house_mariaelvira_salazar",
+    "name": "Maria Elvira Salazar",
+    "party": "R",
+    "state": "FL",
+    "chamber": "house",
+    "trades": 5,
+    "buys": 5,
+    "sells": 0,
+    "low": 5005,
+    "high": 75000,
+    "last": "2026-11-30"
+   },
+   {
+    "member": "house_john_mcguire",
     "id": "house_john_mcguire",
-    "name": "John McGuire",
+    "name": "John J. McGuire III",
     "party": "R",
     "state": "VA",
     "chamber": "house",
@@ -2667,9 +2703,9 @@
     "last": "2026-11-12"
    },
    {
-    "member": "R000619",
+    "member": "house_michael_rulli",
     "id": "house_michael_rulli",
-    "name": "Michael Rulli",
+    "name": "Michael A. Rulli",
     "party": "R",
     "state": "OH",
     "chamber": "house",
@@ -2681,9 +2717,9 @@
     "last": "2026-10-28"
    },
    {
-    "member": "B001288",
+    "member": "senate_corya_booker",
     "id": "senate_corya_booker",
-    "name": "Cory A Booker",
+    "name": "Cory A. Booker",
     "party": "D",
     "state": "NJ",
     "chamber": "senate",
@@ -2695,9 +2731,9 @@
     "last": "2026-08-11"
    },
    {
-    "member": "J000309",
+    "member": "house_jonathan_jackson",
     "id": "house_jonathan_jackson",
-    "name": "Jonathan Jackson",
+    "name": "Jonathan L. Jackson",
     "party": "D",
     "state": "IL",
     "chamber": "house",
@@ -2709,7 +2745,7 @@
     "last": "2026-11-02"
    },
    {
-    "member": "J000310",
+    "member": "house_julie_johnson",
     "id": "house_julie_johnson",
     "name": "Julie Johnson",
     "party": "D",
@@ -2723,7 +2759,7 @@
     "last": "2025-04-07"
    },
    {
-    "member": "S000250",
+    "member": "house_pete_sessions",
     "id": "house_pete_sessions",
     "name": "Pete Sessions",
     "party": "R",
@@ -2737,7 +2773,7 @@
     "last": "2026-10-02"
    },
    {
-    "member": "L000607",
+    "member": "house_samt_liccardo",
     "id": "house_samt_liccardo",
     "name": "Sam T. Liccardo",
     "party": "D",
@@ -2751,7 +2787,7 @@
     "last": "2026-07-21"
    },
    {
-    "member": "M001236",
+    "member": "house_tim_moore",
     "id": "house_tim_moore",
     "name": "Tim Moore",
     "party": "R",
@@ -2765,9 +2801,9 @@
     "last": "2026-03-24"
    },
    {
-    "member": "B001319",
+    "member": "senate_katie_britt",
     "id": "senate_katie_britt",
-    "name": "Katie Britt",
+    "name": "Katie Boyd Britt",
     "party": "R",
     "state": "AL",
     "chamber": "senate",
@@ -2779,21 +2815,7 @@
     "last": "2025-11-07"
    },
    {
-    "member": "S000168",
-    "id": "house_mariaelvira_salazar",
-    "name": "Maria Elvira Salazar",
-    "party": "R",
-    "state": "FL",
-    "chamber": "house",
-    "trades": 3,
-    "buys": 3,
-    "sells": 0,
-    "low": 3003,
-    "high": 45000,
-    "last": "2026-11-30"
-   },
-   {
-    "member": "P000603",
+    "member": "senate_rand_paul",
     "id": "senate_rand_paul",
     "name": "Rand Paul",
     "party": "R",
@@ -2807,7 +2829,21 @@
     "last": "2026-11-09"
    },
    {
-    "member": "E000296",
+    "member": "house_dan_newhouse",
+    "id": "house_dan_newhouse",
+    "name": "Dan Newhouse",
+    "party": "R",
+    "state": "WA",
+    "chamber": "house",
+    "trades": 2,
+    "buys": 0,
+    "sells": 2,
+    "low": 2002,
+    "high": 30000,
+    "last": "2026-07-10"
+   },
+   {
+    "member": "house_dwight_evans",
     "id": "house_dwight_evans",
     "name": "Dwight Evans",
     "party": "D",
@@ -2821,9 +2857,9 @@
     "last": "2025-11-21"
    },
    {
-    "member": "H001096",
+    "member": "house_harriet_hageman",
     "id": "house_harriet_hageman",
-    "name": "Harriet Hageman",
+    "name": "Harriet M. Hageman",
     "party": "R",
     "state": "WY",
     "chamber": "house",
@@ -2835,23 +2871,9 @@
     "last": "2026-10-14"
    },
    {
-    "member": "S001224",
-    "id": "house_keithalan_self",
-    "name": "Keith Alan Self",
-    "party": "R",
-    "state": "TX",
-    "chamber": "house",
-    "trades": 2,
-    "buys": 2,
-    "sells": 0,
-    "low": 2002,
-    "high": 30000,
-    "last": "2025-01-10"
-   },
-   {
-    "member": "K000383",
+    "member": "senate_anguss_kingjr",
     "id": "senate_anguss_kingjr",
-    "name": "Angus S King, Jr.",
+    "name": "Angus S. King, Jr.",
     "party": "I",
     "state": "ME",
     "chamber": "senate",
@@ -2863,35 +2885,7 @@
     "last": "2025-07-21"
    },
    {
-    "member": "N000189",
-    "id": "house_dan_newhouse",
-    "name": "Dan Newhouse",
-    "party": "R",
-    "state": "WA",
-    "chamber": "house",
-    "trades": 1,
-    "buys": 0,
-    "sells": 1,
-    "low": 1001,
-    "high": 15000,
-    "last": "2025-04-11"
-   },
-   {
-    "member": "F000468",
-    "id": "house_elizabeth_fletcher",
-    "name": "Elizabeth Fletcher",
-    "party": "D",
-    "state": "TX",
-    "chamber": "house",
-    "trades": 1,
-    "buys": 0,
-    "sells": 1,
-    "low": 1001,
-    "high": 15000,
-    "last": "2026-04-08"
-   },
-   {
-    "member": "C001108",
+    "member": "house_james_comer",
     "id": "house_james_comer",
     "name": "James Comer",
     "party": "R",
@@ -2905,7 +2899,7 @@
     "last": "2025-01-02"
    },
    {
-    "member": "L000595",
+    "member": "house_julia_letlow",
     "id": "house_julia_letlow",
     "name": "Julia Letlow",
     "party": "R",
@@ -2919,9 +2913,37 @@
     "last": "2025-01-31"
    },
    {
-    "member": "V000139",
+    "member": "house_keithalan_self",
+    "id": "house_keithalan_self",
+    "name": "Keith Self",
+    "party": "R",
+    "state": "TX",
+    "chamber": "house",
+    "trades": 1,
+    "buys": 1,
+    "sells": 0,
+    "low": 1001,
+    "high": 15000,
+    "last": "2025-01-10"
+   },
+   {
+    "member": "house_elizabeth_fletcher",
+    "id": "house_elizabeth_fletcher",
+    "name": "Lizzie Fletcher",
+    "party": "D",
+    "state": "TX",
+    "chamber": "house",
+    "trades": 1,
+    "buys": 0,
+    "sells": 1,
+    "low": 1001,
+    "high": 15000,
+    "last": "2026-04-08"
+   },
+   {
+    "member": "house_matthewrobert_vanepps",
     "id": "house_matthewrobert_vanepps",
-    "name": "Matthew Robert Van Epps",
+    "name": "Matt Van Epps",
     "party": "R",
     "state": "TN",
     "chamber": "house",
@@ -2933,7 +2955,7 @@
     "last": "2026-06-16"
    },
    {
-    "member": "S001185",
+    "member": "house_terria_sewell",
     "id": "house_terria_sewell",
     "name": "Terri A. Sewell",
     "party": "D",
@@ -2954,7 +2976,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "C001108"
+    "member": "house_james_comer"
    },
    {
     "date": "2025-01-06",
@@ -2962,7 +2984,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "W000802"
+    "member": "senate_sheldon_whitehouse"
    },
    {
     "date": "2025-01-08",
@@ -2970,7 +2992,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "G000596"
+    "member": "house_marjorietaylor_greene"
    },
    {
     "date": "2025-01-10",
@@ -2978,15 +3000,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "S001224"
-   },
-   {
-    "date": "2025-01-10",
-    "type": "Purchase",
-    "label": "$1,001 - $15,000",
-    "low": 1001,
-    "high": 15000,
-    "member": "S001224"
+    "member": "house_keithalan_self"
    },
    {
     "date": "2025-01-13",
@@ -2994,7 +3008,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "H001094"
+    "member": "house_valerie_hoyle"
    },
    {
     "date": "2025-01-14",
@@ -3002,15 +3016,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "H001094"
-   },
-   {
-    "date": "2025-01-14",
-    "type": "Purchase",
-    "label": "$250,001 - $500,000",
-    "low": 250001,
-    "high": 500000,
-    "member": "P000197"
+    "member": "senate_john_boozman"
    },
    {
     "date": "2025-01-14",
@@ -3018,7 +3024,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001236"
+    "member": "house_valerie_hoyle"
    },
    {
     "date": "2025-01-16",
@@ -3026,7 +3032,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "G000583"
+    "member": "house_josh_gottheimer"
    },
    {
     "date": "2025-01-17",
@@ -3034,7 +3040,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "G000583"
+    "member": "house_josh_gottheimer"
    },
    {
     "date": "2025-01-21",
@@ -3042,7 +3048,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "G000596"
+    "member": "house_marjorietaylor_greene"
    },
    {
     "date": "2025-01-28",
@@ -3050,7 +3056,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001327"
+    "member": "house_rob_bresnahan"
    },
    {
     "date": "2025-01-28",
@@ -3058,15 +3064,23 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "G000583"
+    "member": "house_josh_gottheimer"
    },
    {
     "date": "2025-01-29",
-    "type": "Sale",
+    "type": "Sale (Full)",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001327"
+    "member": "house_rob_bresnahan"
+   },
+   {
+    "date": "2025-01-29",
+    "type": "Sale (Full)",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_rob_bresnahan"
    },
    {
     "date": "2025-01-29",
@@ -3074,7 +3088,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "G000583"
+    "member": "house_josh_gottheimer"
    },
    {
     "date": "2025-01-30",
@@ -3082,7 +3096,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "M001157"
+    "member": "house_michaelt_mccaul"
    },
    {
     "date": "2025-01-31",
@@ -3090,15 +3104,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "L000595"
+    "member": "house_julia_letlow"
    },
    {
     "date": "2025-02-05",
-    "type": "S (partial)",
+    "type": "Sale (Partial)",
     "label": "$500,001 - $1,000,000",
     "low": 500001,
     "high": 1000000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-02-07",
@@ -3106,15 +3120,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2025-02-11",
-    "type": "S (partial)",
+    "type": "Sale (Partial)",
     "label": "$250,001 - $500,000",
     "low": 250001,
     "high": 500000,
-    "member": "M001204"
+    "member": "house_daniel_meuser"
    },
    {
     "date": "2025-02-24",
@@ -3122,23 +3136,15 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "S001229"
+    "member": "house_jefferson_shreve"
    },
    {
     "date": "2025-02-25",
-    "type": "Sale",
+    "type": "Sale (Full)",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001327"
-   },
-   {
-    "date": "2025-02-26",
-    "type": "S (partial)",
-    "label": "$1,001 - $15,000",
-    "low": 1001,
-    "high": 15000,
-    "member": "L000601"
+    "member": "house_rob_bresnahan"
    },
    {
     "date": "2025-02-26",
@@ -3146,7 +3152,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001236"
+    "member": "senate_john_boozman"
    },
    {
     "date": "2025-02-26",
@@ -3154,7 +3160,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001327"
+    "member": "house_rob_bresnahan"
+   },
+   {
+    "date": "2025-02-26",
+    "type": "Sale (Partial)",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_greg_landsman"
    },
    {
     "date": "2025-03-03",
@@ -3162,15 +3176,15 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "W000821"
+    "member": "house_bruce_westerman"
    },
    {
     "date": "2025-03-03",
-    "type": "Sale",
+    "type": "Sale (Full)",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001327"
+    "member": "house_rob_bresnahan"
    },
    {
     "date": "2025-03-10",
@@ -3178,7 +3192,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001217"
+    "member": "house_jared_moskowitz"
    },
    {
     "date": "2025-03-10",
@@ -3186,15 +3200,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001217"
+    "member": "house_jared_moskowitz"
    },
    {
-    "date": "2025-03-11",
+    "date": "2025-03-10",
     "type": "Purchase",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001217"
+    "member": "house_jared_moskowitz"
    },
    {
     "date": "2025-03-11",
@@ -3202,7 +3216,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001327"
+    "member": "house_rob_bresnahan"
+   },
+   {
+    "date": "2025-03-11",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_jared_moskowitz"
    },
    {
     "date": "2025-03-17",
@@ -3210,23 +3232,39 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "G000596"
+    "member": "house_marjorietaylor_greene"
    },
    {
-    "date": "2025-03-27",
-    "type": "Sale",
+    "date": "2025-03-20",
+    "type": "Purchase",
+    "label": "$100,001 - $250,000",
+    "low": 100001,
+    "high": 250000,
+    "member": "senate_ashley_moody"
+   },
+   {
+    "date": "2025-03-21",
+    "type": "Purchase",
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "L000601"
+    "member": "senate_ashley_moody"
    },
    {
     "date": "2025-03-27",
-    "type": "Sale",
+    "type": "Sale (Full)",
+    "label": "$15,001 - $50,000",
+    "low": 15001,
+    "high": 50000,
+    "member": "house_greg_landsman"
+   },
+   {
+    "date": "2025-03-27",
+    "type": "Sale (Full)",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "L000601"
+    "member": "house_greg_landsman"
    },
    {
     "date": "2025-03-31",
@@ -3234,7 +3272,7 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "S001229"
+    "member": "house_jefferson_shreve"
    },
    {
     "date": "2025-04-03",
@@ -3242,7 +3280,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "E000296"
+    "member": "house_dwight_evans"
    },
    {
     "date": "2025-04-04",
@@ -3250,7 +3288,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2025-04-04",
@@ -3258,7 +3296,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2025-04-04",
@@ -3266,15 +3304,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2025-04-07",
-    "type": "Sale",
+    "type": "Sale (Full)",
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "J000310"
+    "member": "house_julie_johnson"
    },
    {
     "date": "2025-04-07",
@@ -3282,7 +3320,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001217"
+    "member": "house_jared_moskowitz"
    },
    {
     "date": "2025-04-07",
@@ -3290,7 +3328,7 @@
     "label": "$50,001 - $100,000",
     "low": 50001,
     "high": 100000,
-    "member": "S001229"
+    "member": "house_jefferson_shreve"
    },
    {
     "date": "2025-04-08",
@@ -3298,31 +3336,15 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "M001157"
-   },
-   {
-    "date": "2025-04-08",
-    "type": "Sale",
-    "label": "$1,001 - $15,000",
-    "low": 1001,
-    "high": 15000,
-    "member": "K000389"
-   },
-   {
-    "date": "2025-04-08",
-    "type": "Sale",
-    "label": "$1,001 - $15,000",
-    "low": 1001,
-    "high": 15000,
-    "member": "K000389"
+    "member": "house_michaelt_mccaul"
    },
    {
     "date": "2025-04-09",
-    "type": "S (partial)",
+    "type": "Sale (Partial)",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "G000583"
+    "member": "house_josh_gottheimer"
    },
    {
     "date": "2025-04-09",
@@ -3330,7 +3352,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "G000596"
+    "member": "house_marjorietaylor_greene"
    },
    {
     "date": "2025-04-10",
@@ -3338,15 +3360,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "S001185"
+    "member": "house_terria_sewell"
    },
    {
     "date": "2025-04-11",
-    "type": "S (partial)",
+    "type": "Sale (Partial)",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "N000189"
+    "member": "house_dan_newhouse"
    },
    {
     "date": "2025-04-11",
@@ -3354,7 +3376,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001327"
+    "member": "house_rob_bresnahan"
    },
    {
     "date": "2025-04-14",
@@ -3362,7 +3384,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001319"
+    "member": "senate_katie_britt"
    },
    {
     "date": "2025-04-14",
@@ -3370,7 +3392,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "W000802"
+    "member": "senate_sheldon_whitehouse"
    },
    {
     "date": "2025-04-16",
@@ -3378,7 +3400,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001217"
+    "member": "house_jared_moskowitz"
    },
    {
     "date": "2025-04-16",
@@ -3386,15 +3408,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001217"
+    "member": "house_jared_moskowitz"
    },
    {
     "date": "2025-04-21",
-    "type": "Sale",
+    "type": "Sale (Full)",
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "W000821"
+    "member": "house_bruce_westerman"
    },
    {
     "date": "2025-04-30",
@@ -3402,7 +3424,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001319"
+    "member": "senate_katie_britt"
    },
    {
     "date": "2025-05-05",
@@ -3410,7 +3432,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "G000596"
+    "member": "house_marjorietaylor_greene"
    },
    {
     "date": "2025-05-08",
@@ -3418,7 +3440,7 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "S001229"
+    "member": "house_jefferson_shreve"
    },
    {
     "date": "2025-05-09",
@@ -3426,15 +3448,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001327"
+    "member": "house_rob_bresnahan"
    },
    {
     "date": "2025-05-12",
-    "type": "Sale",
+    "type": "Sale (Full)",
     "label": "$500,001 - $1,000,000",
     "low": 500001,
     "high": 1000000,
-    "member": "S001229"
+    "member": "house_jefferson_shreve"
    },
    {
     "date": "2025-05-12",
@@ -3442,7 +3464,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001327"
+    "member": "house_rob_bresnahan"
    },
    {
     "date": "2025-05-13",
@@ -3450,7 +3472,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001236"
+    "member": "senate_john_boozman"
    },
    {
     "date": "2025-05-13",
@@ -3458,15 +3480,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001236"
-   },
-   {
-    "date": "2025-05-13",
-    "type": "Purchase",
-    "label": "$1,001 - $15,000",
-    "low": 1001,
-    "high": 15000,
-    "member": "B001327"
+    "member": "house_rob_bresnahan"
    },
    {
     "date": "2025-05-14",
@@ -3474,7 +3488,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "G000596"
+    "member": "house_marjorietaylor_greene"
    },
    {
     "date": "2025-05-16",
@@ -3482,7 +3496,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001327"
+    "member": "house_rob_bresnahan"
    },
    {
     "date": "2025-05-21",
@@ -3490,7 +3504,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2025-05-23",
@@ -3498,7 +3512,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001327"
+    "member": "house_rob_bresnahan"
    },
    {
     "date": "2025-05-29",
@@ -3506,7 +3520,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001327"
+    "member": "house_rob_bresnahan"
    },
    {
     "date": "2025-06-03",
@@ -3514,7 +3528,7 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-06-03",
@@ -3522,7 +3536,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-06-03",
@@ -3530,7 +3544,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-06-05",
@@ -3538,7 +3552,7 @@
     "label": "$250,001 - $500,000",
     "low": 250001,
     "high": 500000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-06-06",
@@ -3546,7 +3560,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "H001094"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2025-06-06",
@@ -3554,7 +3568,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_valerie_hoyle"
    },
    {
     "date": "2025-06-09",
@@ -3562,7 +3576,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "H001094"
+    "member": "house_valerie_hoyle"
+   },
+   {
+    "date": "2025-06-09",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_lisa_mcclain"
    },
    {
     "date": "2025-06-09",
@@ -3570,7 +3592,7 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-06-09",
@@ -3578,23 +3600,15 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "F000110"
-   },
-   {
-    "date": "2025-06-09",
-    "type": "Purchase",
-    "label": "$1,001 - $15,000",
-    "low": 1001,
-    "high": 15000,
-    "member": "M001136"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-06-10",
-    "type": "S (partial)",
+    "type": "Sale (Partial)",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001136"
+    "member": "house_lisa_mcclain"
    },
    {
     "date": "2025-06-11",
@@ -3602,7 +3616,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001136"
+    "member": "house_lisa_mcclain"
    },
    {
     "date": "2025-06-16",
@@ -3610,7 +3624,7 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "M001157"
+    "member": "house_michaelt_mccaul"
    },
    {
     "date": "2025-06-17",
@@ -3618,7 +3632,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001136"
+    "member": "house_lisa_mcclain"
    },
    {
     "date": "2025-06-20",
@@ -3626,7 +3640,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2025-06-24",
@@ -3634,7 +3648,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "G000583"
+    "member": "house_josh_gottheimer"
    },
    {
     "date": "2025-06-25",
@@ -3642,15 +3656,15 @@
     "label": "$50,001 - $100,000",
     "low": 50001,
     "high": 100000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
-    "date": "2025-06-26",
+    "date": "2025-06-25",
     "type": "Purchase",
-    "label": "$1,000,001 - $5,000,000",
-    "low": 1000001,
-    "high": 5000000,
-    "member": "F000110"
+    "label": "$50,001 - $100,000",
+    "low": 50001,
+    "high": 100000,
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-06-26",
@@ -3658,7 +3672,15 @@
     "label": "$50,001 - $100,000",
     "low": 50001,
     "high": 100000,
-    "member": "M001136"
+    "member": "house_lisa_mcclain"
+   },
+   {
+    "date": "2025-06-26",
+    "type": "Purchase",
+    "label": "$1,000,001 - $5,000,000",
+    "low": 1000001,
+    "high": 5000000,
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-06-27",
@@ -3666,7 +3688,7 @@
     "label": "$500,001 - $1,000,000",
     "low": 500001,
     "high": 1000000,
-    "member": "M001157"
+    "member": "house_michaelt_mccaul"
    },
    {
     "date": "2025-06-30",
@@ -3674,7 +3696,15 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2025-06-30",
+    "type": "Purchase",
+    "label": "$100,001 - $250,000",
+    "low": 100001,
+    "high": 250000,
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-07-02",
@@ -3682,7 +3712,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2025-07-07",
@@ -3690,7 +3720,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "W000802"
+    "member": "senate_sheldon_whitehouse"
    },
    {
     "date": "2025-07-10",
@@ -3698,7 +3728,15 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2025-07-10",
+    "type": "Purchase",
+    "label": "$100,001 - $250,000",
+    "low": 100001,
+    "high": 250000,
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-07-14",
@@ -3706,7 +3744,7 @@
     "label": "$50,001 - $100,000",
     "low": 50001,
     "high": 100000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-07-14",
@@ -3714,7 +3752,15 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2025-07-14",
+    "type": "Purchase",
+    "label": "$100,001 - $250,000",
+    "low": 100001,
+    "high": 250000,
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-07-14",
@@ -3722,7 +3768,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-07-16",
@@ -3730,7 +3776,7 @@
     "label": "$50,001 - $100,000",
     "low": 50001,
     "high": 100000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-07-16",
@@ -3738,7 +3784,15 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2025-07-16",
+    "type": "Purchase",
+    "label": "$100,001 - $250,000",
+    "low": 100001,
+    "high": 250000,
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-07-16",
@@ -3746,7 +3800,15 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2025-07-16",
+    "type": "Purchase",
+    "label": "$50,001 - $100,000",
+    "low": 50001,
+    "high": 100000,
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-07-17",
@@ -3754,7 +3816,23 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2025-07-17",
+    "type": "Purchase",
+    "label": "$100,001 - $250,000",
+    "low": 100001,
+    "high": 250000,
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2025-07-17",
+    "type": "Purchase",
+    "label": "$100,001 - $250,000",
+    "low": 100001,
+    "high": 250000,
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-07-17",
@@ -3762,7 +3840,15 @@
     "label": "$50,001 - $100,000",
     "low": 50001,
     "high": 100000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2025-07-17",
+    "type": "Purchase",
+    "label": "$50,001 - $100,000",
+    "low": 50001,
+    "high": 100000,
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-07-21",
@@ -3770,7 +3856,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000383"
+    "member": "senate_anguss_kingjr"
    },
    {
     "date": "2025-07-29",
@@ -3778,7 +3864,7 @@
     "label": "$50,001 - $100,000",
     "low": 50001,
     "high": 100000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-07-29",
@@ -3786,15 +3872,23 @@
     "label": "$250,001 - $500,000",
     "low": 250001,
     "high": 500000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-07-31",
-    "type": "Sale",
+    "type": "Sale (Full)",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "R000619"
+    "member": "house_michael_rulli"
+   },
+   {
+    "date": "2025-08-01",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_michael_rulli"
    },
    {
     "date": "2025-08-01",
@@ -3802,7 +3896,7 @@
     "label": "$50,001 - $100,000",
     "low": 50001,
     "high": 100000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-08-01",
@@ -3810,15 +3904,7 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "F000110"
-   },
-   {
-    "date": "2025-08-01",
-    "type": "Purchase",
-    "label": "$1,001 - $15,000",
-    "low": 1001,
-    "high": 15000,
-    "member": "R000619"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-08-06",
@@ -3826,7 +3912,7 @@
     "label": "$50,001 - $100,000",
     "low": 50001,
     "high": 100000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-08-13",
@@ -3834,7 +3920,23 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2025-08-13",
+    "type": "Purchase",
+    "label": "$100,001 - $250,000",
+    "low": 100001,
+    "high": 250000,
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2025-08-13",
+    "type": "Purchase",
+    "label": "$100,001 - $250,000",
+    "low": 100001,
+    "high": 250000,
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-08-15",
@@ -3842,7 +3944,7 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-08-15",
@@ -3850,7 +3952,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-08-20",
@@ -3858,7 +3960,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-08-21",
@@ -3866,7 +3968,7 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "M001157"
+    "member": "house_michaelt_mccaul"
    },
    {
     "date": "2025-08-22",
@@ -3874,15 +3976,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001236"
-   },
-   {
-    "date": "2025-08-22",
-    "type": "Purchase",
-    "label": "$15,001 - $50,000",
-    "low": 15001,
-    "high": 50000,
-    "member": "F000110"
+    "member": "senate_john_boozman"
    },
    {
     "date": "2025-08-22",
@@ -3890,7 +3984,23 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001157"
+    "member": "house_michaelt_mccaul"
+   },
+   {
+    "date": "2025-08-22",
+    "type": "Purchase",
+    "label": "$15,001 - $50,000",
+    "low": 15001,
+    "high": 50000,
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2025-08-22",
+    "type": "Purchase",
+    "label": "$15,001 - $50,000",
+    "low": 15001,
+    "high": 50000,
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-08-29",
@@ -3898,7 +4008,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001157"
+    "member": "house_michaelt_mccaul"
    },
    {
     "date": "2025-09-03",
@@ -3906,7 +4016,7 @@
     "label": "$50,001 - $100,000",
     "low": 50001,
     "high": 100000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-09-04",
@@ -3914,7 +4024,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "W000802"
+    "member": "senate_sheldon_whitehouse"
    },
    {
     "date": "2025-09-05",
@@ -3922,15 +4032,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2025-09-23",
-    "type": "Sale",
+    "type": "Sale (Full)",
     "label": "$50,001 - $100,000",
     "low": 50001,
     "high": 100000,
-    "member": "H001094"
+    "member": "house_valerie_hoyle"
    },
    {
     "date": "2025-10-17",
@@ -3938,7 +4048,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "C001123"
+    "member": "house_gilbert_cisneros"
    },
    {
     "date": "2025-10-20",
@@ -3946,7 +4056,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "W000802"
+    "member": "senate_sheldon_whitehouse"
    },
    {
     "date": "2025-10-27",
@@ -3954,7 +4064,7 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "M001157"
+    "member": "house_michaelt_mccaul"
    },
    {
     "date": "2025-10-30",
@@ -3962,15 +4072,15 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "M001136"
+    "member": "house_lisa_mcclain"
    },
    {
     "date": "2025-10-30",
-    "type": "Sale",
+    "type": "Sale (Full)",
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "M001136"
+    "member": "house_lisa_mcclain"
    },
    {
     "date": "2025-10-30",
@@ -3978,7 +4088,7 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-10-30",
@@ -3986,15 +4096,15 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
    },
    {
     "date": "2025-10-31",
-    "type": "Sale",
+    "type": "Sale (Full)",
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "M001136"
+    "member": "house_lisa_mcclain"
    },
    {
     "date": "2025-11-07",
@@ -4002,7 +4112,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001319"
+    "member": "senate_katie_britt"
    },
    {
     "date": "2025-11-07",
@@ -4010,7 +4120,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2025-11-18",
@@ -4018,7 +4128,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "C001123"
+    "member": "house_gilbert_cisneros"
    },
    {
     "date": "2025-11-21",
@@ -4026,7 +4136,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "E000296"
+    "member": "house_dwight_evans"
    },
    {
     "date": "2025-11-24",
@@ -4034,7 +4144,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2025-12-05",
@@ -4042,7 +4152,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2025-12-19",
@@ -4050,15 +4160,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "C001123"
-   },
-   {
-    "date": "2025-12-24",
-    "type": "Sale (Partial)",
-    "label": "$1,001 - $15,000",
-    "low": 1001,
-    "high": 15000,
-    "member": "C001123"
+    "member": "house_gilbert_cisneros"
    },
    {
     "date": "2025-12-24",
@@ -4066,7 +4168,15 @@
     "label": "$1,000,001 - $5,000,000",
     "low": 1000001,
     "high": 5000000,
-    "member": "P000197"
+    "member": "house_nancy_pelosi"
+   },
+   {
+    "date": "2025-12-24",
+    "type": "Sale (Partial)",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_gilbert_cisneros"
    },
    {
     "date": "2025-12-29",
@@ -4074,15 +4184,7 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "M001190"
-   },
-   {
-    "date": "2025-12-30",
-    "type": "Purchase",
-    "label": "$100,001 - $250,000",
-    "low": 100001,
-    "high": 250000,
-    "member": "P000197"
+    "member": "senate_markwayne_mullin"
    },
    {
     "date": "2026-01-09",
@@ -4090,7 +4192,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "W000802"
+    "member": "senate_sheldon_whitehouse"
    },
    {
     "date": "2026-01-09",
@@ -4098,15 +4200,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "W000802"
+    "member": "senate_sheldon_whitehouse"
    },
    {
     "date": "2026-01-14",
-    "type": "S (partial)",
+    "type": "Sale (Partial)",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001204"
+    "member": "house_daniel_meuser"
    },
    {
     "date": "2026-01-16",
@@ -4114,7 +4216,7 @@
     "label": "$250,001 - $500,000",
     "low": 250001,
     "high": 500000,
-    "member": "P000197"
+    "member": "house_nancy_pelosi"
    },
    {
     "date": "2026-01-23",
@@ -4122,7 +4224,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2026-01-29",
@@ -4130,23 +4232,15 @@
     "label": "$500,001 - $1,000,000",
     "low": 500001,
     "high": 1000000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2026-01-30",
-    "type": "S (partial)",
+    "type": "Sale (Partial)",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001204"
-   },
-   {
-    "date": "2026-01-30",
-    "type": "Purchase",
-    "label": "$1,001 - $15,000",
-    "low": 1001,
-    "high": 15000,
-    "member": "M001239"
+    "member": "house_daniel_meuser"
    },
    {
     "date": "2026-01-30",
@@ -4154,7 +4248,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "C001123"
+    "member": "house_gilbert_cisneros"
+   },
+   {
+    "date": "2026-01-30",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_john_mcguire"
    },
    {
     "date": "2026-02-24",
@@ -4162,7 +4264,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2026-02-25",
@@ -4170,7 +4272,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001204"
+    "member": "house_daniel_meuser"
    },
    {
     "date": "2026-02-26",
@@ -4178,7 +4280,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001157"
+    "member": "house_michaelt_mccaul"
    },
    {
     "date": "2026-03-13",
@@ -4186,7 +4288,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "C001123"
+    "member": "house_gilbert_cisneros"
    },
    {
     "date": "2026-03-19",
@@ -4194,15 +4296,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "B001236"
+    "member": "senate_john_boozman"
    },
    {
     "date": "2026-03-24",
-    "type": "Sale",
+    "type": "Sale (Full)",
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "M001236"
+    "member": "house_tim_moore"
    },
    {
     "date": "2026-03-25",
@@ -4210,7 +4312,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001204"
+    "member": "house_daniel_meuser"
    },
    {
     "date": "2026-03-25",
@@ -4218,7 +4320,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "C001123"
+    "member": "house_gilbert_cisneros"
    },
    {
     "date": "2026-03-27",
@@ -4226,7 +4328,7 @@
     "label": "$50,001 - $100,000",
     "low": 50001,
     "high": 100000,
-    "member": "A000383"
+    "member": "senate_alan_armstrong"
    },
    {
     "date": "2026-03-30",
@@ -4234,7 +4336,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "A000383"
+    "member": "senate_alan_armstrong"
    },
    {
     "date": "2026-04-08",
@@ -4242,7 +4344,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "F000468"
+    "member": "house_elizabeth_fletcher"
    },
    {
     "date": "2026-04-13",
@@ -4250,7 +4352,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2026-04-14",
@@ -4258,7 +4360,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "C001123"
+    "member": "house_gilbert_cisneros"
    },
    {
     "date": "2026-04-15",
@@ -4266,7 +4368,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001239"
+    "member": "house_john_mcguire"
    },
    {
     "date": "2026-04-24",
@@ -4274,7 +4376,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001204"
+    "member": "house_daniel_meuser"
    },
    {
     "date": "2026-04-29",
@@ -4282,7 +4384,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "H001096"
+    "member": "house_harriet_hageman"
    },
    {
     "date": "2026-05-01",
@@ -4290,7 +4392,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2026-05-08",
@@ -4298,7 +4400,7 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "W000802"
+    "member": "senate_sheldon_whitehouse"
    },
    {
     "date": "2026-05-08",
@@ -4306,7 +4408,7 @@
     "label": "$100,001 - $250,000",
     "low": 100001,
     "high": 250000,
-    "member": "W000802"
+    "member": "senate_sheldon_whitehouse"
    },
    {
     "date": "2026-05-27",
@@ -4314,7 +4416,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001204"
+    "member": "house_daniel_meuser"
    },
    {
     "date": "2026-06-05",
@@ -4322,15 +4424,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2026-06-16",
-    "type": "Sale",
+    "type": "Sale (Full)",
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "V000139"
+    "member": "house_matthewrobert_vanepps"
    },
    {
     "date": "2026-06-25",
@@ -4338,7 +4440,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "R000619"
+    "member": "house_michael_rulli"
    },
    {
     "date": "2026-06-26",
@@ -4346,7 +4448,23 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2026-06-26",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2026-06-26",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_cleo_fields"
    },
    {
     "date": "2026-06-30",
@@ -4354,7 +4472,15 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "W000802"
+    "member": "senate_sheldon_whitehouse"
+   },
+   {
+    "date": "2026-07-10",
+    "type": "Sale (Partial)",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_dan_newhouse"
    },
    {
     "date": "2026-07-17",
@@ -4362,7 +4488,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "C001123"
+    "member": "house_gilbert_cisneros"
    },
    {
     "date": "2026-07-21",
@@ -4370,7 +4496,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "L000607"
+    "member": "house_samt_liccardo"
    },
    {
     "date": "2026-08-11",
@@ -4378,7 +4504,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "B001288"
+    "member": "senate_corya_booker"
    },
    {
     "date": "2026-08-13",
@@ -4386,7 +4512,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "W000802"
+    "member": "senate_sheldon_whitehouse"
    },
    {
     "date": "2026-08-13",
@@ -4394,15 +4520,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "W000802"
-   },
-   {
-    "date": "2026-08-18",
-    "type": "Purchase",
-    "label": "$1,001 - $15,000",
-    "low": 1001,
-    "high": 15000,
-    "member": "M001239"
+    "member": "senate_sheldon_whitehouse"
    },
    {
     "date": "2026-08-18",
@@ -4410,7 +4528,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "C001123"
+    "member": "house_gilbert_cisneros"
+   },
+   {
+    "date": "2026-08-18",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_john_mcguire"
    },
    {
     "date": "2026-08-31",
@@ -4418,7 +4544,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001204"
+    "member": "house_daniel_meuser"
    },
    {
     "date": "2026-09-04",
@@ -4426,7 +4552,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2026-09-23",
@@ -4434,7 +4560,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2026-09-25",
@@ -4442,7 +4568,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001204"
+    "member": "house_daniel_meuser"
    },
    {
     "date": "2026-10-01",
@@ -4450,15 +4576,31 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "F000110"
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2026-10-01",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_cleo_fields"
+   },
+   {
+    "date": "2026-10-01",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_cleo_fields"
    },
    {
     "date": "2026-10-02",
-    "type": "Sale",
+    "type": "Sale (Full)",
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "S000250"
+    "member": "house_pete_sessions"
    },
    {
     "date": "2026-10-07",
@@ -4466,7 +4608,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2026-10-14",
@@ -4474,7 +4616,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "H001096"
+    "member": "house_harriet_hageman"
    },
    {
     "date": "2026-10-20",
@@ -4482,7 +4624,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "C001123"
+    "member": "house_gilbert_cisneros"
    },
    {
     "date": "2026-10-23",
@@ -4490,7 +4632,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "S000168"
+    "member": "house_mariaelvira_salazar"
+   },
+   {
+    "date": "2026-10-23",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_mariaelvira_salazar"
    },
    {
     "date": "2026-10-27",
@@ -4498,7 +4648,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001204"
+    "member": "house_daniel_meuser"
    },
    {
     "date": "2026-10-28",
@@ -4506,7 +4656,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "R000619"
+    "member": "house_michael_rulli"
    },
    {
     "date": "2026-11-02",
@@ -4514,7 +4664,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "J000309"
+    "member": "house_jonathan_jackson"
    },
    {
     "date": "2026-11-05",
@@ -4522,7 +4672,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "P000603"
+    "member": "senate_rand_paul"
    },
    {
     "date": "2026-11-07",
@@ -4530,7 +4680,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "P000603"
+    "member": "senate_rand_paul"
    },
    {
     "date": "2026-11-09",
@@ -4538,7 +4688,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "P000603"
+    "member": "senate_rand_paul"
    },
    {
     "date": "2026-11-09",
@@ -4546,7 +4696,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "K000389"
+    "member": "house_rohit_khanna"
    },
    {
     "date": "2026-11-10",
@@ -4554,7 +4704,15 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "S000168"
+    "member": "house_mariaelvira_salazar"
+   },
+   {
+    "date": "2026-11-10",
+    "type": "Purchase",
+    "label": "$1,001 - $15,000",
+    "low": 1001,
+    "high": 15000,
+    "member": "house_mariaelvira_salazar"
    },
    {
     "date": "2026-11-12",
@@ -4562,7 +4720,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "M001239"
+    "member": "house_john_mcguire"
    },
    {
     "date": "2026-11-13",
@@ -4570,7 +4728,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "C001123"
+    "member": "house_gilbert_cisneros"
    },
    {
     "date": "2026-11-20",
@@ -4578,7 +4736,7 @@
     "label": "$15,001 - $50,000",
     "low": 15001,
     "high": 50000,
-    "member": "C001123"
+    "member": "house_gilbert_cisneros"
    },
    {
     "date": "2026-11-20",
@@ -4586,7 +4744,7 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "C001123"
+    "member": "house_gilbert_cisneros"
    },
    {
     "date": "2026-11-30",
@@ -4594,10 +4752,10 @@
     "label": "$1,001 - $15,000",
     "low": 1001,
     "high": 15000,
-    "member": "S000168"
+    "member": "house_mariaelvira_salazar"
    }
   ],
-  "lastFiled": "2026-12-15",
+  "lastFiled": "2026-12-17",
   "lastTrade": "2026-11-30"
  }
 }

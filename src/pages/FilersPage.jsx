@@ -170,7 +170,7 @@ function FilersTable({ filtered, sort, setSort, onClear }) {
                     <span className={RED}>{f.sales || 0}</span>
                   </td>
                   <td className="govuk-table__cell govuk-table__cell--numeric tabular-nums text-[#505a5f]">
-                    {f.est_volume ? fmtUSD(f.est_volume) : "—"}
+                    {f.est_volume ? fmtUSD(f.est_volume) : "–"}
                   </td>
                   <td className="govuk-table__cell govuk-table__cell--numeric tabular-nums whitespace-nowrap">
                     {f.late_filings > 0 ? (
@@ -181,12 +181,12 @@ function FilersTable({ filtered, sort, setSort, onClear }) {
                         <span className="text-[#505a5f]">({f.late_filings})</span>
                       </>
                     ) : (
-                      <span className="text-[#505a5f]">—</span>
+                      <span className="text-[#505a5f]">–</span>
                     )}
                   </td>
                   <td className="govuk-table__cell govuk-table__cell--numeric tabular-nums whitespace-nowrap">
                     {alpha == null ? (
-                      <span className="text-[#505a5f]">—</span>
+                      <span className="text-[#505a5f]">–</span>
                     ) : (
                       <>
                         <span className={`font-bold ${alpha >= 0 ? GREEN : RED}`}>

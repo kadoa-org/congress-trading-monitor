@@ -4,19 +4,18 @@
 
 [![Overview page: congressional stock trades in the last 30 days, headline figures and the most active traders](docs/screenshot.png)](https://www.kadoa.com/congress)
 
-Interactive dashboard and open dataset of every stock trade disclosed by U.S. Senators, Representatives, and senior executive branch officials under the STOCK Act.
+Dashboard and open dataset of stock trades disclosed by US senators, representatives and senior executive branch officials under the STOCK Act.
 
-Three official public sources are aggregated into one unified, searchable dataset: the House Clerk's Financial Disclosure portal, the Senate eFD system, and the Office of Government Ethics (OGE) for the executive branch.
+The trades come from three official sources: the House Clerk's financial disclosures, the Senate's eFD system and the Office of Government Ethics (OGE).
 
-## What's in the data?
+## What's in the data
 
-- **54,000+ disclosed transactions** from 2012 to present
-- **380+ filers** across House, Senate, and executive branch (incl. cabinet officials)
-- **$5B+ in estimated notional volume** across stocks, bonds, ETFs, crypto, and other assets
-- Transaction-level detail: ticker, asset name, buy/sell, amount range, disclosure latency
-- Late-filing flags where the 45-day STOCK Act deadline was missed
-- Administration tagging (Obama, Trump I, Biden, Trump II) for cross-term comparisons
-- Per-filer and per-ticker drill-downs with return computations against a price join
+- Trades since 2012: who, which asset, bought or sold, amount range, and days from trade to report
+- Each trade once: reports filed again and amendments replace the earlier version
+- Late flags for trades reported more than 45 days after they were made
+- Returns since the trade for listed shares, against the S&P 500
+
+The current counts and what is missing are in `public/data/stats.json` and on the [About page](https://www.kadoa.com/congress/about). The largest gaps: many House reports filed on paper before 2025, Senate paper reports, and executive branch reports that OGE only sends on request.
 
 ## Quick start
 
@@ -26,36 +25,28 @@ bun install && bun run dev
 
 Open [http://localhost:5183](http://localhost:5183)
 
-## Features
+## Pages
 
-- **Overview dashboard** with global KPIs, alpha index, cabinet spotlight, and leaderboards
-- **Filers page** ranked by activity, volume, late-filing rate, and buy/sell split
-- **Tickers page** showing which securities attract the most political money
-- **Filter bar** by administration, branch, chamber, party, source, and date range
-- **Per-filer and per-ticker pages** with personal timelines and return overlays
-- **Command palette** (Cmd+K) for quick navigation between filers and tickers
+- **Overview**: the past 30 days, the most active traders and the latest trades
+- **Politicians** and **Stocks**: every person and every ticker, each with its own page
+- **Trades**: the newest trades, with filters
+- **Insights**: charts and analyses
+- Command palette (Cmd+K) to find a person or a ticker
 
 ## Data
 
-All data is served as static JSON in `public/data/` and loaded client-side. No backend required.
+The site reads static JSON files from `public/data/`; there is no backend. `bun run build` prerenders every page.
+
+Ticker pages with few trades carry `noindex` and are left out of the sitemap. The rule is `isIndexedTicker` in `src/seo.js`: at least 3 people, or at least 5 trades with one published in the past year.
 
 ## Data sources
 
-All data is parsed from publicly available STOCK Act disclosures — the House Clerk's Financial Disclosure portal, the Senate eFD system, and the Office of Government Ethics for the executive branch. These are public records under the Ethics in Government Act.
+All data is parsed from publicly available STOCK Act disclosures: the House Clerk's Financial Disclosure portal, the Senate eFD system, and the Office of Government Ethics for the executive branch. These are public records under the Ethics in Government Act.
 
 We use [kadoa.com](https://kadoa.com) to collect, parse, and normalize the filings at scale. Need the full historical dataset with continuous updates? [Get in touch](https://www.kadoa.com/contact/sales).
 
-## What's next
-
-- LLM-grounded ticker resolver for higher coverage on free-text asset names
-- OGE Form 201 request workflow for request-only entries (~80% of OGE filings)
-- Senate pre-2015 paper-filing PDFs (currently skipped)
-- Net worth and portfolio derivation from annual 278 reports
-- Live updates
-- Notifications
-
 ## License
 
-MIT -- see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
 
 The disclosure data is sourced from public filings and provided for research and educational purposes.

@@ -127,7 +127,7 @@ export default function TickersPage({ data }) {
                         )}
                       </>
                     ) : (
-                      <span className="text-[#505a5f]">—</span>
+                      <span className="text-[#505a5f]">–</span>
                     )}
                   </td>
                   <td className="govuk-table__cell govuk-table__cell--numeric tabular-nums text-[#505a5f]">

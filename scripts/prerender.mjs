@@ -8,13 +8,13 @@ import { createServer } from "vite";
 
 import { companyName } from "./companyName.mjs";
 import { INSIGHTS } from "../src/insights.js";
+import { filerTitle, isIndexedTicker, tickerTitle, TITLES } from "../src/seo.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist", "congress"); // vite outDir (site lives under /congress/)
 const DATA = path.join(ROOT, "public", "data");
 const PREFIX = "/congress"; // public path prefix behind the www.kadoa.com reverse proxy
 const BASE = `https://www.kadoa.com${PREFIX}`;
-const YEAR = new Date().getUTCFullYear(); // recency stamp for titles (searchers append the year)
 
 const esc = (s) =>
   String(s ?? "")
@@ -87,81 +87,70 @@ function loadJson(name) {
   return JSON.parse(fs.readFileSync(path.join(DATA, name), "utf8"));
 }
 
-// Per-ticker route with the "who traded X?" answer in static HTML. The
-// aggregate row (tickers.json) only has counts; the names live in the
-// per-ticker detail file, and a page can't rank for "who traded SPCX"
-// unless the crawler-visible HTML actually names the filers.
+const int = (n) => n.toLocaleString("en-US");
+const plural = (n, one, many = `${one}s`) => `${int(n)} ${n === 1 ? one : many}`;
+// The parts in order, as many as fit a search result's 155 characters.
+const describe = (...parts) => parts.reduce((text, part) => (part && text.length + part.length + 1 <= 155 ? `${text} ${part}` : text));
+
+// "Who traded X?" is answered in the description and the static HTML, by name.
 function tickerRoute(t) {
-  const detailPath = path.join(DATA, "ticker", `${encodeURIComponent(t.ticker)}.json`);
-  const trades = JSON.parse(fs.readFileSync(detailPath, "utf8")).trades;
+  const { trades } = loadJson(`ticker/${encodeURIComponent(t.ticker)}.json`);
   const company = companyName(trades, t.ticker);
-  const label = company ? `${t.ticker} (${company})` : t.ticker;
-
-  // Distinct filers, most recent trade first (trades arrive date-desc).
-  const filerOrder = [];
-  const filerById = new Map();
-  for (const tr of trades) {
-    let f = filerById.get(tr.filer_id);
-    if (!f) {
-      f = { id: tr.filer_id, name: tr.filer_name ?? tr.filer_id, count: 0, latest: tr.transaction_date };
-      filerById.set(tr.filer_id, f);
-      filerOrder.push(f);
-    }
-    f.count++;
-  }
-
-  const namePreview = filerOrder.slice(0, 3).map((f) => f.name);
-  const moreCount = filerOrder.length - namePreview.length;
-  const who =
-    namePreview.length > 0
-      ? `${namePreview.join(", ")}${moreCount > 0 ? ` and ${moreCount} more` : ""}`
-      : `${t.filer_count} members of Congress and executive officials`;
-  const latest = trades[0];
-
+  const names = new Map(trades.map((tr) => [tr.filer_id, tr])); // the ids in order of their latest trade
+  const members = [...names.values()].filter((tr) => tr.branch !== "executive").length;
+  const officials = names.size - members;
+  const who = [members && plural(members, "member of Congress", "members of Congress"), officials && plural(officials, "official")].filter(Boolean).join(" and ");
+  const recent = [...names.values()].slice(0, 3).map((tr) => tr.filer_name).join(", ");
   return {
     path: `/ticker/${t.ticker}`,
-    title: `${t.ticker} Congress Stock Trades ${YEAR}${company ? ` — ${company}` : ""} | Congress Trading Monitor`,
-    description: `Who traded ${label}? ${who} disclosed ${t.trade_count} trade${t.trade_count === 1 ? "" : "s"} under the STOCK Act: ${t.purchases} buys, ${t.sales} sells${t.est_volume ? `, ~${fmtUsd(t.est_volume)} est. volume` : ""}.`,
-    lastmod: latest?.filing_date ?? latest?.transaction_date ?? null,
-    crumbs: [
-      ["Overview", BASE],
-      ["Stocks", `${BASE}/tickers`],
-      [t.ticker, `${BASE}/ticker/${t.ticker}`],
-    ],
+    title: tickerTitle(t.ticker, company),
+    description: describe(
+      `${who} disclosed ${plural(t.trade_count, "trade")} in ${t.ticker} shares: ${plural(t.purchases, "buy")}, ${plural(t.sales, "sell")}.`,
+      `Most recently ${recent}.`,
+      "Dates, amounts and filings.",
+    ),
+    lastmod: t.latest,
+    noindex: !isIndexedTicker(t),
+    crumbs: [["Overview", BASE], ["Stocks", `${BASE}/tickers`], [t.ticker, `${BASE}/ticker/${t.ticker}`]],
   };
 }
+
+// The day the About page's text last changed.
+const ABOUT_CHANGED = "2026-12-22";
 
 // ── route definitions ────────────────────────────────────────────────────────
 
 function buildRoutes() {
   const filers = loadJson("filers.json");
   const tickers = loadJson("tickers.json");
-  // Per-filer performance (avg excess return vs S&P 500). Only filers with
-  // enough priced buys are scored, so this is a partial map keyed by id.
-  const returnsById = new Map(loadJson("returns.json").map((r) => [r.id, r]));
+  const stats = loadJson("stats.json");
+  const updated = stats.latestDisclosure;
   const routes = [];
 
   routes.push(
     {
       path: "/filers",
-      title: "All Politicians - Congress & Executive Branch Stock Trades | Congress Trading Monitor",
-      description: `Stock-trade disclosures for ${filers.length} politicians and officials: U.S. House, Senate, and executive branch officials. Ranked by trades, volume, and returns vs SPY.`,
+      title: TITLES.filers,
+      description: `${plural(filers.length, "member of Congress or senior official", "members of Congress and senior officials")} with disclosed stock trades, ranked by trades, amount, lateness and return.`,
+      lastmod: updated,
     },
     {
       path: "/tickers",
-      title: "Most-Traded Stocks by Congress | Congress Trading Monitor",
-      description: `Which stocks Congress trades most: per-ticker trade counts, buy/sell mix, and estimated volume across ${tickers.length} tickers.`,
+      title: TITLES.tickers,
+      description: `The stocks members of Congress and senior officials trade most: ${tickers.slice(0, 5).map((t) => t.ticker).join(", ")} and ${int(tickers.length - 5)} more, with buys, sells and amounts.`,
+      lastmod: updated,
     },
     {
       path: "/trades",
-      title: "Latest Congressional Stock Trades - Updated Daily | Congress Trading Monitor",
-      description:
-        "Every disclosed trade as it's filed: filer, ticker, amount, dates, filing lag, and performance vs SPY. Searchable and filterable.",
+      title: TITLES.trades,
+      description: "The newest stock trades disclosed by members of Congress and senior officials: who, which stock, how much, when, and how it did since.",
+      lastmod: updated,
     },
     {
       path: "/insights",
-      title: "Insights - Trends in Congressional Stock Trading | Congress Trading Monitor",
-      description: "Charts of trends across every stock trade disclosed by members of Congress, each on its own page.",
+      title: TITLES.insights,
+      description: "Who serves in Congress, what members own and how they trade: charts and analyses from their public disclosures.",
+      lastmod: INSIGHTS.map((i) => i.updated ?? i.published).sort().at(-1),
     },
     ...INSIGHTS.map((i) => {
       const url = `${BASE}/insights/${i.slug}`;
@@ -171,64 +160,45 @@ function buildRoutes() {
         : { url: `${BASE}/og/${i.slug}.png`, alt: `${i.title}: ${i.summary}`, width: 1200, height: 630 };
       return {
         path: `/insights/${i.slug}`,
-        title: `${i.seoTitle} | Congress Trading Monitor`,
+        title: i.seoTitle,
         description: i.seoDescription,
         ogImage,
-        lastmod: i.published,
+        lastmod: i.updated ?? i.published,
         jsonLd: articleLd(i, url, ogImage.url),
       };
     }),
     {
       path: "/lobbying",
-      title: "Lobbying: Stock Trades in Companies That Lobby Their Committees | Congress Trading Monitor",
-      description: "When members of Congress trade stocks of companies that lobbied on bills sent to their committees, with the bills behind each match. From Lobbying Disclosure Act filings, updated daily.",
+      title: TITLES.lobbying,
+      description: "Stock trades by members of Congress in companies that lobbied on bills before their committees, with the bills behind each match.",
+      lastmod: updated,
     },
     {
       path: "/about",
-      title: "About the Data - STOCK Act Disclosures Explained | Congress Trading Monitor",
-      description:
-        "How the STOCK Act works, the 45-day disclosure deadline, OGE 278-T executive filings, and where this open dataset comes from.",
+      title: TITLES.about,
+      description: "Where the data comes from, which reports are missing, when a trade counts as late, and how returns are calculated.",
+      lastmod: ABOUT_CHANGED,
     },
   );
 
   for (const f of filers) {
-    // Prefer the feed's ready-made office label ("President", "U.S.
-    // Representative · CA-12") — it reads better than a reconstructed one and
-    // surfaces the executive-branch roles competitors (Congress-only) miss.
-    const role =
-      f.office ||
-      (f.branch === "executive"
-        ? `${f.level ?? ""} ${f.agency ?? ""}`.trim() || "executive branch official"
-        : `${f.chamber === "senate" ? "U.S. Senator" : "U.S. Representative"}${f.party ? ` (${f.party}${f.state ? `-${f.state}` : ""})` : ""}`);
-    const vol = fmtUsd(f.est_volume);
-    // Return vs S&P 500 (avg excess return per scored buy) is the metric this
-    // niche's incumbents lead their snippets with, and the one searchers ask
-    // for ("returns by year", "gains"). Only scored filers have it.
-    const r = returnsById.get(f.id);
-    const excess = r && Number.isFinite(r.avg_excess) ? Math.round(r.avg_excess) : null;
-    const retLabel = excess != null ? `${excess >= 0 ? "+" : "−"}${Math.abs(excess)}% avg return vs S&P 500` : null;
-    const late = f.late_filings ? `, ${f.late_filings} transaction rows flagged over 45 days` : "";
+    const role = (f.office ?? ([f.level, f.agency].filter(Boolean).join(", ") || (f.branch === "executive" ? "Executive branch official" : "Member of Congress"))).replace(" · ", ", ");
     routes.push({
       path: `/filer/${f.id}`,
-      // Year for recency; lead with the return when the filer is a positive
-      // standout (the strongest CTR hook), else the trade count.
-      title:
-        excess != null && excess > 0
-          ? `${f.full_name} Stock Trades ${YEAR} — ${retLabel} | Congress Trading Monitor`
-          : `${f.full_name} Stock Trades ${YEAR} — ${f.trade_count} Disclosed Trades | Congress Trading Monitor`,
-      description: `${f.full_name}, ${role}: ${f.trade_count} stock trades disclosed under the STOCK Act${vol ? `, ~${vol} est. volume` : ""}${retLabel ? `, ${retLabel}` : ""}. ${f.purchases} buys, ${f.sales} sells${late}. Updated ${YEAR}, source filings linked.`,
-
+      title: filerTitle(f),
+      description: describe(
+        `${f.full_name} disclosed ${plural(f.trade_count, "stock trade")}: ${plural(f.purchases, "buy")}, ${plural(f.sales, "sell")}${f.est_volume ? `, about ${fmtUsd(f.est_volume)} in all` : ""}.`,
+        `${role}.`,
+        "See the stocks, dates, returns and original filings.",
+      ),
+      lastmod: f.latest,
       jsonLd: {
         "@context": "https://schema.org",
         "@type": "ProfilePage",
         mainEntity: { "@type": "Person", name: f.full_name, jobTitle: role },
         url: `${BASE}/filer/${f.id}`,
       },
-      crumbs: [
-        ["Overview", BASE],
-        ["Politicians", `${BASE}/filers`],
-        [f.full_name, `${BASE}/filer/${f.id}`],
-      ],
+      crumbs: [["Overview", BASE], ["Politicians", `${BASE}/filers`], [f.full_name, `${BASE}/filer/${f.id}`]],
     });
   }
 
@@ -243,11 +213,7 @@ function buildRoutes() {
 
 function renderRoute(template, route) {
   const url = `${BASE}${route.path}`;
-  // Use function replacements throughout: values like "$210.4M" contain `$` +
-  // digits, which String.replace reads as capture-group refs ($1/$2) in a
-  // replacement STRING — corrupting output (a stray `</div>` closed #root and
-  // spilled crawler content below the footer). A function return is emitted
-  // literally, so `$` is never special.
+  // Function replacements throughout: "$210.4M" in a replacement string would be read as a reference to group 2.
   let html = template
     .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(route.title)}</title>`)
     .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/s, (_m, a, b) => `${a}${esc(route.description)}${b}`)
@@ -276,7 +242,9 @@ function renderRoute(template, route) {
       .replace(/(<meta name="twitter:image:alt" content=")[^"]*(")/, (_m, a, b) => `${a}${esc(alt)}${b}`);
   }
 
-  const schemas = [route.jsonLd, route.crumbs && crumbLd(route.crumbs)].filter(Boolean);
+  if (route.noindex) html = html.replace("</head>", `<meta name="robots" content="noindex, follow" /></head>`);
+
+  const schemas = [route.jsonLd, route.crumbs && crumbLd(route.crumbs)].flat().filter(Boolean);
   if (schemas.length) {
     const tags = schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join("");
     html = html.replace("</head>", `${tags}</head>`);
@@ -287,8 +255,7 @@ function renderRoute(template, route) {
 
 // Pages render in full at build time, but the data behind them no longer rides inside the HTML: the seed names each
 // published data file by URL, versioned with a hash of its bytes, and the client fetches those files and hydrates
-// with the same data (src/main.jsx). The home and trades pages used to embed 5 MB of JSON each, and one filer page
-// 11 MB, although the app fetches the same files after load anyway.
+// with the same data (src/main.jsx).
 const fileVersions = new Map();
 function fileRef(rel) {
   if (!fileVersions.has(rel)) fileVersions.set(rel, createHash("sha256").update(fs.readFileSync(path.join(DATA, rel))).digest("hex").slice(0, 12));
@@ -375,40 +342,72 @@ for (const r of routes) {
   written++;
 }
 
-// Preserve the homepage metadata and add dataset structured data.
+// The home page, with structured data for the dataset.
 const stats = loadJson("stats.json");
-const homeSchemas = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Dataset",
-    name: "U.S. Congress & Executive Branch Stock Trades",
-    description: `Every stock trade disclosed by U.S. Congress and the executive branch under the STOCK Act: ${stats.totalTrades} trades from ${stats.totalFilers} filers, updated daily. Free and open source.`,
-    url: BASE,
-    keywords: ["STOCK Act", "congressional stock trades", "insider trading disclosure", "OGE 278-T", "PTR filings"],
-    isAccessibleForFree: true,
-    license: "https://opensource.org/licenses/MIT",
-    creator: { "@type": "Organization", name: "Kadoa", url: "https://www.kadoa.com" },
-    temporalCoverage: `${stats.dateRange?.from ?? ""}/${stats.dateRange?.to ?? ""}`,
-  },
-  { "@context": "https://schema.org", "@type": "WebSite", name: "Congress Trading Monitor", url: BASE },
-];
-const homeHtml = injectPage(template.replace("</head>", `${homeSchemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join("")}</head>`), { route: { name: "overview", query: {} }, datasets: routeDatasets("overview"), asOf }, renderPage, { route: { name: "overview", query: {} }, datasets: routeDatasetRefs("overview"), asOf });
-fs.writeFileSync(path.join(DIST, "index.html"), homeHtml);
+const counts = `${int(stats.totalTrades)} trades by ${int(stats.totalFilers)} members of Congress and senior officials`;
+const homeRoute = {
+  path: "",
+  title: TITLES.overview,
+  description: `Track the stock trades of Congress: ${counts}, from official filings. Updated daily, free.`,
+  jsonLd: [
+    {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      name: "Stock trades of the US Congress and senior officials",
+      description: `${counts}, read from the reports the STOCK Act requires. ${int(stats.coverage.unreadScans.reports)} House reports filed on paper before 2025 are not included yet.`,
+      url: BASE,
+      keywords: ["STOCK Act", "congressional stock trades", "insider trading disclosure", "OGE 278-T", "PTR filings"],
+      isAccessibleForFree: true,
+      license: "https://opensource.org/licenses/MIT",
+      creator: { "@type": "Organization", name: "Kadoa", url: "https://www.kadoa.com" },
+      temporalCoverage: `${stats.dateRange.from}/${stats.dateRange.to}`,
+      dateModified: stats.latestDisclosure,
+    },
+    { "@context": "https://schema.org", "@type": "WebSite", name: "Congress Trading Monitor", url: BASE },
+  ],
+  lastmod: stats.latestDisclosure,
+};
+const home = { name: "overview", query: {} };
+fs.writeFileSync(
+  path.join(DIST, "index.html"),
+  injectPage(renderRoute(template, homeRoute), { route: home, datasets: routeDatasets("overview"), asOf }, renderPage, { route: home, datasets: routeDatasetRefs("overview"), asOf }),
+);
 
-const today = new Date().toISOString().slice(0, 10);
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>${BASE}</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-${routes
-  .map(
-    (r) =>
-      `<url><loc>${BASE}${r.path}</loc><lastmod>${r.lastmod ?? today}</lastmod><changefreq>daily</changefreq><priority>${r.path.split("/").length > 2 ? "0.7" : "0.9"}</priority></url>`,
-  )
-  .join("\n")}
-</urlset>
-`;
-fs.writeFileSync(path.join(DIST, "sitemap.xml"), sitemap);
+// Unknown addresses: the host answers them with this page, at the root of the output folder, and status 404.
+const missing = { route: { name: "notFound", query: {} }, datasets: routeDatasets("about"), asOf };
+fs.writeFileSync(
+  path.join(DIST, "..", "404.html"),
+  injectPage(
+    renderRoute(template, { path: "", title: "Page not found", description: "There is no page at this address.", noindex: true }).replace(/<link rel="canonical"[^>]*>/, ""),
+    missing,
+    renderPage,
+    { ...missing, datasets: routeDatasetRefs("about") },
+  ),
+);
+
+// Pages that moved: a member's earlier id, and shares once written with a dot ("BRK.B", now "BRK-B").
+const moved = [
+  ...Object.entries(loadJson("aliases.json")).map(([from, to]) => [`/filer/${from}`, `/filer/${to}`]),
+  ...loadJson("tickers.json").filter((t) => /^[A-Z]+-[A-Z]$/.test(t.ticker)).map((t) => [`/ticker/${t.ticker.replace("-", ".")}`, `/ticker/${t.ticker}`]),
+];
+const paths = new Set(routes.map((r) => r.path));
+for (const [from, to] of moved) {
+  if (!paths.has(to) || paths.has(from)) throw new Error(`cannot move ${from} to ${to}`);
+  fs.mkdirSync(path.join(DIST, from), { recursive: true });
+  fs.writeFileSync(
+    path.join(DIST, from, "index.html"),
+    `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><title>Page moved</title><link rel="canonical" href="${BASE}${to}" /><meta http-equiv="refresh" content="0; url=${PREFIX}${to}" /><script defer src="${PREFIX}/visit.js"></script></head><body><p>This page moved to <a href="${PREFIX}${to}">${BASE}${to}</a>.</p></body></html>\n`,
+  );
+}
+
+// The sitemap lists the pages search engines may index, each with the day its data last changed.
+const listed = [homeRoute, ...routes.filter((r) => !r.noindex)];
+for (const r of listed) if (!/^\d{4}-\d{2}-\d{2}$/.test(r.lastmod ?? "")) throw new Error(`${r.path} has no date for the sitemap`);
+fs.writeFileSync(
+  path.join(DIST, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((r) => `<url><loc>${BASE}${r.path}</loc><lastmod>${r.lastmod}</lastmod></url>`).join("\n")}\n</urlset>\n`,
+);
 fs.writeFileSync(path.join(DIST, "insights.json"), JSON.stringify(insightsManifest(), null, 2) + "\n");
 fs.writeFileSync(path.join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 
-console.log(`prerendered ${written} routes + sitemap.xml (${routes.length + 1} urls) + robots.txt + insights.json`);
+console.log(`prerendered ${written + 1} pages, ${listed.length} in the sitemap, ${moved.length} moved addresses`);

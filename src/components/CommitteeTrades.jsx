@@ -212,7 +212,7 @@ const LEGEND = "#2a78d6";
 
 export default function CommitteeTrades() {
   const [from, to] = data.period;
-  const { median, runs, atLeastActual } = data.baseline;
+  const { median, low, high, runs } = data.baseline;
   // n changes on every click, so picking the same member twice scrolls and flashes again.
   const [focus, setFocus] = useState(null);
   const pick = (id) => setFocus((f) => ({ id, n: (f?.n ?? 0) + 1 }));
@@ -249,7 +249,8 @@ export default function CommitteeTrades() {
           <li>A trade is linked to a committee when the member sat on it that day and the committee oversees the company's main business. Tax committees only count through their health panels, which oversee Medicare, and only for drug, device, insurance and care companies. We also link defence and government contractors paid $100M or more by an agency the committee oversees, per <a className="govuk-link" href="https://www.usaspending.gov/" target="_blank" rel="noreferrer">USAspending</a>, and companies whose CEO testified before it.</li>
           <li>We sorted companies into committees using SEC industry codes and each committee's written remit, with an AI model doing the first pass.</li>
           <li>Filings give value ranges, not exact amounts, so we count trades rather than dollars.</li>
-          <li>Handing out the same committee seats at random gives about {median} members, so {data.membersMatched} is only a little above chance. {atLeastActual} of our {runs} random shuffles reached {data.membersMatched} or more.</li>
+          <li>Handing out the same committee seats at random gives about {median} members, and {low} to {high} in most of {runs} tries, so {data.membersMatched} is no more than chance could give.</li>
+          <li>Corrected on 22 December 2026: San Francisco city bonds had been read as Cisco shares, which counted one member too many, and some separate trades in one stock had been counted once.</li>
         </ul>
       </section>
     </>

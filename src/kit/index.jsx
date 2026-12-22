@@ -1,6 +1,6 @@
 // Kadoa data-kit: the shared component library for dataset micropages.
 // Self-contained (no app imports) so it can lift out into a package.
-// Rule: pages never style tables/tags/sections ad hoc — variants via props only.
+// Rule: pages never style tables/tags/sections ad hoc, variants via props only.
 import React from "react";
 import "./kit.css";
 import { SectionHeading } from "./figures.jsx";
@@ -109,7 +109,7 @@ export function DataTable({ columns, rows, rowKey, sort, onSort, caption, empty 
                           .join(" ") || undefined
                       }
                     >
-                      {c.render ? c.render(r) : (r[c.key] ?? "—")}
+                      {c.render ? c.render(r) : (r[c.key] ?? "–")}
                     </td>
                   ))}
                   {expand && (
@@ -390,7 +390,7 @@ function tickerTone(ticker) {
 }
 
 export function TickerTag({ ticker, size = "md" }) {
-  return <span className={`dk-tag dk-tag--${tickerTone(ticker)} dk-ticker dk-ticker--${size}`}>{ticker || "—"}</span>;
+  return <span className={`dk-tag dk-tag--${tickerTone(ticker)} dk-ticker dk-ticker--${size}`}>{ticker || "–"}</span>;
 }
 
 // Freshness indicator (pulsing dot + label), designed for the dark header.

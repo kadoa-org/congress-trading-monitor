@@ -27,7 +27,7 @@ const COLUMNS = (prices) => [
     align: "right",
     render: (t) => {
       const change = dailyChange(prices[t.ticker]);
-      if (change == null) return <span style={{ color: "var(--dk-muted)" }}>—</span>;
+      if (change == null) return <span style={{ color: "var(--dk-muted)" }}>–</span>;
       return (
         <span className={change >= 0 ? "dk-pos" : "dk-neg"}>
           {change >= 0 ? "+" : ""}

@@ -76,7 +76,7 @@ html, body {
 .govuk-table__header, .govuk-table__cell { padding: 10px 12px 10px 0 !important; }
 /* Rank/# column consistency. These tables have different column counts, and
    `table-layout: auto` was handing leftover width to the short numeric first
-   column — ballooning it in sparse tables (so the rank sat far from the edge)
+   column: ballooning it in sparse tables (so the rank sat far from the edge)
    while it stayed tight in dense ones, i.e. every table aligned differently.
    Pin the rank column to shrink-to-content, left-aligned, with the same 16px
    gutter as the card's other content. Auto-layout then gives the slack to the

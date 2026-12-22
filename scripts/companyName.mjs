@@ -1,5 +1,5 @@
 // Human company name for a ticker, derived from the asset names on its trades.
-// People search "who traded SpaceX", not "who traded SPCX" — the company name
+// People search "who traded SpaceX", not "who traded SPCX": the company name
 // in the title/body is what makes these pages matchable.
 //
 // Asset names are free text copied off PTR/278-T filings, so the same issuer
@@ -8,11 +8,11 @@
 // checkbox glyphs ("gfedc", "JT") glued to the first word, and pervasive case
 // corruption ("abIoMEd" for ABIOMED, "aetna", "onsored AdR" for "Sponsored
 // ADR"). Taking the most frequent raw string put that straight into 2,300 page
-// titles and H1s — "apollo Medical Holdings, Inc. (aMEH) [sT]" was live.
+// titles and H1s: "apollo Medical Holdings, Inc. (aMEH) [sT]" was live.
 //
 // So: strip the mechanical noise, score what survives for case corruption, and
 // take the cleanest variant. If even the best one still looks mangled, return
-// null — "AMEH Congress Stock Trades" is a fine title; "aMEH … [sT]" is not.
+// null: "AMEH Congress Stock Trades" is a fine title; "aMEH … [sT]" is not.
 const ACCOUNT_NOISE =
   /\b(filing status|subholding|rollover ira|ira account|delaware trust|revocable trust|trust holdings|joint account|brokerage account|see endnote)\b/i;
 // Custodians and brokers appear where the issuer should be; never the company.
@@ -31,6 +31,9 @@ export function cleanAssetName(raw, ticker) {
   n = n.replace(/\s*\[[A-Za-z]{2}\]\s*/g, " "); // [ST] / [OT] filing markers
   n = n.replace(/\(([^)]+)\)/g, (match, value) => value.toUpperCase() === ticker.toUpperCase() ? "" : match);
   n = n.replace(/\s*\((?:[A-Za-z.]{1,6}|NYSE|NASDAQ|AMEX)\)\s*/g, " "); // trailing (TICKER)/(NYSE)
+  n = n.replace(/\s+(?:com(?:mon)?\s+)?(?:un)?solicited\b.*$/i, ""); // the broker's order note
+  n = n.replace(/\s+(?:(?:un)?spons(?:ored)?\.?\s+)?ad[rs]s?$/i, ""); // depositary shares of the same company
+  n = n.replace(/\s+common units?\b.*$/i, ""); // partnerships
   n = n.replace(/\s+(common|ordinary|class [a-c])\s+(stock|shares)$/i, "");
   n = n.replace(/\s{2,}/g, " ").trim();
   if (!n || n.toUpperCase() === ticker) return null;
@@ -43,7 +46,7 @@ function mangleScore(name, ticker) {
   for (const t of name.split(/[\s,.]+/).filter(Boolean)) {
     if (!/^[A-Za-z]/.test(t)) continue;
     const lc = t.toLowerCase();
-    if (t[0] === t[0].toLowerCase() && !LOWER_OK.has(lc)) bad++; // "aetna", "onsored"
+    if (looksMangled(t) && !LOWER_OK.has(lc)) bad++; // "aetna", "onsored"
     if (lc === ticker.toLowerCase() && t !== ticker) bad++; // "aMEH" for AMEH
     if (/^[A-Z]{2,}[a-z]/.test(t)) bad++; // "ONSOREd", "AdR"
   }

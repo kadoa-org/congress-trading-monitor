@@ -33,12 +33,6 @@
       "permanent": true
     }
   ],
-  "rewrites": [
-    {
-      "source": "/congress/((?!data/|assets/|favicon|robots|sitemap|og-image).*)",
-      "destination": "/congress/index.html"
-    }
-  ],
   "headers": [
     {
       "source": "/congress/data/:path*",
@@ -52,6 +46,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/congress/data/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }

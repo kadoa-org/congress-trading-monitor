@@ -10,8 +10,8 @@ import TradeDetails, { fmtDay } from "./TradeDetails";
 export default function LatestActivity({ trades, limit = 12 }) {
   const rows = useMemo(() => {
     return [...trades]
-      .filter((t) => t.filing_date)
-      .sort((a, b) => (a.filing_date < b.filing_date ? 1 : a.filing_date > b.filing_date ? -1 : 0))
+      .filter((t) => t.public_date)
+      .sort((a, b) => b.public_date.localeCompare(a.public_date))
       .slice(0, limit);
   }, [trades, limit]);
   const bestNames = useMemo(() => bestAssetNameByTicker(trades), [trades]);
@@ -82,10 +82,10 @@ export default function LatestActivity({ trades, limit = 12 }) {
     },
     {
       key: "filed",
-      header: "Filed",
+      header: "Published",
       align: "right",
       hideBelow: "sm",
-      render: (t) => <span style={{ color: "var(--dk-muted)", whiteSpace: "nowrap" }}>{fmtDay(t.filing_date)}</span>,
+      render: (t) => <span style={{ color: "var(--dk-muted)", whiteSpace: "nowrap" }}>{fmtDay(t.public_date)}</span>,
     },
   ];
 
