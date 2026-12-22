@@ -354,7 +354,7 @@ const homeRoute = {
       "@context": "https://schema.org",
       "@type": "Dataset",
       name: "Stock trades of the US Congress and senior officials",
-      description: `${counts}, read from the reports the STOCK Act requires. ${int(stats.coverage.unreadScans.reports)} House reports filed on paper before 2025 are not included yet.`,
+      description: `${counts}, read from the reports the STOCK Act requires. ${int(stats.coverage.unreadScans.reports)} House reports filed on paper before 2025 are not yet read.`,
       url: BASE,
       keywords: ["STOCK Act", "congressional stock trades", "insider trading disclosure", "OGE 278-T", "PTR filings"],
       isAccessibleForFree: true,

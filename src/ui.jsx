@@ -98,7 +98,7 @@ export function bestAssetNameByTicker(trades) {
     if (!isPlausibleCompanyName(cleaned)) continue;
     if (!counts.has(t.ticker)) counts.set(t.ticker, new Map());
     const m = counts.get(t.ticker);
-    m.set(cleaned, (m.get(cleaned) ?? 0) + 1);
+    m.set(cleaned, (m.get(cleaned) ?? 0) + (t.scanned ? 0.001 : 1)); // see scripts/companyName.mjs
   }
   const out = new Map();
   for (const [ticker, m] of counts) {

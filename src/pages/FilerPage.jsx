@@ -41,7 +41,7 @@ function Unread({ reports, rows, first, last }) {
   ].filter(Boolean);
   return (
     <p className="govuk-inset-text">
-      Not included because the scans are hard to read: {missing.join(", and ")}. The totals here are too low. <Link to="/about#coverage">What is missing</Link>
+      Not yet read: {missing.join(", and ")}. The totals here may be too low. <Link to="/about#coverage">What is missing</Link>
     </p>
   );
 }

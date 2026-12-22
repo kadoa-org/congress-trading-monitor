@@ -62,7 +62,8 @@ export function companyName(trades, ticker) {
   const counts = new Map();
   for (const t of trades) {
     const name = cleanAssetName(t.asset_name, ticker);
-    if (name) counts.set(name, (counts.get(name) ?? 0) + 1);
+    // Names read from a scan can have a wrong letter: they count only where nobody typed one.
+    if (name) counts.set(name, (counts.get(name) ?? 0) + (t.scanned ? 0.001 : 1));
   }
   let best = null;
   for (const [name, n] of counts) {

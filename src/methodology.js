@@ -3,16 +3,17 @@ import { fmtInt } from "./ui";
 // Rules and calculations shown on the About page, one collapsible item each. The coverage counts come with the data
 // (stats.json `coverage`).
 export const methods = (stats) => {
-  const { unreadScans, readScans, oge } = stats?.coverage ?? {};
+  const { unreadScans, onlyUnread, readScans, oge } = stats?.coverage ?? {};
   return [
     ...(unreadScans ? [{
       id: "coverage",
       title: "What is missing",
       body: [
-        `House, before 2025: ${fmtInt(unreadScans.reports)} reports filed on paper by ${fmtInt(unreadScans.members)} people are scans we could not read well enough. Their trades are missing from every total. The page of each person concerned says how many.`,
+        `House, before 2025: ${fmtInt(unreadScans.reports)} reports filed on paper by ${fmtInt(unreadScans.members)} people are not yet read. Their trades are missing from every total. The page of each person concerned says how many.`,
+        ...(onlyUnread.length ? [`${fmtInt(onlyUnread.length)} people have no page yet, because none of the trades in their paper reports are read: ${onlyUnread.map((p) => `${p.name} (${p.reports})`).join(", ")}. The number of reports is in brackets, and some of them may state that there was nothing to report.`] : []),
         `Executive branch, ${oge.year}: the Office of Government Ethics lists ${fmtInt(oge.reports)} transaction reports, but only ${fmtInt(oge.reports - oge.requestOnly)} can be downloaded. The other ${fmtInt(oge.requestOnly)} must be requested one by one, and their trades are not included.`,
         "Senate: reports filed on paper are not included.",
-        ...(readScans?.reports ? [`${fmtInt(readScans.reports)} House reports filed on paper were read from the scan by software. A report is included when at least 95% of its rows could be read; ${fmtInt(readScans.unreadRows)} rows in them are missing. In a check by hand of 220 rows, every trade type, date and amount was right.`] : []),
+        ...(readScans?.reports ? [`${fmtInt(readScans.reports)} House reports filed on paper were read from the scan by software. A report is included when at least 95% of its rows could be read; ${fmtInt(readScans.unreadRows)} rows in them are missing. When we compared 260 rows with the scans, every trade type, date and amount was right.`] : []),
       ],
     }] : []),
     {
