@@ -1,67 +1,310 @@
 {
-  "totalTrades": 81147,
-  "totalFilers": 459,
-  "totalFilings": 56908,
-  "totalParsedFilings": 7257,
-  "lateFilings": 22148,
+  "totalTrades": 125349,
+  "totalFilers": 486,
+  "totalFilings": 56311,
+  "totalParsedFilings": 8130,
+  "lateFilings": 25199,
   "congressLate": {
-    "trades": 64706,
-    "late": 10499
+    "trades": 108935,
+    "late": 16310,
+    "members": 401
   },
-  "estVolumeUsd": 8643950050,
+  "estVolumeUsd": 11443530509,
+  "latestDisclosure": "2026-12-17",
   "dateRange": {
-    "from": "2011-06-20",
+    "from": "2012-02-27",
     "to": "2026-12-14"
   },
   "bySource": {
-    "house_clerk": 55358,
-    "oge_executive": 16441,
-    "senate_efd": 9348
+    "house_clerk": 100590,
+    "oge_executive": 16414,
+    "senate_efd": 8345
   },
   "disclosureLag": {
-    "medianDaysToFile": 31,
-    "p90DaysToFile": 122,
-    "maxDaysToFile": 4049,
-    "tradesWithLag": 78407,
-    "lateCount": 22148,
+    "medianDaysToFile": 30,
+    "p90DaysToFile": 66,
+    "maxDaysToFile": 3698,
+    "tradesWithLag": 125334,
+    "lateCount": 25199,
     "buckets": [
       {
         "key": "0-15",
         "label": "0-15d",
-        "count": 12668,
+        "count": 22861,
         "late": false
       },
       {
-        "key": "15-30",
-        "label": "15-30d",
-        "count": 24175,
+        "key": "16-30",
+        "label": "16-30d",
+        "count": 41853,
         "late": false
       },
       {
-        "key": "30-45",
-        "label": "30-45d",
-        "count": 18376,
+        "key": "31-45",
+        "label": "31-45d",
+        "count": 35421,
         "late": false
       },
       {
-        "key": "45-90",
-        "label": "45-90d (late)",
-        "count": 12852,
+        "key": "46-90",
+        "label": "46-90d (late)",
+        "count": 16142,
         "late": true
       },
       {
-        "key": "90-365",
-        "label": "90d-1y (late)",
-        "count": 6803,
+        "key": "91-365",
+        "label": "91d-1y (late)",
+        "count": 6136,
         "late": true
       },
       {
-        "key": "365+",
+        "key": "366+",
         "label": "Over 1y (late)",
-        "count": 3533,
+        "count": 2921,
         "late": true
       }
     ]
   },
-  "generatedAt": "2026-12-21T08:29:30.253Z"
+  "recent": {
+    "to": "2026-12-22",
+    "days": 30,
+    "trades": 903,
+    "members": 43,
+    "bought": 20859233,
+    "sold": 15303219,
+    "late": 180,
+    "medianDaysToFile": 31,
+    "topStock": {
+      "ticker": "MSFT",
+      "buyers": 4,
+      "buys": 4,
+      "sells": 9,
+      "excess": -7.126167285333783
+    },
+    "mostActive": {
+      "id": "house_rohit_khanna",
+      "name": "Ro Khanna",
+      "trades": 325
+    }
+  },
+  "coverage": {
+    "unreadScans": {
+      "reports": 1859,
+      "before2025": 1859,
+      "members": 152
+    },
+    "onlyUnread": [
+      {
+        "name": "Kurt Schrader",
+        "reports": 109
+      },
+      {
+        "name": "David P. Roe",
+        "reports": 83
+      },
+      {
+        "name": "Kenny Marchant",
+        "reports": 83
+      },
+      {
+        "name": "Doug Lamborn",
+        "reports": 72
+      },
+      {
+        "name": "Fred Upton",
+        "reports": 58
+      },
+      {
+        "name": "Billy Long",
+        "reports": 32
+      },
+      {
+        "name": "Trey Hollingsworth",
+        "reports": 24
+      },
+      {
+        "name": "Tom Price",
+        "reports": 12
+      },
+      {
+        "name": "Erik Paulsen",
+        "reports": 9
+      },
+      {
+        "name": "Dina Titus",
+        "reports": 8
+      },
+      {
+        "name": "Steve Stivers",
+        "reports": 8
+      },
+      {
+        "name": "Ted S. Yoho",
+        "reports": 7
+      },
+      {
+        "name": "John Duncan",
+        "reports": 6
+      },
+      {
+        "name": "Andy Barr",
+        "reports": 4
+      },
+      {
+        "name": "Eric Swalwell",
+        "reports": 4
+      },
+      {
+        "name": "John Abney Culberson",
+        "reports": 3
+      },
+      {
+        "name": "Leonard Lance",
+        "reports": 3
+      },
+      {
+        "name": "Ander Crenshaw",
+        "reports": 2
+      },
+      {
+        "name": "Angela Dawn Craig",
+        "reports": 2
+      },
+      {
+        "name": "Blaine Luetkemeyer",
+        "reports": 2
+      },
+      {
+        "name": "Carolyn McCarthy",
+        "reports": 2
+      },
+      {
+        "name": "Dan Benishek",
+        "reports": 2
+      },
+      {
+        "name": "David W. Jolly",
+        "reports": 2
+      },
+      {
+        "name": "Joyce Beatty",
+        "reports": 2
+      },
+      {
+        "name": "Melvin L. Watt",
+        "reports": 2
+      },
+      {
+        "name": "Robert Hurt",
+        "reports": 2
+      },
+      {
+        "name": "Robert J. Dold",
+        "reports": 2
+      },
+      {
+        "name": "Scott R. Tipton",
+        "reports": 2
+      },
+      {
+        "name": "Thomas E. Petri",
+        "reports": 2
+      },
+      {
+        "name": "Trey Radel",
+        "reports": 2
+      },
+      {
+        "name": "Ada Norah Henriquez",
+        "reports": 1
+      },
+      {
+        "name": "Albio Sires",
+        "reports": 1
+      },
+      {
+        "name": "Andy Harris",
+        "reports": 1
+      },
+      {
+        "name": "Bill Clay",
+        "reports": 1
+      },
+      {
+        "name": "Bill Huizenga",
+        "reports": 1
+      },
+      {
+        "name": "Cedric L. Richmond",
+        "reports": 1
+      },
+      {
+        "name": "Eric Burlison",
+        "reports": 1
+      },
+      {
+        "name": "Greg Walden",
+        "reports": 1
+      },
+      {
+        "name": "Janice D. Schakowsky",
+        "reports": 1
+      },
+      {
+        "name": "Jim Hagedorn",
+        "reports": 1
+      },
+      {
+        "name": "John P. Sarbanes",
+        "reports": 1
+      },
+      {
+        "name": "Mark Takai",
+        "reports": 1
+      },
+      {
+        "name": "Marlin A. Stutzman",
+        "reports": 1
+      },
+      {
+        "name": "Michael F. Doyle",
+        "reports": 1
+      },
+      {
+        "name": "Michael F. Q. San Nicolas",
+        "reports": 1
+      },
+      {
+        "name": "Peter A. DeFazio",
+        "reports": 1
+      },
+      {
+        "name": "Ralph Lee Abraham",
+        "reports": 1
+      },
+      {
+        "name": "Richard B. Reisdorf",
+        "reports": 1
+      },
+      {
+        "name": "Sharice Davids",
+        "reports": 1
+      },
+      {
+        "name": "Tom Emmer",
+        "reports": 1
+      }
+    ],
+    "readScans": {
+      "reports": 470,
+      "unreadRows": 471
+    },
+    "oge": {
+      "year": 2026,
+      "reports": 923,
+      "requestOnly": 838
+    },
+    "senatePaper": 0
+  },
+  "generatedAt": "2026-12-22T07:49:43.014Z"
 }
