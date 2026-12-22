@@ -64,6 +64,18 @@ const BUILDERS = {
       source: "congress-legislators, Wikipedia, Census Bureau",
     };
   },
+  "congress-vs-sp500": () => {
+    const d = JSON.parse(readFileSync(join(root, "src/static/congress-vs-sp500.json"), "utf8"));
+    return {
+      title: INSIGHTS.find((i) => i.slug === "congress-vs-sp500").title,
+      key: `Average return one year after ${int(d.purchases)} stock purchases since 2014.`,
+      figures: [
+        { value: `${d.stock}%`, label: "Stocks members bought", colour: TRUMP },
+        { value: `${d.market}%`, label: "S&P 500, same days", colour: CONGRESS },
+      ],
+      source: "House and Senate disclosures, Yahoo Finance",
+    };
+  },
   "trade-concentration": () => {
     const { members, total, from } = JSON.parse(readFileSync(join(root, "src/static/trade-concentration.json"), "utf8"));
     const lead = members.slice(0, 4), rest = total - lead.reduce((s, m) => s + m.trades, 0);

@@ -6,6 +6,15 @@
 // hub shows it as a badge and filter.
 export const INSIGHTS = [
   {
+    slug: "congress-vs-sp500",
+    published: "2026-12-22",
+    format: "research",
+    title: "Stocks bought by Congress did no better than the S&P 500",
+    summary: "A year after 30,309 purchases since 2014, the stocks had returned 15.6% on average and the S&P 500 16.2%.",
+    seoTitle: "Do Members of Congress Beat the S&P 500?",
+    seoDescription: "How the stocks members of Congress bought since 2014 did against the S&P 500 one year later, for 154 members, with a comparison to random picks.",
+  },
+  {
     slug: "congress-demographics",
     ogImage: "og/congress-demographics.png?v=3",
     ogImageAlt: "The three largest gaps from the US public in January 2025, in percentage points for Democrats and Republicans respectively. Women −9.0 and −36.2, non-Hispanic White members −2.7 and +33.9, Protestants +2.4 and +28.1.",
@@ -87,6 +96,6 @@ export const insightBySlug = (slug) => INSIGHTS.find((i) => i.slug === slug);
 // insight when one ships, or set it to null to take the banner down. The text is written for the banner: about 50
 // characters with the number first, so it fits a phone in one or two lines.
 export const ANNOUNCED = {
-  slug: "congress-demographics",
-  text: "How closely does Congress reflect the US population?",
+  slug: "congress-vs-sp500",
+  text: "Stocks bought by Congress did no better than the S&P 500",
 };

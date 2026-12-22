@@ -2,6 +2,7 @@ import Demographics from "../components/Demographics";
 import React, { useMemo, useState } from "react";
 import CommitteeTrades from "../components/CommitteeTrades";
 import CongressGenerations from "../components/CongressGenerations";
+import CongressVsMarket from "../components/CongressVsMarket";
 import TradeConcentration from "../components/TradeConcentration";
 import NvidiaHuang from "../components/NvidiaHuang";
 import AiDonations from "../components/AiDonations";
@@ -132,6 +133,7 @@ export default function InsightPage({ slug, data }) {
         {insight.slug === "trump-nvidia" && <NvidiaHuang />}
         {insight.slug === "ai-donations-huang-hearing" && <AiDonations />}
         {insight.slug === "trade-concentration" && <TradeConcentration />}
+        {insight.slug === "congress-vs-sp500" && <CongressVsMarket />}
         {insight.slug === "congress-generations" && <CongressGenerations />}
         {insight.slug === "lobbying-vs-market-cap" && lobbyingMcap && <LobbyingVsMarketCap data={lobbyingMcap} />}
         <RelatedContent
