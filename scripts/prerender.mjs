@@ -137,7 +137,7 @@ function buildRoutes() {
     {
       path: "/tickers",
       title: TITLES.tickers,
-      description: `The stocks members of Congress and senior officials trade most: ${tickers.slice(0, 5).map((t) => t.ticker).join(", ")} and ${int(tickers.length - 5)} more, with buys, sells and amounts.`,
+      description: `The stocks members of Congress and senior officials trade most: ${tickers.filter((t) => t.ticker !== "US-TBILL").slice(0, 5).map((t) => t.ticker).join(", ")} and ${int(tickers.length - 5)} more, with buys, sells and amounts.`,
       lastmod: updated,
     },
     {
