@@ -34,7 +34,7 @@ export default function TickerLobbying({ ticker, lobbying }) {
   if (!lobbying?.committees?.length) return null;
   return (
     <section className="mb-10 max-w-3xl" aria-labelledby="ticker-lobbying">
-      <SectionHeader title={<span id="ticker-lobbying">Lobbying</span>} />
+      <SectionHeader title={<span id="ticker-lobbying">Lobbying</span>} right={<Link to="/lobbying">More on lobbying</Link>} />
       {spendRows(lobbying.spend).length > 0 && (
         <CompactTable
           caption={
@@ -74,9 +74,6 @@ export default function TickerLobbying({ ticker, lobbying }) {
           ]}
         />
       )}
-      <p className="govuk-body-s">
-        <Link to="/lobbying">More on lobbying</Link>
-      </p>
     </section>
   );
 }

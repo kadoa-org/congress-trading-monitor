@@ -10,7 +10,7 @@ export default function CommitteeOverlap({ oversight }) {
   const { committees, trades, linked, topLinked } = oversight;
   return (
     <section className="mb-10 max-w-3xl" aria-labelledby="committee-overlap">
-      <SectionHeader title={<span id="committee-overlap">Committees</span>} />
+      <SectionHeader title={<span id="committee-overlap">Committees</span>} right={<Link to="/lobbying">More on lobbying</Link>} />
       <p className="govuk-body committee-seats">
         <span className="committee-seats__label">Sits on</span>
         {committees.map((c, i) => (
@@ -27,9 +27,6 @@ export default function CommitteeOverlap({ oversight }) {
       ) : (
         <LobbyEvidenceTable topLinked={topLinked} trades={trades} linked={linked} />
       )}
-      <p className="govuk-body-s">
-        <Link to="/lobbying">More on lobbying</Link>
-      </p>
     </section>
   );
 }
