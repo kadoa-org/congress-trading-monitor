@@ -6,6 +6,7 @@ import CongressVsMarket from "../components/CongressVsMarket";
 import TradeConcentration from "../components/TradeConcentration";
 import NvidiaHuang from "../components/NvidiaHuang";
 import AiDonations from "../components/AiDonations";
+import PacReach from "../components/PacReach";
 import LobbyingScatter, { GROUPS, money, perMillion } from "../components/LobbyingScatter";
 import TrumpTrades from "../components/TrumpTrades";
 import WeeklyFlows from "../components/WeeklyFlows";
@@ -131,6 +132,7 @@ export default function InsightPage({ slug, data }) {
         {insight.slug === "committee-trades" && <CommitteeTrades />}
         {insight.slug === "trump-trades" && <TrumpTrades />}
         {insight.slug === "trump-nvidia" && <NvidiaHuang />}
+        {insight.slug === "pacs-members-of-congress" && <PacReach />}
         {insight.slug === "ai-donations-huang-hearing" && <AiDonations />}
         {insight.slug === "trade-concentration" && <TradeConcentration />}
         {insight.slug === "congress-vs-sp500" && <CongressVsMarket />}

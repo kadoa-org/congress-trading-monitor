@@ -20,7 +20,7 @@ const FEC = "https://www.fec.gov/data/receipts/";
 const SenatorName = ({ s }) => (s.filer ? <Link to={`/filer/${encodeURIComponent(s.filer)}`}>{s.name}</Link> : <ExtLink href={`https://www.fec.gov/data/candidate/${s.candidate_id}/`}>{s.name}</ExtLink>);
 
 // A horizontal bar of up to two segments with the label above it, so names never compete with bars for width.
-function Bars({ rows, scale, label }) {
+export function Bars({ rows, scale, label, unit = "$" }) {
   return (
     <div role="img" aria-label={label}>
       {rows.map((r) => (
@@ -33,7 +33,7 @@ function Bars({ rows, scale, label }) {
           </div>
           <div style={{ display: "flex", height: 14, marginTop: 4, background: "rgba(0,0,0,0.04)" }}>
             {r.segments.map((s, i) => s.v > 0 && (
-              <div key={i} title={`${s.label}: ${usd(s.v)}`} style={{ width: `${(s.v / scale) * 100}%`, background: s.color, opacity: s.light ? 0.45 : 1 }} />
+              <div key={i} title={`${s.label}: ${unit}${fmtInt(Math.round(s.v))}`} style={{ width: `${(s.v / scale) * 100}%`, background: s.color, opacity: s.light ? 0.45 : 1 }} />
             ))}
           </div>
         </div>
@@ -42,7 +42,7 @@ function Bars({ rows, scale, label }) {
   );
 }
 
-const Key = ({ items }) => (
+export const Key = ({ items }) => (
   <div className="dk-hint" style={{ display: "flex", gap: "6px 20px", flexWrap: "wrap", margin: "0 0 14px", fontSize: 16 }}>
     {items.map(([label, color, light]) => (
       <span key={label} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>

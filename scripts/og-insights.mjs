@@ -90,6 +90,15 @@ const BUILDERS = {
       source: "House and Senate periodic transaction reports",
     };
   },
+  "pacs-members-of-congress": () => {
+    const { pacs, totalMembers } = JSON.parse(readFileSync(join(root, "src/static/pac-reach.json"), "utf8"));
+    return {
+      title: INSIGHTS.find((i) => i.slug === "pacs-members-of-congress").title.replace("–", "\u2060–\u2060"), // keeps the years on one line
+      key: `How many of the ${totalMembers} sitting members each group donated to through its fund (PAC).`,
+      rows: pacs.slice(0, 6).map(([name, , members]) => ({ label: name.replace("National Association of ", "").replace(" Association", "").replace("America's ", "").replace("Cooperatives", "Co-ops"), value: members, text: String(members), colour: "#0072B2" })),
+      source: "FEC",
+    };
+  },
   "ai-donations-huang-hearing": () => {
     const { companies, senators } = JSON.parse(readFileSync(join(root, "src/static/ai-donations.json"), "utf8"));
     // Net of refunds, as the page sums them.
