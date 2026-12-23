@@ -1,54 +1,54 @@
 {
-  "totalTrades": 125349,
+  "totalTrades": 125461,
   "totalFilers": 486,
-  "totalFilings": 56311,
-  "totalParsedFilings": 8130,
-  "lateFilings": 25199,
+  "totalFilings": 56321,
+  "totalParsedFilings": 8138,
+  "lateFilings": 25210,
   "congressLate": {
-    "trades": 108935,
-    "late": 16310,
+    "trades": 109047,
+    "late": 16321,
     "members": 401
   },
-  "estVolumeUsd": 11443530509,
-  "latestDisclosure": "2026-12-17",
+  "estVolumeUsd": 11445676565,
+  "latestDisclosure": "2026-12-22",
   "dateRange": {
     "from": "2012-02-27",
     "to": "2026-12-14"
   },
   "bySource": {
-    "house_clerk": 100590,
+    "house_clerk": 100668,
     "oge_executive": 16414,
-    "senate_efd": 8345
+    "senate_efd": 8379
   },
   "disclosureLag": {
     "medianDaysToFile": 30,
     "p90DaysToFile": 66,
     "maxDaysToFile": 3698,
-    "tradesWithLag": 125334,
-    "lateCount": 25199,
+    "tradesWithLag": 125446,
+    "lateCount": 25210,
     "buckets": [
       {
         "key": "0-15",
         "label": "0-15d",
-        "count": 22861,
+        "count": 22891,
         "late": false
       },
       {
         "key": "16-30",
         "label": "16-30d",
-        "count": 41853,
+        "count": 41883,
         "late": false
       },
       {
         "key": "31-45",
         "label": "31-45d",
-        "count": 35421,
+        "count": 35462,
         "late": false
       },
       {
         "key": "46-90",
         "label": "46-90d (late)",
-        "count": 16142,
+        "count": 16153,
         "late": true
       },
       {
@@ -66,20 +66,20 @@
     ]
   },
   "recent": {
-    "to": "2026-12-22",
+    "to": "2026-12-23",
     "days": 30,
-    "trades": 903,
-    "members": 43,
-    "bought": 20859233,
-    "sold": 15303219,
-    "late": 180,
-    "medianDaysToFile": 31,
+    "trades": 805,
+    "members": 48,
+    "bought": 20005717,
+    "sold": 14489686,
+    "late": 43,
+    "medianDaysToFile": 30,
     "topStock": {
-      "ticker": "MSFT",
+      "ticker": "NVDA",
       "buyers": 4,
-      "buys": 4,
-      "sells": 9,
-      "excess": -7.126167285333783
+      "buys": 8,
+      "sells": 7,
+      "excess": -11.33969411193109
     },
     "mostActive": {
       "id": "house_rohit_khanna",
@@ -89,7 +89,7 @@
   },
   "coverage": {
     "unreadScans": {
-      "reports": 1859,
+      "reports": 1862,
       "before2025": 1859,
       "members": 152
     },
@@ -306,5 +306,5 @@
     },
     "senatePaper": 0
   },
-  "generatedAt": "2026-12-22T07:49:43.014Z"
+  "generatedAt": "2026-12-23T07:33:53.436Z"
 }
