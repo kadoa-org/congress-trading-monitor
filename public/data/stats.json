@@ -1,90 +1,90 @@
 {
-  "totalTrades": 125461,
-  "totalFilers": 486,
-  "totalFilings": 56321,
-  "totalParsedFilings": 8138,
-  "lateFilings": 25210,
+  "totalTrades": 128523,
+  "totalFilers": 487,
+  "totalFilings": 56329,
+  "totalParsedFilings": 8141,
+  "lateFilings": 28166,
   "congressLate": {
-    "trades": 109047,
-    "late": 16321,
-    "members": 401
+    "trades": 112109,
+    "late": 19277,
+    "members": 402
   },
-  "estVolumeUsd": 11445676565,
+  "estVolumeUsd": 11471802096,
   "latestDisclosure": "2026-12-22",
   "dateRange": {
     "from": "2012-02-27",
-    "to": "2026-12-14"
+    "to": "2026-12-17"
   },
   "bySource": {
-    "house_clerk": 100668,
+    "house_clerk": 103730,
     "oge_executive": 16414,
     "senate_efd": 8379
   },
   "disclosureLag": {
     "medianDaysToFile": 30,
-    "p90DaysToFile": 66,
+    "p90DaysToFile": 78,
     "maxDaysToFile": 3698,
-    "tradesWithLag": 125446,
-    "lateCount": 25210,
+    "tradesWithLag": 128508,
+    "lateCount": 28166,
     "buckets": [
       {
         "key": "0-15",
         "label": "0-15d",
-        "count": 22891,
+        "count": 22922,
         "late": false
       },
       {
         "key": "16-30",
         "label": "16-30d",
-        "count": 41883,
+        "count": 41927,
         "late": false
       },
       {
         "key": "31-45",
         "label": "31-45d",
-        "count": 35462,
+        "count": 35493,
         "late": false
       },
       {
         "key": "46-90",
         "label": "46-90d (late)",
-        "count": 16153,
+        "count": 16257,
         "late": true
       },
       {
         "key": "91-365",
         "label": "91d-1y (late)",
-        "count": 6136,
+        "count": 6914,
         "late": true
       },
       {
         "key": "366+",
         "label": "Over 1y (late)",
-        "count": 2921,
+        "count": 4995,
         "late": true
       }
     ]
   },
   "recent": {
-    "to": "2026-12-23",
+    "to": "2026-12-24",
     "days": 30,
-    "trades": 805,
-    "members": 48,
-    "bought": 20005717,
-    "sold": 14489686,
-    "late": 43,
-    "medianDaysToFile": 30,
+    "trades": 3828,
+    "members": 47,
+    "bought": 32269589,
+    "sold": 25143326,
+    "late": 2999,
+    "medianDaysToFile": 418,
     "topStock": {
       "ticker": "NVDA",
-      "buyers": 4,
-      "buys": 8,
-      "sells": 7,
-      "excess": -11.33969411193109
+      "buyers": 5,
+      "buys": 28,
+      "sells": 34,
+      "excess": 144.44799656139188
     },
     "mostActive": {
-      "id": "house_rohit_khanna",
-      "name": "Ro Khanna",
-      "trades": 325
+      "id": "house_luciakayms_mcbath",
+      "name": "Lucia Kay McBath",
+      "trades": 3012
     }
   },
   "coverage": {
@@ -306,5 +306,5 @@
     },
     "senatePaper": 0
   },
-  "generatedAt": "2026-12-23T07:33:53.436Z"
+  "generatedAt": "2026-12-24T08:51:30.630Z"
 }
