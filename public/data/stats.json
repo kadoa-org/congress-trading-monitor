@@ -1,22 +1,22 @@
 {
-  "totalTrades": 128523,
+  "totalTrades": 128524,
   "totalFilers": 487,
-  "totalFilings": 56329,
-  "totalParsedFilings": 8141,
+  "totalFilings": 56323,
+  "totalParsedFilings": 8142,
   "lateFilings": 28166,
   "congressLate": {
-    "trades": 112109,
+    "trades": 112110,
     "late": 19277,
     "members": 402
   },
-  "estVolumeUsd": 11471802096,
-  "latestDisclosure": "2026-12-22",
+  "estVolumeUsd": 11471810097,
+  "latestDisclosure": "2026-12-23",
   "dateRange": {
     "from": "2012-02-27",
     "to": "2026-12-17"
   },
   "bySource": {
-    "house_clerk": 103730,
+    "house_clerk": 103731,
     "oge_executive": 16414,
     "senate_efd": 8379
   },
@@ -24,13 +24,13 @@
     "medianDaysToFile": 30,
     "p90DaysToFile": 78,
     "maxDaysToFile": 3698,
-    "tradesWithLag": 128508,
+    "tradesWithLag": 128509,
     "lateCount": 28166,
     "buckets": [
       {
         "key": "0-15",
         "label": "0-15d",
-        "count": 22922,
+        "count": 22923,
         "late": false
       },
       {
@@ -66,20 +66,20 @@
     ]
   },
   "recent": {
-    "to": "2026-12-24",
+    "to": "2026-12-25",
     "days": 30,
-    "trades": 3828,
+    "trades": 3826,
     "members": 47,
-    "bought": 32269589,
-    "sold": 25143326,
+    "bought": 32245587,
+    "sold": 25151326,
     "late": 2999,
     "medianDaysToFile": 418,
     "topStock": {
-      "ticker": "NVDA",
-      "buyers": 5,
-      "buys": 28,
-      "sells": 34,
-      "excess": 144.44799656139188
+      "ticker": "AMZN",
+      "buyers": 4,
+      "buys": 36,
+      "sells": 20,
+      "excess": 21.295206532800208
     },
     "mostActive": {
       "id": "house_luciakayms_mcbath",
@@ -306,5 +306,5 @@
     },
     "senatePaper": 0
   },
-  "generatedAt": "2026-12-24T08:51:30.630Z"
+  "generatedAt": "2026-12-25T08:06:28.923Z"
 }
