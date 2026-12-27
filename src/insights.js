@@ -6,6 +6,15 @@
 // hub shows it as a badge and filter.
 export const INSIGHTS = [
   {
+    slug: "trump-stocks-2026",
+    published: "2026-12-27",
+    format: "chart",
+    title: "Trump's 2026 stock gains and losses",
+    summary: "Of the eight largest stocks in his accounts, Apple added an estimated $13 million and Nvidia lost $9 million, counting 352 reported trades through September.",
+    seoTitle: "Trump's Stock Gains and Losses in 2026",
+    seoDescription: "Estimated 2026 gain or loss on Apple, Nvidia, Meta and the other largest stocks in Trump's accounts, from his financial disclosures and trades.",
+  },
+  {
     slug: "pacs-members-of-congress",
     published: "2026-12-23",
     format: "research",
@@ -105,6 +114,6 @@ export const insightBySlug = (slug) => INSIGHTS.find((i) => i.slug === slug);
 // insight when one ships, or set it to null to take the banner down. The text is written for the banner: about 50
 // characters with the number first, so it fits a phone in one or two lines.
 export const ANNOUNCED = {
-  slug: "congress-vs-sp500",
-  text: "Stocks bought by Congress did no better than the S&P 500",
+  slug: "trump-stocks-2026",
+  text: "Trump's accounts: about $13M up on Apple, $9M down on Nvidia",
 };

@@ -124,6 +124,16 @@ const BUILDERS = {
       source: "OGE, House and Senate disclosures",
     };
   },
+  "trump-stocks-2026": () => {
+    const { stocks } = JSON.parse(readFileSync(join(root, "src/static/trump-stocks-2026.json"), "utf8"));
+    const show = ["AAPL", "NVDA"].map((t) => stocks.find((s) => s.ticker === t));
+    return {
+      title: INSIGHTS.find((i) => i.slug === "trump-stocks-2026").title,
+      key: "Estimates for the largest gain and loss among the eight largest stocks in his accounts.",
+      figures: show.map((s) => ({ value: `${s.est < 0 ? "−" : "+"}$${Math.round(Math.abs(s.est))}M`, label: s.name, colour: s.est < 0 ? "#B34E00" : TRUMP })),
+      source: "OGE disclosures, Yahoo Finance",
+    };
+  },
   "trump-trades": () => {
     const t = JSON.parse(readFileSync(join(root, "src/static/trump-trades.json"), "utf8")).totals;
     return {

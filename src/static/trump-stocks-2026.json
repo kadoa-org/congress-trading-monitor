@@ -1,0 +1,104 @@
+{
+ "from": "2025-12-31",
+ "to": "2026-12-24",
+ "tradesTo": "2026-09-24",
+ "trades": 352,
+ "stocks": [
+  {
+   "ticker": "AAPL",
+   "name": "Apple",
+   "low": 13500008,
+   "high": 63000000.0,
+   "trades": 29,
+   "ret": 27.6,
+   "est": 12.68,
+   "lo": 8.8,
+   "hi": 16.57,
+   "held": 10.55
+  },
+  {
+   "ticker": "META",
+   "name": "Meta",
+   "low": 7250008,
+   "high": 32600000.0,
+   "trades": 55,
+   "ret": 12.0,
+   "est": 6.95,
+   "lo": 3.5,
+   "hi": 10.38,
+   "held": 2.39
+  },
+  {
+   "ticker": "AVGO",
+   "name": "Broadcom",
+   "low": 9950011,
+   "high": 44000000.0,
+   "trades": 34,
+   "ret": 16.0,
+   "est": 5.09,
+   "lo": 3.48,
+   "hi": 6.7,
+   "held": 4.3
+  },
+  {
+   "ticker": "AMZN",
+   "name": "Amazon",
+   "low": 8700008,
+   "high": 41500000.0,
+   "trades": 51,
+   "ret": 18.8,
+   "est": 1.43,
+   "lo": -1.31,
+   "hi": 4.83,
+   "held": 4.72
+  },
+  {
+   "ticker": "TSLA",
+   "name": "Tesla",
+   "low": 6951008,
+   "high": 31965000.0,
+   "trades": 33,
+   "ret": -12.5,
+   "est": -2.23,
+   "lo": -3.38,
+   "hi": -1.09,
+   "held": -2.43
+  },
+  {
+   "ticker": "GOOGL",
+   "name": "Alphabet",
+   "low": 15900016,
+   "high": 71000000.0,
+   "trades": 46,
+   "ret": -6.2,
+   "est": -3.03,
+   "lo": -3.91,
+   "hi": -2.17,
+   "held": -2.68
+  },
+  {
+   "ticker": "MSFT",
+   "name": "Microsoft",
+   "low": 9100008,
+   "high": 42250000.0,
+   "trades": 61,
+   "ret": -2.7,
+   "est": -3.77,
+   "lo": -5.61,
+   "hi": -1.73,
+   "held": -0.7
+  },
+  {
+   "ticker": "NVDA",
+   "name": "Nvidia",
+   "low": 12500007,
+   "high": 58000000.0,
+   "trades": 43,
+   "ret": -23.7,
+   "est": -9.03,
+   "lo": -12.39,
+   "hi": -5.67,
+   "held": -8.34
+  }
+ ]
+}
