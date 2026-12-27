@@ -125,12 +125,15 @@ const BUILDERS = {
     };
   },
   "trump-stocks-2026": () => {
-    const { stocks } = JSON.parse(readFileSync(join(root, "src/static/trump-stocks-2026.json"), "utf8"));
-    const show = ["AAPL", "NVDA"].map((t) => stocks.find((s) => s.ticker === t));
+    const { total, own, trades } = JSON.parse(readFileSync(join(root, "src/static/trump-stocks-2026.json"), "utf8"));
+    const outside = own.reduce((sum, o) => sum + o.est, 0);
     return {
       title: INSIGHTS.find((i) => i.slug === "trump-stocks-2026").title,
-      key: "Estimates for the largest gain and loss among the eight largest stocks in his accounts.",
-      figures: show.map((s) => ({ value: `${s.est < 0 ? "−" : "+"}$${Math.round(Math.abs(s.est))}M`, label: s.name, colour: s.est < 0 ? "#B34E00" : TRUMP })),
+      key: `Estimated gain and loss, counting ${int(trades)} reported trades.`,
+      figures: [
+        { value: `+$${Math.round(total.est)}M`, label: "Stocks in his accounts", colour: TRUMP },
+        { value: `−$${(-outside / 1000).toFixed(1)}B`, label: "Trump Media and World Liberty", colour: "#B34E00" },
+      ],
       source: "OGE disclosures, Yahoo Finance",
     };
   },
