@@ -66,7 +66,7 @@
     ]
   },
   "recent": {
-    "to": "2026-12-27",
+    "to": "2026-12-28",
     "days": 30,
     "trades": 3827,
     "members": 48,
@@ -79,7 +79,7 @@
       "buyers": 4,
       "buys": 36,
       "sells": 20,
-      "excess": 21.295206532800208
+      "excess": 21.454463643296513
     },
     "mostActive": {
       "id": "house_luciakayms_mcbath",
@@ -306,5 +306,5 @@
     },
     "senatePaper": 0
   },
-  "generatedAt": "2026-12-27T10:39:00.724Z"
+  "generatedAt": "2026-12-28T17:10:39.582Z"
 }
