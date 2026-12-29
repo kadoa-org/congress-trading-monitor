@@ -1,77 +1,77 @@
 {
-  "totalTrades": 128526,
+  "totalTrades": 130954,
   "totalFilers": 487,
   "totalFilings": 56323,
   "totalParsedFilings": 8143,
-  "lateFilings": 28166,
+  "lateFilings": 28174,
   "congressLate": {
-    "trades": 112112,
-    "late": 19277,
+    "trades": 114540,
+    "late": 19285,
     "members": 402
   },
-  "estVolumeUsd": 11471826098,
+  "estVolumeUsd": 11398454304,
   "latestDisclosure": "2026-12-23",
   "dateRange": {
     "from": "2012-02-27",
     "to": "2026-12-17"
   },
   "bySource": {
-    "house_clerk": 103733,
+    "house_clerk": 106161,
     "oge_executive": 16414,
     "senate_efd": 8379
   },
   "disclosureLag": {
     "medianDaysToFile": 30,
-    "p90DaysToFile": 78,
+    "p90DaysToFile": 76,
     "maxDaysToFile": 3698,
-    "tradesWithLag": 128511,
-    "lateCount": 28166,
+    "tradesWithLag": 130939,
+    "lateCount": 28174,
     "buckets": [
       {
         "key": "0-15",
         "label": "0-15d",
-        "count": 22923,
+        "count": 23744,
         "late": false
       },
       {
         "key": "16-30",
         "label": "16-30d",
-        "count": 41929,
+        "count": 42890,
         "late": false
       },
       {
         "key": "31-45",
         "label": "31-45d",
-        "count": 35493,
+        "count": 36131,
         "late": false
       },
       {
         "key": "46-90",
         "label": "46-90d (late)",
-        "count": 16257,
+        "count": 16258,
         "late": true
       },
       {
         "key": "91-365",
         "label": "91d-1y (late)",
-        "count": 6914,
+        "count": 6919,
         "late": true
       },
       {
         "key": "366+",
         "label": "Over 1y (late)",
-        "count": 4995,
+        "count": 4997,
         "late": true
       }
     ]
   },
   "recent": {
-    "to": "2026-12-28",
+    "to": "2026-12-29",
     "days": 30,
-    "trades": 3827,
-    "members": 48,
-    "bought": 32213087,
-    "sold": 25167327,
+    "trades": 3825,
+    "members": 47,
+    "bought": 31605584,
+    "sold": 25500329,
     "late": 2999,
     "medianDaysToFile": 418,
     "topStock": {
@@ -79,7 +79,7 @@
       "buyers": 4,
       "buys": 36,
       "sells": 20,
-      "excess": 21.454463643296513
+      "excess": 21.207702978727973
     },
     "mostActive": {
       "id": "house_luciakayms_mcbath",
@@ -306,5 +306,5 @@
     },
     "senatePaper": 0
   },
-  "generatedAt": "2026-12-28T17:10:39.582Z"
+  "generatedAt": "2026-12-29T15:54:21.225Z"
 }
