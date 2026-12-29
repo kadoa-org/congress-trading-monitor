@@ -1,66 +1,66 @@
 {
-  "totalTrades": 131096,
-  "totalFilers": 487,
+  "totalTrades": 154261,
+  "totalFilers": 500,
   "totalFilings": 56329,
-  "totalParsedFilings": 8136,
-  "lateFilings": 28335,
+  "totalParsedFilings": 8381,
+  "lateFilings": 30576,
   "congressLate": {
-    "trades": 114682,
-    "late": 19446,
-    "members": 402
+    "trades": 137847,
+    "late": 21687,
+    "members": 415
   },
-  "estVolumeUsd": 11398216375,
+  "estVolumeUsd": 11961018864,
   "latestDisclosure": "2026-12-23",
   "dateRange": {
     "from": "2012-02-27",
     "to": "2026-12-17"
   },
   "bySource": {
-    "house_clerk": 106305,
+    "house_clerk": 129470,
     "oge_executive": 16414,
     "senate_efd": 8377
   },
   "disclosureLag": {
     "medianDaysToFile": 30,
-    "p90DaysToFile": 77,
+    "p90DaysToFile": 74,
     "maxDaysToFile": 3698,
-    "tradesWithLag": 131081,
-    "lateCount": 28335,
+    "tradesWithLag": 154246,
+    "lateCount": 30576,
     "buckets": [
       {
         "key": "0-15",
         "label": "0-15d",
-        "count": 23734,
+        "count": 27027,
         "late": false
       },
       {
         "key": "16-30",
         "label": "16-30d",
-        "count": 42886,
+        "count": 53469,
         "late": false
       },
       {
         "key": "31-45",
         "label": "31-45d",
-        "count": 36126,
+        "count": 43174,
         "late": false
       },
       {
         "key": "46-90",
         "label": "46-90d (late)",
-        "count": 16256,
+        "count": 17161,
         "late": true
       },
       {
         "key": "91-365",
         "label": "91d-1y (late)",
-        "count": 6938,
+        "count": 8262,
         "late": true
       },
       {
         "key": "366+",
         "label": "Over 1y (late)",
-        "count": 5141,
+        "count": 5153,
         "late": true
       }
     ]
@@ -79,7 +79,7 @@
       "buyers": 4,
       "buys": 36,
       "sells": 20,
-      "excess": 21.346757086952707
+      "excess": 21.78172919531222
     },
     "mostActive": {
       "id": "house_luciakayms_mcbath",
@@ -89,38 +89,14 @@
   },
   "coverage": {
     "unreadScans": {
-      "reports": 1858,
-      "before2025": 1858,
-      "members": 151
+      "reports": 1582,
+      "before2025": 1582,
+      "members": 134
     },
     "onlyUnread": [
       {
-        "name": "Kurt Schrader",
-        "reports": 109
-      },
-      {
-        "name": "David P. Roe",
-        "reports": 83
-      },
-      {
         "name": "Kenny Marchant",
         "reports": 83
-      },
-      {
-        "name": "Doug Lamborn",
-        "reports": 72
-      },
-      {
-        "name": "Fred Upton",
-        "reports": 58
-      },
-      {
-        "name": "Billy Long",
-        "reports": 32
-      },
-      {
-        "name": "Trey Hollingsworth",
-        "reports": 24
       },
       {
         "name": "Tom Price",
@@ -171,10 +147,6 @@
         "reports": 2
       },
       {
-        "name": "Blaine Luetkemeyer",
-        "reports": 2
-      },
-      {
         "name": "Carolyn McCarthy",
         "reports": 2
       },
@@ -215,10 +187,6 @@
         "reports": 2
       },
       {
-        "name": "Ada Norah Henriquez",
-        "reports": 1
-      },
-      {
         "name": "Albio Sires",
         "reports": 1
       },
@@ -231,15 +199,7 @@
         "reports": 1
       },
       {
-        "name": "Bill Huizenga",
-        "reports": 1
-      },
-      {
         "name": "Cedric L. Richmond",
-        "reports": 1
-      },
-      {
-        "name": "Eric Burlison",
         "reports": 1
       },
       {
@@ -255,10 +215,6 @@
         "reports": 1
       },
       {
-        "name": "John P. Sarbanes",
-        "reports": 1
-      },
-      {
         "name": "Mark Takai",
         "reports": 1
       },
@@ -271,10 +227,6 @@
         "reports": 1
       },
       {
-        "name": "Michael F. Q. San Nicolas",
-        "reports": 1
-      },
-      {
         "name": "Peter A. DeFazio",
         "reports": 1
       },
@@ -284,10 +236,6 @@
       },
       {
         "name": "Richard B. Reisdorf",
-        "reports": 1
-      },
-      {
-        "name": "Sharice Davids",
         "reports": 1
       },
       {
@@ -306,5 +254,5 @@
     },
     "senatePaper": 0
   },
-  "generatedAt": "2026-12-29T17:24:57.996Z"
+  "generatedAt": "2026-12-29T20:28:54.896Z"
 }
