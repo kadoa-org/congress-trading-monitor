@@ -42,7 +42,7 @@ export default function CommandPalette({ open, onClose, filers = [], tickers = [
       { type: "page", id: "/filers", label: "Politicians", hint: "Members of Congress and officials" },
       { type: "page", id: "/tickers", label: "Stocks", hint: "Stocks traded by Congress" },
       { type: "page", id: "/trades", label: "Trades", hint: "The newest trades, with filters" },
-      { type: "page", id: "/about", label: "About", hint: "How the STOCK Act works" },
+      { type: "page", id: "/about", label: "About the data", hint: "How the STOCK Act works" },
     ];
     for (const t of tabs) if (!query || t.label.toLowerCase().includes(query)) out.push(t);
 

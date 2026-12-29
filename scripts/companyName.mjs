@@ -33,6 +33,7 @@ export function cleanAssetName(raw, ticker) {
   n = n.replace(/\s*\((?:[A-Za-z.]{1,6}|NYSE|NASDAQ|AMEX)\)\s*/g, " "); // trailing (TICKER)/(NYSE)
   n = n.replace(/\s+(?:com(?:mon)?\s+)?(?:un)?solicited\b.*$/i, ""); // the broker's order note
   n = n.replace(/\s+(?:(?:un)?spons(?:ored)?\.?\s+)?ad[rs]s?$/i, ""); // depositary shares of the same company
+  n = n.replace(/\s+CMN\b.*$/, ""); // a broker's "common", with any share class after it
   n = n.replace(/\s+common units?\b.*$/i, ""); // partnerships
   n = n.replace(/\s+(common|ordinary|class [a-c])\s+(stock|shares)$/i, "");
   n = n.replace(/\s{2,}/g, " ").trim();
@@ -65,13 +66,20 @@ export function companyName(trades, ticker) {
     // Names read from a scan can have a wrong letter: they count only where nobody typed one.
     if (name) counts.set(name, (counts.get(name) ?? 0) + (t.scanned ? 0.001 : 1));
   }
+  // Spellings that differ only in capitals or punctuation are one name: they are counted together, and one written in
+  // capitals throughout gives way to the others.
+  const key = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const totals = new Map();
+  for (const [name, n] of counts) totals.set(key(name), (totals.get(key(name)) ?? 0) + n);
+  const capitals = (name) => (name === name.toUpperCase() ? 1 : 0);
   let best = null;
-  for (const [name, n] of counts) {
-    const cand = { name, n, bad: mangleScore(name, ticker) };
+  const ranked = [...counts].sort((a, b) => capitals(a[0]) - capitals(b[0]) || b[1] - a[1]);
+  for (const [name] of ranked) {
+    const cand = { name, n: totals.get(key(name)), bad: mangleScore(name, ticker) };
     if (
       !best ||
       cand.bad < best.bad ||
-      (cand.bad === best.bad && (cand.n > best.n || (cand.n === best.n && cand.name.length < best.name.length)))
+      (cand.bad === best.bad && (cand.n > best.n || (cand.n === best.n && key(cand.name) !== key(best.name) && cand.name.length < best.name.length)))
     )
       best = cand;
   }

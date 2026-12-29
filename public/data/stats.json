@@ -73,6 +73,7 @@
     "bought": 32115589,
     "sold": 25957831,
     "late": 2999,
+    "lateMembers": 5,
     "medianDaysToFile": 418,
     "topStock": {
       "ticker": "AMZN",

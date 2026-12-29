@@ -10,7 +10,7 @@ const TABS = [
   { to: "/trades", label: "Trades", match: "trades" },
   { to: "/lobbying", label: "Lobbying", match: "lobbying" },
   { to: "/insights", label: "Insights", match: "insights" },
-  { to: "/about", label: "About", match: "about" },
+  { to: "/about", label: "About the data", match: "about" },
 ];
 
 // Kit-based chrome: brand bar + tab navigation. The SPA Link is injected so

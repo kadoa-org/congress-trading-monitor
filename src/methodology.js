@@ -20,7 +20,7 @@ export const methods = (stats) => {
       title: "Limits",
       body: [
         "Members can report a trade up to 45 days after making it, so recent weeks are incomplete.",
-        "Amounts are disclosed as ranges, not exact values. We estimate with the middle of the range. For open ranges such as \"over $1,000,000\" we use the lowest value.",
+        "Amounts are disclosed as ranges, not exact values. We estimate with the middle of the range. For open ranges such as \"over $1,000,000\" we use the lowest value. The four figures at the top of the overview count the trades members of Congress disclosed in the past 30 days, by the date of the report.",
         "Extraction can make mistakes. Check the linked filing before relying on a trade.",
       ],
     },

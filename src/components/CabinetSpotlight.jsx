@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import { DataTable } from "../kit";
-import { fmtInt, fmtUSD, Link, RowLink, SectionHeader } from "../ui";
+import { TopicSection } from "../TopicCards";
+import { fmtInt, fmtUSD, RowLink } from "../ui";
 import { FilerAvatar } from "./TablePrimitives";
 
 // Executive branch officials with trades since the 2025 inauguration, largest estimated volume first. The figures are
@@ -18,12 +19,11 @@ export default function CabinetSpotlight({ filers }) {
   if (spotlight.officials.length === 0) return null;
 
   return (
-    <div>
-      <SectionHeader
+    <TopicSection
         title="Cabinet activity"
-        subtitle={`${fmtInt(spotlight.officials.length)} officials, ${fmtInt(spotlight.totalTrades)} trades, an estimated ${fmtUSD(spotlight.totalVol)} since January 20, 2025.`}
-        right={<Link to="/filers?admin=trump2&branch=executive">See all</Link>}
-      />
+        desc={`${fmtInt(spotlight.officials.length)} officials, ${fmtInt(spotlight.totalTrades)} trades, an estimated ${fmtUSD(spotlight.totalVol)} since January 20, 2025.`}
+        to="/filers?admin=trump2&branch=executive"
+      >
       <DataTable
         columns={[
           {
@@ -83,6 +83,6 @@ export default function CabinetSpotlight({ filers }) {
         rows={spotlight.officials.slice(0, 10).map((o, i) => ({ ...o, _rank: i + 1 }))}
         rowKey={(o) => o.id}
       />
-    </div>
+    </TopicSection>
   );
 }

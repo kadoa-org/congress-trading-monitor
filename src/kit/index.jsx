@@ -217,7 +217,7 @@ export function SiteFooter({ current, dataset = current }) {
     ["mining", "https://www.kadoa.com/mining", "Mining Monitor"],
     ["potus", "https://www.kadoa.com/potus", "POTUS Tracker"],
     ["quant", "https://www.kadoa.com/quant", "Quant Jobs"],
-    ["energy-prices", "https://www.kadoa.com/energy-prices", "US Energy Prices"],
+    ["energy-prices", "https://www.kadoa.com/energy-prices", "Energy Prices"],
     ["food-prices", "https://www.kadoa.com/food-prices", "US Food Prices"],
   ];
   return (

@@ -198,7 +198,7 @@
    (green/red are reserved for buy/sell meaning in adjacent cells) */
 .dk-ticker {
   display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: var(--dk-font);
   font-weight: 600; letter-spacing: 0.02em; line-height: 1; white-space: nowrap;
 }
 .dk-ticker--sm { height: 18px; padding: 0 5px; font-size: 10.5px; }

@@ -46,7 +46,7 @@ assert.equal(companyName(trades("ENLC"), "ENLC"), "Enlink Midstream, LLC"); // t
 assert.equal(companyName(trades("ADDYY"), "ADDYY"), "Adidas AG");
 
 // Genuinely lowercase-initial brands must survive the corruption check.
-assert.equal(companyName(trades("NVT"), "NVT"), "nVent Electric plc");
+assert.match(companyName(trades("NVT"), "NVT"), /^nVent Electric( plc)?$/); // filings use both
 assert.equal(companyName(trades("IUSV"), "IUSV"), "iShares Core S&P US Value ETF");
 
 // Whole-corpus invariants: nothing the cleaner emits may look mangled, and the

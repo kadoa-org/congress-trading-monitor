@@ -30,8 +30,8 @@ export default {
         warn_bg: "lch(94% 12 60)",
       },
       fontFamily: {
-        sans: ["Inter", "Inter Variable", "SF Pro Display", "-apple-system", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        sans: ["Atkinson Hyperlegible", "arial", "sans-serif"],
+        mono: ["Atkinson Hyperlegible", "arial", "sans-serif"],
       },
       fontSize: {
         // The type scale: 19px body, 16px small, 24px and 36px headings. mini is for chart labels and small tags only.
