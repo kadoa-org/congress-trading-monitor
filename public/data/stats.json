@@ -79,7 +79,7 @@
       "buyers": 4,
       "buys": 36,
       "sells": 20,
-      "excess": 21.31068397077616
+      "excess": 21.346757086952707
     },
     "mostActive": {
       "id": "house_luciakayms_mcbath",
@@ -306,5 +306,5 @@
     },
     "senatePaper": 0
   },
-  "generatedAt": "2026-12-29T16:41:55.392Z"
+  "generatedAt": "2026-12-29T17:24:57.996Z"
 }
