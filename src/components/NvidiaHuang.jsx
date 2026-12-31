@@ -1,6 +1,6 @@
 import { useState } from "react";
 import data from "../static/nvidia-huang.json";
-import { ChartCard, DataTable } from "../kit";
+import { AboutData, ChartCard, DataTable } from "../kit";
 import MemberTimeline, { KeySpans, TimelineKey, useWidth } from "./MemberTimeline";
 import { ExtLink, fmtInt, Link } from "../ui";
 
@@ -18,7 +18,6 @@ const usd = (v) => `$${v.toFixed(2).replace(/\.00$/, "")}`;
 const millions = (v) => `$${v >= 10e6 ? Math.round(v / 1e6) : (v / 1e6).toFixed(1)} million`;
 const money = (v) => (v < 1e6 ? `$${Math.round(v / 1e3)}K` : `$${(v / 1e6).toFixed(1).replace(/\.0$/, '')}M`);
 const range = (lo, hi) => `${money(lo)} to ${money(hi)}`;
-const pct = (a, b) => Math.round((b / a - 1) * 100);
 const isBuy = (t) => /purchase/i.test(t.type);
 const party = (m) => `${m.party}-${m.state}`;
 
@@ -114,15 +113,13 @@ const MANAGED = "https://wtop.com/business-finance/2026/05/trump-discloses-thous
 
 export default function NvidiaHuang() {
   const { points, trump, congress, prices, live } = data;
-  const { yearEnd, beforeResign, low, reinstated } = points;
+  const { beforeResign, reinstated } = points;
   const latest = reinstated;
   // The last close shown: the reinstatement figures stay fixed while the charts and the reporting window run to it.
   const last = prices.at(-1);
   const out = { from: "2026-11-11", to: "2026-11-23", label: "Huang out" };
   const net = (s) => s * (beforeResign.close - latest.close);
   const lastTrump = trump.trades.at(-1);
-  // The autumn high before the resignation, so the fall from 11 November is not read as the whole fall.
-  const peak = prices.filter((p) => p.date >= "2026-09-01" && p.date <= beforeResign.date).reduce((a, b) => (b.close > a.close ? b : a));
   const latestNote = live ? ` The ${dayLong(last.date)} price is from during trading.` : "";
   const shares = (v) => fmtInt(Math.round(v / 1000) * 1000);
   // One row per member, the largest totals (top of the value ranges) first.
@@ -135,9 +132,6 @@ export default function NvidiaHuang() {
       <h1 className="dk-h1">Who in Washington owns and trades Nvidia stock</h1>
       <p className="govuk-body-l">
         Every disclosed Nvidia stock trade by Trump and {congress.members.length} members of Congress, around Jensen Huang&apos;s resignation and reinstatement.
-      </p>
-      <p className="govuk-body-l">
-        Nvidia fell {Math.abs(pct(peak.close, low.close))}% from its {new Date(peak.date).toLocaleString("en-GB", { month: "long", timeZone: "UTC" })} high to 20 November, through Huang&apos;s resignation and quarterly results. It rose {pct(low.close, latest.close)}% on {dayLong(latest.date)}, when the board reinstated him.
       </p>
       <ChartCard
         id="trump-title"
@@ -174,16 +168,13 @@ export default function NvidiaHuang() {
           },
         ]}
               />
-      <section className="insight-about">
-        <h2>About the data</h2>
-        <ul>
-          <li>Holdings: <ExtLink href={data.sources.annual}>Trump&apos;s annual report</ExtLink> values his Nvidia stock at {range(trump.held.low, trump.held.high)} on 31 December 2025, or {shares(trump.shares.low)} to {shares(trump.shares.high)} shares at that day&apos;s close.</li>
-          <li>If he still held them, he lost {millions(net(trump.shares.low))} to {millions(net(trump.shares.high))} from 11 to {dayLong(latest.date)}. We can&apos;t tell whether he did: his 2026 trades are reported in ranges too wide to net.</li>
-          <li>His accounts are run by independent managers, according to the Trump Organization (<ExtLink href={MANAGED}>AP</ExtLink>). The reports don&apos;t show who decided a trade.</li>
-          <li>Trades can be reported up to 45 days late, so November&apos;s will appear by early January. We&apos;ll update the page then.</li>
-          <li>Congress: periodic transaction reports only, including family accounts. Trades in annual or candidate reports, like those NOTUS found for Eric Swalwell and Ritchie Torres, aren&apos;t included.</li>
-        </ul>
-      </section>
+      <AboutData>
+        <li>Holdings: <ExtLink href={data.sources.annual}>Trump&apos;s annual report</ExtLink> values his Nvidia stock at {range(trump.held.low, trump.held.high)} on 31 December 2025, or {shares(trump.shares.low)} to {shares(trump.shares.high)} shares at that day&apos;s close.</li>
+        <li>If he still held them, he lost {millions(net(trump.shares.low))} to {millions(net(trump.shares.high))} from 11 to {dayLong(latest.date)}. We can&apos;t tell whether he did: his 2026 trades are reported in ranges too wide to net.</li>
+        <li>His accounts are run by independent managers, according to the Trump Organization (<ExtLink href={MANAGED}>AP</ExtLink>). The reports don&apos;t show who decided a trade.</li>
+        <li>Trades can be reported up to 45 days late, so November&apos;s will appear by early January. We&apos;ll update the page then.</li>
+        <li>Congress: periodic transaction reports only, including family accounts. Trades in annual or candidate reports, like those NOTUS found for Eric Swalwell and Ritchie Torres, aren&apos;t included.</li>
+      </AboutData>
     </>
   );
 }

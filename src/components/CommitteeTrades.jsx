@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import data from "../static/committee-trades.json";
-import { ChartCard, DataTable, FilterSearch, FilterSelect } from "../kit";
+import { AboutData, ChartCard, DataTable, FilterSearch, FilterSelect } from "../kit";
 import { useQueryState } from "../router";
 import { ExtLink, fmtInt, HOUSE_FILINGS, Link, SENATE_FILINGS } from "../ui";
 
@@ -240,19 +240,16 @@ export default function CommitteeTrades() {
       <Members focus={focus} />
 
       {/* Background for readers who ask what is being counted. The figures are fixed to the period they name. */}
-      <section className="insight-about">
-        <h2>About the data</h2>
-        <ul>
-          <li>Members of Congress are allowed to trade individual stocks, as long as they report each trade.</li>
-          <li>These are stock trades that members of Congress reported for themselves, their spouses and their children from {day(from)} to {day(to)}, taken from <a className="govuk-link" href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noreferrer">House</a> and <a className="govuk-link" href="https://efdsearch.senate.gov/" target="_blank" rel="noreferrer">Senate</a> disclosure filings.</li>
-          <li>Only trades in individual companies count. Funds, ETFs and municipal bonds are left out, and so are filings reported twice.</li>
-          <li>A trade is linked to a committee when the member sat on it that day and the committee oversees the company's main business. Tax committees only count through their health panels, which oversee Medicare, and only for drug, device, insurance and care companies. We also link defence and government contractors paid $100M or more by an agency the committee oversees, per <a className="govuk-link" href="https://www.usaspending.gov/" target="_blank" rel="noreferrer">USAspending</a>, and companies whose CEO testified before it.</li>
-          <li>We sorted companies into committees using SEC industry codes and each committee's written remit, with an AI model doing the first pass.</li>
-          <li>Filings give value ranges, not exact amounts, so we count trades rather than dollars.</li>
-          <li>Handing out the same committee seats at random gives about {median} members, and {low} to {high} in most of {runs} tries, so {data.membersMatched} is no more than chance could give.</li>
-          <li>Corrected on 22 December 2026: San Francisco city bonds had been read as Cisco shares, which counted one member too many, and some separate trades in one stock had been counted once.</li>
-        </ul>
-      </section>
+      <AboutData>
+        <li>Members of Congress are allowed to trade individual stocks, as long as they report each trade.</li>
+        <li>These are stock trades that members of Congress reported for themselves, their spouses and their children from {day(from)} to {day(to)}, taken from <a className="govuk-link" href="https://disclosures-clerk.house.gov/FinancialDisclosure" target="_blank" rel="noreferrer">House</a> and <a className="govuk-link" href="https://efdsearch.senate.gov/" target="_blank" rel="noreferrer">Senate</a> disclosure filings.</li>
+        <li>Only trades in individual companies count. Funds, ETFs and municipal bonds are left out, and so are filings reported twice.</li>
+        <li>A trade is linked to a committee when the member sat on it that day and the committee oversees the company's main business. Tax committees only count through their health panels, which oversee Medicare, and only for drug, device, insurance and care companies. We also link defence and government contractors paid $100M or more by an agency the committee oversees, per <a className="govuk-link" href="https://www.usaspending.gov/" target="_blank" rel="noreferrer">USAspending</a>, and companies whose CEO testified before it.</li>
+        <li>We sorted companies into committees using SEC industry codes and each committee's written remit, with an AI model doing the first pass.</li>
+        <li>Filings give value ranges, not exact amounts, so we count trades rather than dollars.</li>
+        <li>Handing out the same committee seats at random gives about {median} members, and {low} to {high} in most of {runs} tries, so {data.membersMatched} is no more than chance could give.</li>
+        <li>Corrected on 22 December 2026: San Francisco city bonds had been read as Cisco shares, which counted one member too many, and some separate trades in one stock had been counted once.</li>
+      </AboutData>
     </>
   );
 }

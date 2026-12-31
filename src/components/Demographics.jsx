@@ -7,6 +7,7 @@ import ChamberComparison from "./ChamberComparison";
 import { ExtLink } from "../ui";
 import { combinedEducation, education, groups, pct, values, raceByChamber, representationGaps } from "../static/demographics";
 import "./demographics.css";
+import { AboutData } from "../kit";
 
 function Education() {
   return <table className="education-comparison">
@@ -97,19 +98,16 @@ export default function Demographics() {
     <DistrictComparison metric={metric} onMetric={setMetric} />
     <RepresentationGaps />
     <HouseAssets />
-    <section className="insight-about">
-      <h2>About the data</h2>
-      <ul>
-        <li>We compared 533 voting members on January 3, 2025, with the US public. Democratic totals include two independents who caucused with the party.</li>
-        <li>Age and gender comparisons cover US residents aged 25 and older. Race and ethnicity cover the <ExtLink href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/national/asrh/nc-est2024-alldata-r-file10.csv">full population</ExtLink>.</li>
-        <li>Party charts use Pew and <ExtLink href="https://www.everycrsreport.com/files/2025-05-21_R48535_a362bf7c235428f18436e1abbcbf9a30881b0002.pdf">Congressional Research Service</ExtLink> data. They count Black Hispanic members as Hispanic and Black Asian members as multiracial.</li>
-        <li>Pew’s religion survey covered 532 members. “No affiliation” includes atheists, agnostics and people who chose “nothing in particular.”</li>
-        <li>We compared <ExtLink href="https://www.everycrsreport.com/reports/R48535.html">rounded education figures for each chamber</ExtLink> with the <ExtLink href="https://data.census.gov/table/ACSDT1Y2024.B15003">2024 American Community Survey</ExtLink>. We weighted each chamber by its number of voting members.</li>
-        <li>Each seat counts equally in <ExtLink href="https://www.census.gov/programs-surveys/acs/geography-acs/geography-boundaries-by-year/2024.html">district and state comparisons</ExtLink>. We ranked demographic gaps by how far either party differed from the public.</li>
-        <li>We estimated wealth for 176 House members. Excluding scans, amendments and incomplete or open-ended ranges may leave out some of the wealthiest members.</li>
-        <li>We used the midpoint of each <ExtLink href="https://ethics.house.gov/wp-content/uploads/2025/04/2024-Final-Instruction-Guide-4-15-2025.pdf">reported range</ExtLink> to subtract debts from assets. Lines show the lowest and highest estimates.</li>
-        <li>US wealth excludes home equity. We estimated the share with at least $1 million from 13,893 households in the Census survey.</li>
-      </ul>
-    </section>
+    <AboutData>
+      <li>We compared 533 voting members on January 3, 2025, with the US public. Democratic totals include two independents who caucused with the party.</li>
+      <li>Age and gender comparisons cover US residents aged 25 and older. Race and ethnicity cover the <ExtLink href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/national/asrh/nc-est2024-alldata-r-file10.csv">full population</ExtLink>.</li>
+      <li>Party charts use Pew and <ExtLink href="https://www.everycrsreport.com/files/2025-05-21_R48535_a362bf7c235428f18436e1abbcbf9a30881b0002.pdf">Congressional Research Service</ExtLink> data. They count Black Hispanic members as Hispanic and Black Asian members as multiracial.</li>
+      <li>Pew’s religion survey covered 532 members. “No affiliation” includes atheists, agnostics and people who chose “nothing in particular.”</li>
+      <li>We compared <ExtLink href="https://www.everycrsreport.com/reports/R48535.html">rounded education figures for each chamber</ExtLink> with the <ExtLink href="https://data.census.gov/table/ACSDT1Y2024.B15003">2024 American Community Survey</ExtLink>. We weighted each chamber by its number of voting members.</li>
+      <li>Each seat counts equally in <ExtLink href="https://www.census.gov/programs-surveys/acs/geography-acs/geography-boundaries-by-year/2024.html">district and state comparisons</ExtLink>. We ranked demographic gaps by how far either party differed from the public.</li>
+      <li>We estimated wealth for 176 House members. Excluding scans, amendments and incomplete or open-ended ranges may leave out some of the wealthiest members.</li>
+      <li>We used the midpoint of each <ExtLink href="https://ethics.house.gov/wp-content/uploads/2025/04/2024-Final-Instruction-Guide-4-15-2025.pdf">reported range</ExtLink> to subtract debts from assets. Lines show the lowest and highest estimates.</li>
+      <li>US wealth excludes home equity. We estimated the share with at least $1 million from 13,893 households in the Census survey.</li>
+    </AboutData>
   </>;
 }

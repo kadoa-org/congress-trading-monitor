@@ -1,7 +1,7 @@
 import { useState } from "react";
 import data from "../static/trade-concentration.json";
 import timing from "../static/trade-timing.json";
-import { ChartCard, DataTable } from "../kit";
+import { AboutData, ChartCard, DataTable } from "../kit";
 import { ExtLink, fmtInt, HOUSE_FILINGS, Link, SENATE_FILINGS } from "../ui";
 
 // How concentrated Congress's reported trades are: each member's count since the 119th Congress began, the most
@@ -199,17 +199,14 @@ export default function TradeConcentration() {
           },
         ]}
       />
-      <section className="insight-about">
-        <h2>About the data</h2>
-        <ul>
-          <li>Trades come from <ExtLink href={HOUSE_FILINGS}>House</ExtLink> and <ExtLink href={SENATE_FILINGS}>Senate</ExtLink> periodic transaction reports for trades dated {day(from)} to {day(to)}. We count each reported trade, and a trade repeated in an amended filing once.</li>
-          <li>A member&apos;s trades include those of a spouse and dependent children, which the reports list together. The reports do not say who chose a trade. Ro Khanna has said the trades reported under his name are in his wife&apos;s trusts and run by outside managers.</li>
-          <li>Trades are stocks, bonds, funds and other securities. {fmtInt(members.reduce((t, m) => t + m.stocks, 0))} of the {fmtInt(total)} are stocks, and the same four members made {Math.round((100 * lead.reduce((t, m) => t + m.stocks, 0)) / members.reduce((t, m) => t + m.stocks, 0))}% of those.</li>
-          <li>Members have up to 45 days to report a trade, so the latest weeks are incomplete. Congress has {data.seats} voting seats, and members who reported no trade are not listed.</li>
-          <li>The second chart covers stock trades to {day(timing.to)}, so that each has 30 days of prices after it. A stock&apos;s change runs from the close on the trade date to the close one trading day, 7 days and 30 days later, less the S&amp;P 500&apos;s change over the same days (the SPY fund). It is an average over all trades: it cannot show whether any single trade was well timed. Without {timing.withoutTop.name === "Rohit Khanna" ? "Ro Khanna" : timing.withoutTop.name}, who made a third of the trades, stocks bought trailed the market by {Math.abs(timing.withoutTop.buys.month.excess).toFixed(2)} points after 30 days.</li>
-          <li>For the president&apos;s trades, see <Link to="/insights/trump-trades">Trump&apos;s accounts against Congress</Link>.</li>
-        </ul>
-      </section>
+      <AboutData>
+        <li>Trades come from <ExtLink href={HOUSE_FILINGS}>House</ExtLink> and <ExtLink href={SENATE_FILINGS}>Senate</ExtLink> periodic transaction reports for trades dated {day(from)} to {day(to)}. We count each reported trade, and a trade repeated in an amended filing once.</li>
+        <li>A member&apos;s trades include those of a spouse and dependent children, which the reports list together. The reports do not say who chose a trade. Ro Khanna has said the trades reported under his name are in his wife&apos;s trusts and run by outside managers.</li>
+        <li>Trades are stocks, bonds, funds and other securities. {fmtInt(members.reduce((t, m) => t + m.stocks, 0))} of the {fmtInt(total)} are stocks, and the same four members made {Math.round((100 * lead.reduce((t, m) => t + m.stocks, 0)) / members.reduce((t, m) => t + m.stocks, 0))}% of those.</li>
+        <li>Members have up to 45 days to report a trade, so the latest weeks are incomplete. Congress has {data.seats} voting seats, and members who reported no trade are not listed.</li>
+        <li>The second chart covers stock trades to {day(timing.to)}, so that each has 30 days of prices after it. A stock&apos;s change runs from the close on the trade date to the close one trading day, 7 days and 30 days later, less the S&amp;P 500&apos;s change over the same days (the SPY fund). It is an average over all trades: it cannot show whether any single trade was well timed. Without {timing.withoutTop.name === "Rohit Khanna" ? "Ro Khanna" : timing.withoutTop.name}, who made a third of the trades, stocks bought trailed the market by {Math.abs(timing.withoutTop.buys.month.excess).toFixed(2)} points after 30 days.</li>
+        <li>For the president&apos;s trades, see <Link to="/insights/trump-trades">Trump&apos;s accounts against Congress</Link>.</li>
+      </AboutData>
     </>
   );
 }

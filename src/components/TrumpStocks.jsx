@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import data from "../static/trump-stocks-2026.json";
-import { ChartCard, DataTable, FilterSelect, KeyFigures } from "../kit";
+import { AboutData, ChartCard, DataTable, FilterSelect, KeyFigures } from "../kit";
 import { ExtLink, fmtInt, Link } from "../ui";
 
 // Trump's 2026 trading year, from this site's record of his 278-T reports and the holdings in his 278e annual report.
@@ -10,6 +10,7 @@ import { ExtLink, fmtInt, Link } from "../ui";
 const GAIN = "#0072B2", LOSS = "#D55E00", BUY = "#009E73", SELL = "#D55E00", GREY = "#8a9096", PALE = "#a9cbe2", INK = "#0b0c0c", MUTED = "#505a5f", GRID = "rgba(0,0,0,0.1)";
 const ANNUAL = "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/69AEAA9D7455ACD585258E27002DDEE1/$FILE/Donald-J-Trump-2026-278ANNUAL.pdf";
 const OGE = "https://www.oge.gov/Web/OGE.nsf/Officials%20Individual%20Disclosures%20Search%20Collection?OpenForm";
+const MANAGED = "https://www.fortune.com/2026/05/15/trump-stock-trades-brokerage-iran-war-ai-big-tech-market-moving/";
 const { total, months, mix, big, own } = data;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const day = (s) => `${+s.slice(8)} ${MONTHS[+s.slice(5, 7) - 1]}`;
@@ -387,17 +388,15 @@ export default function TrumpStocks() {
           ]}
         />
       </div>
-      <section className="insight-about">
-        <h2>About the data</h2>
-        <ul>
-          <li>Filings give value ranges, not exact amounts. We drew thousands of random amounts inside them, dropped draws that sold more than was held, and show the middle result. The likely range holds 90% of them.</li>
-          <li>If the true amounts sit nearer the low end of their ranges, the gain on all stocks would be about {size(total.lowEnd)}.</li>
-          <li>Trades after {day(data.tradesTo)} are not public yet, so we assume there were none. Half of the trades took more than {data.medianDaysToPublish} days to be published.</li>
-          <li>The stock totals cover {Math.round(data.pricedShare * 100)}% of the value of his single stocks. The rest have no price for the full year, mostly after a takeover, or an unclear name.</li>
-          <li>World Liberty tokens trade thinly and his may be locked, so their market price is only a guide.</li>
-          <li>Sources: our <Link to="/filer/oge_donald_trump">record of his trades</Link>, read from his <ExtLink href={OGE}>transaction reports</ExtLink>, his <ExtLink href={ANNUAL}>annual report</ExtLink> for 2025, and Yahoo Finance prices with dividends.</li>
-        </ul>
-      </section>
+      <AboutData>
+        <li>Outside managers run the accounts, according to the Trump Organization (<ExtLink href={MANAGED}>Fortune</ExtLink>).</li>
+        <li>Filings give value ranges, not exact amounts. We drew thousands of random amounts inside them, dropped draws that sold more than was held, and show the middle result. The likely range holds 90% of them.</li>
+        <li>If the true amounts sit nearer the low end of their ranges, the gain on all stocks would be about {size(total.lowEnd)}.</li>
+        <li>Trades after {day(data.tradesTo)} are not public yet, so we assume there were none. Half of the trades took more than {data.medianDaysToPublish} days to be published.</li>
+        <li>The stock totals cover {Math.round(data.pricedShare * 100)}% of the value of his single stocks. The rest have no price for the full year, mostly after a takeover, or an unclear name.</li>
+        <li>World Liberty tokens trade thinly and his may be locked, so their market price is only a guide.</li>
+        <li>Sources: our <Link to="/filer/oge_donald_trump">record of his trades</Link>, read from his <ExtLink href={OGE}>transaction reports</ExtLink>, his <ExtLink href={ANNUAL}>annual report</ExtLink> for 2025, and Yahoo Finance prices with dividends.</li>
+      </AboutData>
     </>
   );
 }

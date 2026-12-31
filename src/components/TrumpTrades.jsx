@@ -1,5 +1,5 @@
 import data from "../static/trump-trades.json";
-import { ChartCard, DataTable } from "../kit";
+import { AboutData, ChartCard, DataTable } from "../kit";
 import { ExtLink, fmtInt, HOUSE_FILINGS, Link, SENATE_FILINGS } from "../ui";
 import { MonthlyTrades, TopStocks } from "./TradeCharts";
 
@@ -84,16 +84,13 @@ export default function TrumpTrades() {
           },
         ]}
       />
-      <section className="insight-about">
-        <h2>About the data</h2>
-        <ul>
-          <li>Trades come from Trump&apos;s filings with the <ExtLink href={OGE}>Office of Government Ethics</ExtLink>: the 2026 annual report, which lists 2025 trades not reported earlier, and every periodic transaction report through August 2026. We count each reported trade. Filings give value ranges, not exact amounts.</li>
-          <li>Congress trades come from <ExtLink href={HOUSE_FILINGS}>House</ExtLink> and <ExtLink href={SENATE_FILINGS}>Senate</ExtLink> periodic transaction reports, with amended filings counted once.</li>
-          <li>Reported values: ${(totals.trumpLo / 1e9).toFixed(1)}B to ${(totals.trumpHi / 1e9).toFixed(1)}B for Trump&apos;s accounts, ${(totals.congressLo / 1e9).toFixed(1)}B to ${(totals.congressHi / 1e9).toFixed(1)}B for Congress.</li>
-          <li>The White House says outside managers run the accounts. The filings do not say who chose each trade, and most are small orders spread across hundreds of stocks on the same day.</li>
-          <li>The stocks cover January to May 2026, the latest months whose periodic reports are complete. Trades without a ticker, such as bonds, are left out. Company names are cleaned from the filings.</li>
-        </ul>
-      </section>
+      <AboutData>
+        <li>Trades come from Trump&apos;s filings with the <ExtLink href={OGE}>Office of Government Ethics</ExtLink>: the 2026 annual report, which lists 2025 trades not reported earlier, and every periodic transaction report through August 2026. We count each reported trade. Filings give value ranges, not exact amounts.</li>
+        <li>Congress trades come from <ExtLink href={HOUSE_FILINGS}>House</ExtLink> and <ExtLink href={SENATE_FILINGS}>Senate</ExtLink> periodic transaction reports, with amended filings counted once.</li>
+        <li>Reported values: ${(totals.trumpLo / 1e9).toFixed(1)}B to ${(totals.trumpHi / 1e9).toFixed(1)}B for Trump&apos;s accounts, ${(totals.congressLo / 1e9).toFixed(1)}B to ${(totals.congressHi / 1e9).toFixed(1)}B for Congress.</li>
+        <li>The White House says outside managers run the accounts. The filings do not say who chose each trade, and most are small orders spread across hundreds of stocks on the same day.</li>
+        <li>The stocks cover January to May 2026, the latest months whose periodic reports are complete. Trades without a ticker, such as bonds, are left out. Company names are cleaned from the filings.</li>
+      </AboutData>
     </>
   );
 }

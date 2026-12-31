@@ -1,6 +1,6 @@
 import { useState } from "react";
 import data from "../static/ai-donations.json";
-import { ChartCard, DataTable } from "../kit";
+import { AboutData, ChartCard, DataTable } from "../kit";
 import { ExtLink, fmtInt, Link } from "../ui";
 
 // Donations from employees and corporate PACs of seven AI companies to the 23 senators who questioned Jensen Huang
@@ -71,7 +71,6 @@ export default function AiDonations() {
     pac: senators.reduce((a, s) => a + (s.pac[c] ?? 0), 0),
     reached: senators.filter((s) => (s.employees[c] ?? 0) > 0).length,
   })).sort((a, b) => b.emp + b.pac - (a.emp + a.pac));
-  const focus = byCompany.find((r) => r.c === FOCUS);
   const companyScale = Math.max(...byCompany.map((r) => r.emp + r.pac));
   const allEmp = byCompany.reduce((a, r) => a + r.emp, 0);
   const allPac = byCompany.reduce((a, r) => a + r.pac, 0);
@@ -102,11 +101,6 @@ export default function AiDonations() {
         Employees and PACs of seven AI companies gave {usd(allEmp + allPac)} to {reachedAny} of the 23 senators who questioned
         Nvidia&apos;s chief executive at the <ExtLink href={HEARING}>Senate Banking hearing</ExtLink> on 3 December: {usd(allEmp)} from employees and{" "}
         {usd(allPac)} from company PACs. The count runs to {dayLong(data.to)}, before the hearing.
-      </p>
-      <p className="govuk-body-l">
-        Employees of {FOCUS} gave the most, {usd(focus.emp)} from {data.distinctDonors[FOCUS]} people, more than the other six
-        companies&apos; employees combined. Employee donations are personal; they count here because the donor listed the company as
-        their employer.
       </p>
 
       <ChartCard
@@ -218,15 +212,12 @@ export default function AiDonations() {
         footer={<p>Source: <ExtLink href={FEC}>FEC</ExtLink> itemized receipts.</p>}
       />
 
-      <section className="insight-about">
-        <h2>About the data</h2>
-        <ul>
-          <li>Senators: the 23 Banking Committee members who spoke at the hearing. Money counts when it reached a senator&apos;s campaign committee or leadership PAC from {dayLong(data.from)}, including donations made through ActBlue, WinRed and joint fundraising committees.</li>
-          <li>Employee donations are those where the donor named one of the companies as employer: Anthropic, OpenAI, Nvidia, Google (with Alphabet, DeepMind and YouTube), Meta (with Facebook), Microsoft or xAI. Refunds are subtracted. Donations of $200 or less a year don&apos;t have to be itemized, so they are mostly missing.</li>
-          <li>The data runs to {dayLong(data.to)}, the end of the latest reports the FEC has processed.</li>
-          <li>Reports elsewhere put Anthropic-linked money to these senators at $1.2 million. That count adds the full amount given to joint fundraising committees, which is shared with party committees, and donations from Anthropic&apos;s lobbyists. Lobbyists aren&apos;t included here.</li>
-        </ul>
-      </section>
+      <AboutData>
+        <li>Senators: the 23 Banking Committee members who spoke at the hearing. Money counts when it reached a senator&apos;s campaign committee or leadership PAC from {dayLong(data.from)}, including donations made through ActBlue, WinRed and joint fundraising committees.</li>
+        <li>Employee donations are personal. We count those where the donor named one of the companies as employer: Anthropic, OpenAI, Nvidia, Google (with Alphabet, DeepMind and YouTube), Meta (with Facebook), Microsoft or xAI. Refunds are subtracted. Donations of $200 or less a year don&apos;t have to be itemized, so they are mostly missing.</li>
+        <li>The data runs to {dayLong(data.to)}, the end of the latest reports the FEC has processed.</li>
+        <li>Reports elsewhere put Anthropic-linked money to these senators at $1.2 million. That count adds the full amount given to joint fundraising committees, which is shared with party committees, and donations from Anthropic&apos;s lobbyists. Lobbyists aren&apos;t included here.</li>
+      </AboutData>
     </>
   );
 }

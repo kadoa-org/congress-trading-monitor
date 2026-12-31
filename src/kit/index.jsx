@@ -7,6 +7,7 @@ import { SectionHeading } from "./figures.jsx";
 
 export * from "./figures.jsx";
 export * from "./about.jsx";
+export * from "./notes.jsx";
 
 // One table to rule them all.
 // columns: [{ key, header, align?: "left"|"right", width?, render?(row), sortable?, headerHint?, group? }]
@@ -252,7 +253,7 @@ export function SiteFooter({ current, dataset = current }) {
   );
 }
 
-// Related content at the end of an insight page: one block under a blue rule,
+// Related content at the end of an insight page: one block under a grey rule,
 // a heading per group and plain links in the link colour, with an optional last link to everything in the group.
 // groups: [{ title, links: [{ href, label, meta?, internal? }], more?: { href, label, internal? } }]; groups without
 // links are left out. Internal links render with LinkComponent, passing the address as `linkProp` ("href" or "to").

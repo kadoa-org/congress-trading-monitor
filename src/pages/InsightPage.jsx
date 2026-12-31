@@ -12,7 +12,7 @@ import TrumpStocks from "../components/TrumpStocks";
 import TrumpTrades from "../components/TrumpTrades";
 import WeeklyFlows from "../components/WeeklyFlows";
 import { INSIGHTS, insightBySlug } from "../insights";
-import { ChartCard, DataTable, RelatedContent } from "../kit";
+import { AboutData, ChartCard, DataTable, RelatedContent } from "../kit";
 import { ExtLink, fmtInt, HOUSE_FILINGS, Link, SENATE_FILINGS } from "../ui";
 import moreInsights from "../more-insights.json";
 
@@ -54,16 +54,13 @@ function WeeklyTrading({ flows }) {
         ]}
         footer={<p>Source: <ExtLink href={HOUSE_FILINGS}>House</ExtLink> and <ExtLink href={SENATE_FILINGS}>Senate</ExtLink> periodic transaction reports; SPY closing prices.</p>}
       />
-      <section className="insight-about">
-        <h2>About the data</h2>
-        <ul>
-          <li>Each week counts the purchases and sales that members of Congress reported, by the date of the trade, in weeks starting on Monday, since January 2025.</li>
-          <li>Filings give value ranges, not exact amounts, so we count trades rather than dollars.</li>
-          <li>Members have 45 days to disclose a trade, so recent weeks will still change.</li>
-          <li>Trades by executive branch officials, including the President, are left out.</li>
-          <li>The S&amp;P 500 line is the closing price of SPY, an S&amp;P 500 fund, on the last trading day of each week.</li>
-        </ul>
-      </section>
+      <AboutData>
+        <li>Each week counts the purchases and sales that members of Congress reported, by the date of the trade, in weeks starting on Monday, since January 2025.</li>
+        <li>Filings give value ranges, not exact amounts, so we count trades rather than dollars.</li>
+        <li>Members have 45 days to disclose a trade, so recent weeks will still change.</li>
+        <li>Trades by executive branch officials, including the President, are left out.</li>
+        <li>The S&amp;P 500 line is the closing price of SPY, an S&amp;P 500 fund, on the last trading day of each week.</li>
+      </AboutData>
     </>
   );
 }
@@ -109,14 +106,11 @@ function LobbyingVsMarketCap({ data }) {
         ]}
         footer={<p>Source: <ExtLink href="https://lda.gov/">LDA.gov</ExtLink> filings (2025), SEC share counts and recent prices.</p>}
       />
-      <section className="insight-about">
-        <h2>About the data</h2>
-        <ul>
-          <li>The companies are US-listed, traded by members of Congress, with at least $2B market cap and $100K of lobbying.</li>
-          <li>Lobbying is what each company reported spending on federal lobbying in 2025. Market cap is from SEC share counts and recent prices, as of October 2026.</li>
-          <li>Lobbying per $1M of market cap is the lobbying spend divided by market cap in millions. The sector figures above are medians across each sector&apos;s companies.</li>
-        </ul>
-      </section>
+      <AboutData>
+        <li>The companies are US-listed, traded by members of Congress, with at least $2B market cap and $100K of lobbying.</li>
+        <li>Lobbying is what each company reported spending on federal lobbying in 2025. Market cap is from SEC share counts and recent prices, as of October 2026.</li>
+        <li>Lobbying per $1M of market cap is the lobbying spend divided by market cap in millions. The sector figures above are medians across each sector&apos;s companies.</li>
+      </AboutData>
     </>
   );
 }

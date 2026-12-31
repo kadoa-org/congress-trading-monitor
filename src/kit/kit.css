@@ -274,8 +274,10 @@
 @media (max-width: 640px) { .dk-table th, .dk-table .dk-th-btn { white-space: normal; text-align: inherit; } }
 
 /* Related content (RelatedContent) at the end of an insight page. */
-.dk-related { margin: 60px 0 0; padding-top: 15px; border-top: 2px solid var(--dk-link); max-width: 640px; }
-.dk-related-heading { margin: 0 0 20px; font: 700 var(--dk-fs-l)/1.25 var(--dk-font); color: var(--dk-ink); }
+/* The same two columns as the sections above it (notes.css). */
+.dk-related { display: grid; grid-template-columns: 280px minmax(0, 640px); gap: 0 40px; margin: 60px 0 0; padding-top: 30px; border-top: 1px solid #b1b4b6; }
+.dk-related-heading { margin: 0; font: 700 var(--dk-fs-l)/1.25 var(--dk-font); color: var(--dk-ink); }
+.dk-related-group { grid-column: 2; }
 .dk-related-group + .dk-related-group { margin-top: 25px; }
 .dk-related-subheading { margin: 0 0 10px; font: 700 var(--dk-fs-m)/1.3 var(--dk-font); color: var(--dk-ink); }
 .dk-related-list { list-style: none; margin: 0; padding: 0; }
@@ -285,4 +287,14 @@
 .dk-related-link:focus-visible { outline: 3px solid transparent; background: #fd0; color: #0b0c0c; box-shadow: 0 -2px #fd0, 0 4px #0b0c0c; text-decoration: none; }
 .dk-related-meta { display: block; color: var(--dk-muted); font-size: var(--dk-fs-xs); }
 .dk-related-more { font-weight: 700; }
-@media (max-width: 640px) { .dk-related-heading { font-size: 21px; } }
+@media (max-width: 640px) { .dk-related { display: block; margin-top: 40px; padding-top: 20px; } .dk-related-heading { margin-bottom: 15px; font-size: 21px; } }
+
+/* Insights as a news list: one column, a rule above each item, only the date in grey. */
+.insight-list { list-style: none; margin: 0; padding: 0; max-width: 640px; }
+.insight-list > li { margin: 0; border-top: 1px solid #cecece; padding: 10px 0 25px; }
+.insight-list > li:last-child { padding-bottom: 0; }
+.insight-list .insight-list__title { margin: 0; font-size: 19px; line-height: 1.32; font-weight: 700; }
+.insight-list .insight-list__title a { font-weight: 700; color: #1d70b8; }
+.insight-list .insight-list__title a:not(:hover):not(:focus) { text-decoration: none; }
+.insight-list .insight-list__summary { margin: 5px 0 0; font-size: 16px; line-height: 1.5; color: #0b0c0c; }
+.insight-list .insight-list__date { margin: 10px 0 0; font-size: 16px; line-height: 1.25; color: #505a5f; }

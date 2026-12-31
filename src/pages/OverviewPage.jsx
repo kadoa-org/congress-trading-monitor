@@ -5,7 +5,7 @@ import ReturnsLeaderboard from "../components/ReturnsLeaderboard";
 import TickerBoard from "../TickerBoard";
 import { ChangeTag } from "../kit";
 import { INSIGHTS } from "../insights";
-import { SummaryFigures, TopicCard, TopicCards, TopicSection } from "../TopicCards";
+import { InsightList, SummaryFigures, TopicSection } from "../TopicCards";
 import { fmtInt, fmtUSD } from "../ui";
 
 // Members of Congress over the trades disclosed in the past 30 days (stats.json `recent`, counted by the pipeline over
@@ -58,9 +58,7 @@ export default function OverviewPage({ data }) {
           <TickerBoard tickers={tickers.slice(0, 15)} prices={prices} />
         </TopicSection>
         <TopicSection title="Latest insights" to="/insights">
-          <TopicCards>
-            {INSIGHTS.slice(0, 3).map((i) => <TopicCard key={i.slug} title={i.title} to={`/insights/${i.slug}`} desc={i.summary} />)}
-          </TopicCards>
+          <InsightList insights={INSIGHTS.slice(0, 3)} as="h3" />
         </TopicSection>
       </main>
     </div>

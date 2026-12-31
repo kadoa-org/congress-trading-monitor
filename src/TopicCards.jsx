@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "./ui";
+import { Link, longDate } from "./ui";
 
 /** A front page section. The heading links to the page with everything on the subject; `desc` defines a measure. */
 export function TopicSection({ title, to, desc, children }) {
@@ -41,5 +41,20 @@ export function SummaryFigures({ items }) {
         ))}
       </dl>
     </div>
+  );
+}
+
+/** Insights as a news list, newest first: the title, a summary and the date, with a rule between items. */
+export function InsightList({ insights, as: Title = "h2" }) {
+  return (
+    <ul className="insight-list">
+      {insights.map((i) => (
+        <li key={i.slug}>
+          <Title className="insight-list__title"><Link to={`/insights/${i.slug}`}>{i.title}</Link></Title>
+          <p className="insight-list__summary">{i.summary}</p>
+          <p className="insight-list__date"><time dateTime={i.published}>{longDate(i.published)}</time></p>
+        </li>
+      ))}
+    </ul>
   );
 }

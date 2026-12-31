@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import data from "../static/congress-generations.json";
-import { ChartCard, DataTable } from "../kit";
+import { AboutData, ChartCard, DataTable } from "../kit";
 import { ExtLink } from "../ui";
 
 // Each generation's share of seats in the Congress elected in November 2026, beside its share of Americans old
@@ -258,20 +258,17 @@ export default function CongressGenerations() {
           ]}
         />
       </ChartCard>
-      <section className="insight-about">
-        <h2>About the data</h2>
-        <ul>
-          <li>Sources: <ExtLink href="https://github.com/unitedstates/congress-legislators">congress-legislators</ExtLink>, Wikipedia&apos;s 2026 election results, Census Bureau population estimates.</li>
-          <li>Only decided seats are counted, as of {day(asOf)}: {senate.decided} of {senate.total} in the Senate and {house.decided} of {house.total} in the House. The rest are uncalled races, runoffs or seats awaiting an appointment.</li>
-          <li>The open Senate seats are Alaska (uncalled), Minnesota and Tennessee (awaiting appointments). Their current senators, all Boomers, are not counted, so Boomers will end with 49 to 52 of the 100 seats.</li>
-          <li>&quot;Before the election&quot; is every sitting member.</li>
-          <li>Generations use Pew Research Center&apos;s birth years. People born before 1928 are counted with the Silent generation.</li>
-          <li>The population is all US residents old enough to serve, {senate.minAge} for the Senate and {house.minAge} for the House, as of July 2025. It is not limited to citizens.</li>
-          <li>A few new members&apos; birth years are listed as one of two years. We use the earlier.</li>
-          <li>Age is the year the new Congress starts less the birth year.</li>
-          <li>The charts since 1945 count everyone who served in a Congress, even for part of it, so a seat that changed hands counts twice. The Lost generation was born 1883 to 1900 and the Greatest 1901 to 1927.</li>
-        </ul>
-      </section>
+      <AboutData>
+        <li>Sources: <ExtLink href="https://github.com/unitedstates/congress-legislators">congress-legislators</ExtLink>, Wikipedia&apos;s 2026 election results, Census Bureau population estimates.</li>
+        <li>Only decided seats are counted, as of {day(asOf)}: {senate.decided} of {senate.total} in the Senate and {house.decided} of {house.total} in the House. The rest are uncalled races, runoffs or seats awaiting an appointment.</li>
+        <li>The open Senate seats are Alaska (uncalled), Minnesota and Tennessee (awaiting appointments). Their current senators, all Boomers, are not counted, so Boomers will end with 49 to 52 of the 100 seats.</li>
+        <li>&quot;Before the election&quot; is every sitting member.</li>
+        <li>Generations use Pew Research Center&apos;s birth years. People born before 1928 are counted with the Silent generation.</li>
+        <li>The population is all US residents old enough to serve, {senate.minAge} for the Senate and {house.minAge} for the House, as of July 2025. It is not limited to citizens.</li>
+        <li>A few new members&apos; birth years are listed as one of two years. We use the earlier.</li>
+        <li>Age is the year the new Congress starts less the birth year.</li>
+        <li>The charts since 1945 count everyone who served in a Congress, even for part of it, so a seat that changed hands counts twice. The Lost generation was born 1883 to 1900 and the Greatest 1901 to 1927.</li>
+      </AboutData>
     </>
   );
 }

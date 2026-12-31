@@ -304,6 +304,10 @@ export const HOUSE_FILINGS = "https://disclosures-clerk.house.gov/FinancialDiscl
 export const SENATE_FILINGS = "https://efdsearch.senate.gov/";
 export const OGE_FILINGS = "https://www.oge.gov/";
 
+// "2026-12-27" as "27 December 2026", the date on an insight card.
+const LONG_DATE = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+export const longDate = (iso) => LONG_DATE.format(new Date(iso));
+
 export function ExtLink({ href, children }) {
   return <a className="govuk-link" href={href} target="_blank" rel="noreferrer">{children}</a>;
 }

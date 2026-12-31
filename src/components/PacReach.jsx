@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import data from "../static/pac-reach.json";
-import { ChartCard, DataTable } from "../kit";
+import { AboutData, ChartCard, DataTable } from "../kit";
 import { FilterSearch } from "../kit/figures";
 import { ExtLink, fmtInt, Link } from "../ui";
 import { Bars, Key } from "./AiDonations";
@@ -17,7 +17,6 @@ const SHOWN = 30, COMPANIES = 20;
 const { totalMembers, pacsGiving } = data;
 const pacs = data.pacs.map(([name, kind, members, rep, ind, total, id], i) => ({ name, kind, members, rep, ind, dem: members - rep - ind, total, id, rank: i + 1 }));
 const companies = pacs.filter((p) => p.kind === "Company");
-const top = pacs[0];
 const period = `${dayLong(data.from)} to ${dayLong(data.to)}`;
 const PARTIES = [["Republicans", REP, false], ["Democrats", DEM, false], ["Independents", IND, false]];
 
@@ -99,9 +98,6 @@ export default function PacReach() {
       <p className="govuk-body-l">
         Companies, unions and other groups can&apos;t give their own money to candidates. They donate through a PAC (political action committee), a fund that their staff or members pay into. Here they are ranked by how many members they gave to.
       </p>
-      <p className="govuk-body">
-        The National Association of Realtors&apos; PAC gave to {top.members} of the {totalMembers} sitting members of Congress. All of the top {SHOWN} gave to more than half of the members, and to both parties. Four of them are sugar groups.
-      </p>
 
       <ChartCard
         id="pac-reach"
@@ -126,17 +122,14 @@ export default function PacReach() {
         ]}
       />
 
-      <section className="insight-about">
-        <h2>About the data</h2>
-        <ul>
-          <li>Most PACs here can give a candidate up to $5,000 per election. The primary and the general election count separately.</li>
-          <li>We count a member when a PAC gave to their campaign or leadership PAC, after refunds. The {totalMembers} members are those with a vote on {dayLong(data.asOf)}. Some took office during the period. The FEC doesn&apos;t name the politician behind every leadership PAC, so some counts may be slightly low.</li>
-          <li>AIPAC also passes on donations that individuals make through it. Those are far larger than its own gifts and aren&apos;t counted here.</li>
-          <li>Personal donations by employees aren&apos;t included, and they give a different ranking. Anthropic&apos;s PAC reached 88 members, but its employees gave more to members than those of any other company we found, about $4.5 million. See <Link to="/insights/ai-donations-huang-hearing">donations from AI company employees</Link>.</li>
-          <li>Super PAC spending isn&apos;t included. A donation doesn&apos;t show that a member did anything in return.</li>
-          <li>Sources: <ExtLink href={FEC}>FEC bulk files</ExtLink> downloaded on {dayLong(data.asOf)}, <ExtLink href="https://github.com/unitedstates/congress-legislators">congress-legislators</ExtLink>.</li>
-        </ul>
-      </section>
+      <AboutData>
+        <li>Most PACs here can give a candidate up to $5,000 per election. The primary and the general election count separately.</li>
+        <li>We count a member when a PAC gave to their campaign or leadership PAC, after refunds. The {totalMembers} members are those with a vote on {dayLong(data.asOf)}. Some took office during the period. The FEC doesn&apos;t name the politician behind every leadership PAC, so some counts may be slightly low.</li>
+        <li>AIPAC also passes on donations that individuals make through it. Those are far larger than its own gifts and aren&apos;t counted here.</li>
+        <li>Personal donations by employees aren&apos;t included, and they give a different ranking. Anthropic&apos;s PAC reached 88 members, but its employees gave more to members than those of any other company we found, about $4.5 million. See <Link to="/insights/ai-donations-huang-hearing">donations from AI company employees</Link>.</li>
+        <li>Super PAC spending isn&apos;t included. A donation doesn&apos;t show that a member did anything in return.</li>
+        <li>Sources: <ExtLink href={FEC}>FEC bulk files</ExtLink> downloaded on {dayLong(data.asOf)}, <ExtLink href="https://github.com/unitedstates/congress-legislators">congress-legislators</ExtLink>.</li>
+      </AboutData>
     </>
   );
 }

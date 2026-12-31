@@ -6,7 +6,7 @@
 :root {
   color-scheme: light;
   font-size: 16px;                    /* 16px root, so rem-based framework sizes and spacing land on their own points */
-  --lg-color-text: #23252a;
+  --lg-color-text: #0b0c0c;
   --lg-color-text-secondary: lch(19.788% 1.25 282);
   --lg-color-text-tertiary: lch(39.576% 1.25 282);
   --lg-color-bg: lch(98.94% 0.5 282);
@@ -21,7 +21,7 @@ html, body {
   background-color: #fff;
   color: var(--lg-color-text);
   font-size: 19px;                    /* 19px body */
-  font-weight: 450;                   /* Linear body weight */
+  font-weight: 400;
   font-feature-settings: "cv11", "ss01";
   line-height: 1.4;
 }
@@ -140,8 +140,6 @@ body:has(.seo-shell) #root footer { display: none; }
 .ticker-skeleton-row .ticker-skeleton-bar { max-width: 180px; }
 .ticker-skeleton-chart { height: 274px; background: #f3f2f1; margin: 32px 0; }
 /* Insights: topic cards on the index. */
-.insight-cards{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:30px}
-.insight-card{background:#f3f2f1;padding:25px 25px 10px;border-top:4px solid #1d70b8}
 /* The Lobbying page's table card: the kit card around the tabs, whose panels are white and whose bottom margin
    the card's own spacing replaces. */
 .dk-card .govuk-tabs{margin-bottom:0}
@@ -183,8 +181,8 @@ body:has(.seo-shell) #root footer { display: none; }
 .ct-grid i{display:block;aspect-ratio:1}
 .ct-section{margin-top:60px}
 /* Section headings match the energy tracker's insight pages: 24px, 21px on phones. */
-.ct-section,.insight-about h2{font-size:24px;font-weight:700;line-height:1.25;margin-bottom:15px}
-@media (max-width:640px){.ct-section,.insight-about h2{font-size:21px}.ct-section{margin-top:40px}}
+.ct-section{font-size:24px;font-weight:700;line-height:1.25;margin-bottom:15px}
+@media (max-width:640px){.ct-section{font-size:21px}.ct-section{margin-top:40px}}
 .ct-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#505a5f}
 .ct-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;align-items:start}
 .ct-card{border:1px solid #b1b4b6;background:#fff;scroll-margin-top:16px}
@@ -223,7 +221,7 @@ a.ct-chip,.ct-chip{font-size:16px;line-height:1.4;padding:3px 8px 4px;text-decor
 a.ct-chip:hover{text-decoration:underline}
 .ct-more{font-size:16px;color:#505a5f;padding:2px 4px;margin:0}
 /* "About the data" at the foot of every insight page. */
-.insight-about{margin:60px 0 0;max-width:640px}.insight-about ul{margin:0;padding-left:20px;list-style:disc}.insight-about li{margin:0 0 15px;line-height:1.45}
+
 .ct-note{font-size:16px;color:#505a5f;margin:10px 0 0}
 @media (max-width: 48.0525em){
   .ct-chambers{grid-template-columns:1fr;gap:20px}

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import data from "../static/congress-vs-sp500.json";
-import { ChartCard, DataTable, FilterSelect } from "../kit";
+import { AboutData, ChartCard, DataTable, FilterSelect, InsightContext } from "../kit";
 import { ExtLink, fmtInt, HOUSE_FILINGS, Link, SENATE_FILINGS } from "../ui";
 
 // Every stock purchase by a member of Congress since 2014 against the S&P 500 over the year after it. The data is
@@ -237,20 +237,20 @@ export default function CongressVsMarket() {
           ]}
         />
       </ChartCard>
-      <section className="insight-about">
-        <h2>About the data</h2>
-        <ul>
-          <li>These are purchases of single US-listed stocks, by members or their spouses and dependent children. Funds, bonds and options are left out, which leaves out many of Nancy Pelosi&apos;s trades.</li>
-          <li>Each purchase counts once, whatever its size, because filings give only a value range. Weighted by the middle of that range, the stocks beat the index by {data.weighted} points, which a few members with large purchases explain and which is within the range of chance.</li>
-          <li>Returns run from the close on the day of the purchase to the close a year later, with dividends, whether or not the member had sold. The S&amp;P 500 is the SPY fund.</li>
-          <li>{fmtInt(data.allPurchases - data.purchases)} of {fmtInt(data.allPurchases)} purchases have no usable price, mostly companies since bought or closed.</li>
-          <li>House paper filings since 2025 come from an <ExtLink href="https://huggingface.co/datasets/austin-starks/congressional-stock-trades">independent open dataset</ExtLink>. About 1,900 older ones are left out. The full independent dataset, which includes them, gives the same picture: 14.6% for the stocks and 15.1% for the index over 54,568 purchases.</li>
-          <li>For the random picks, we swapped each stock for a random member of the S&amp;P 500 on that day. {data.above + data.below} of the {members.length} members fell outside the range that 95% of their random picks gave, {data.above} above and {data.below} below.</li>
-          <li>Michael McCaul and Ro Khanna made a third of the purchases. Without them, the stocks beat the index by {rest.excess} points.</li>
-          <li>An average says nothing about whether any one trade used inside information.</li>
-          <li>Sources: <ExtLink href={HOUSE_FILINGS}>House</ExtLink> and <ExtLink href={SENATE_FILINGS}>Senate</ExtLink> filings, Yahoo Finance prices to 21 December 2026, <ExtLink href="https://github.com/fja05680/sp500">S&amp;P 500 membership by date</ExtLink>.</li>
-        </ul>
-      </section>
+      <InsightContext title="How the result holds up">
+        <p>We also swapped each stock for a random member of the S&amp;P 500 on that day. Of the {members.length} members, {data.above + data.below} fell outside the range that 95% of their random picks gave, {data.above} above and {data.below} below.</p>
+        <p>Weighted by purchase size, the stocks beat the index by {data.weighted} points. A few members with large purchases explain that, and it is within the range of chance.</p>
+        <p>Michael McCaul and Ro Khanna made a third of the purchases. Without them, the stocks beat the index by {rest.excess} points.</p>
+        <p>An average says nothing about whether any one trade used inside information.</p>
+      </InsightContext>
+      <AboutData>
+        <li>We count purchases of single US-listed stocks by members, their spouses and dependent children. Funds, bonds and options are left out, and with them many of Nancy Pelosi&apos;s trades.</li>
+        <li>Each purchase counts once, because filings give only a value range. Weighting by size uses the middle of that range.</li>
+        <li>Returns run for one year from the day of the purchase, with dividends, even if the member sold earlier. The S&amp;P 500 is the SPY fund.</li>
+        <li>{fmtInt(data.allPurchases - data.purchases)} of {fmtInt(data.allPurchases)} purchases have no usable price, mostly because the company was bought or closed.</li>
+        <li>About 1,900 House paper filings from before 2025 are left out. A larger dataset that includes them gives 14.6% for the stocks and 15.1% for the index.</li>
+        <li>Sources: <ExtLink href={HOUSE_FILINGS}>House</ExtLink> and <ExtLink href={SENATE_FILINGS}>Senate</ExtLink> filings; <ExtLink href="https://huggingface.co/datasets/austin-starks/congressional-stock-trades">independent open dataset</ExtLink>, House paper filings since 2025; Yahoo Finance, prices to 21 December 2026; <ExtLink href="https://github.com/fja05680/sp500">S&amp;P 500 membership by date</ExtLink>.</li>
+      </AboutData>
     </>
   );
 }

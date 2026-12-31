@@ -1,0 +1,19 @@
+/* The context and "About the data" sections that end an insight page. See notes.jsx. */
+.dk-notes { display: grid; grid-template-columns: 280px minmax(0, 640px); gap: 0 40px; margin: 60px 0 0; padding: 30px 0 0; border-top: 1px solid #b1b4b6; }
+.dk-notes .dk-notes__title { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.25; color: #0b0c0c; text-wrap: balance; }
+/* The text starts 2px down, so its first line sits on the title's baseline. */
+.dk-notes__context, .dk-notes .dk-notes__list { padding-top: 2px; font-size: 19px; line-height: 1.45; color: #0b0c0c; }
+.dk-notes__context p { margin: 0 0 15px; text-wrap: pretty; }
+.dk-notes__context p:last-child { margin-bottom: 0; }
+.dk-notes .dk-notes__list { margin: 0; padding-left: 20px; list-style: disc; }
+.dk-notes .dk-notes__list li { margin: 0; padding: 0; line-height: 1.45; text-wrap: pretty; }
+.dk-notes .dk-notes__list li + li { margin-top: 8px; }
+.dk-notes a { color: #1d70b8; text-decoration: underline; text-underline-offset: 3px; }
+.dk-notes a:hover { text-decoration-thickness: 2px; }
+/* The last chart card already leaves 60px below it. */
+:is(.dk-card, .chart-panel-card, .nights-card) + .dk-notes { margin-top: 0; }
+@media (max-width: 640px) {
+  .dk-notes { display: block; margin-top: 40px; padding-top: 20px; }
+  .dk-notes .dk-notes__title { margin-bottom: 15px; font-size: 21px; }
+  .dk-notes__context, .dk-notes .dk-notes__list { padding-top: 0; }
+}
