@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import data from "../static/trump-stocks-2026.json";
-import { AboutData, ChartCard, DataTable, FilterSelect, KeyFigures } from "../kit";
+import { AboutData, ChartCard, DataTable, FilterSelect } from "../kit";
 import { ExtLink, fmtInt, Link } from "../ui";
 
 // Trump's 2026 trading year, from this site's record of his 278-T reports and the holdings in his 278e annual report.
@@ -303,12 +303,6 @@ export default function TrumpStocks() {
       <p className="govuk-body-l">
         The stocks in his accounts gained an estimated {size(total.est).replace("M", " million")}, close to what the S&amp;P 500 would have made. His Trump Media shares and World Liberty tokens lost {size(outside).replace("B", " billion")}.
       </p>
-      <KeyFigures title={null} items={[
-        { label: "Stocks in his accounts", value: money(total.est), note: `Likely ${size(total.lo)} to ${size(total.hi)}` },
-        { label: "Trades reported", value: fmtInt(data.trades), note: `To ${day(data.tradesTo)}` },
-        { label: "Companies traded", value: fmtInt(data.companies), note: `${fmtInt(data.stockTrades)} stock trades` },
-        { label: "Trump Media and World Liberty", value: money(outside), note: "If he sold none" },
-      ]} />
       <ChartCard
         id="trump-year-title" title="Estimated gain or loss on all the stocks in his accounts"
         description={`The grey line puts the same money in and out of the S&P 500 on the same days. Without any trades, his stocks would have gained about ${size(total.still)}.`} date={period}
@@ -390,9 +384,9 @@ export default function TrumpStocks() {
       </div>
       <AboutData>
         <li>Outside managers run the accounts, according to the Trump Organization (<ExtLink href={MANAGED}>Fortune</ExtLink>).</li>
-        <li>Filings give value ranges, not exact amounts. We drew thousands of random amounts inside them, dropped draws that sold more than was held, and show the middle result. The likely range holds 90% of them.</li>
+        <li>Filings give value ranges, not exact amounts. We drew thousands of random amounts inside them, dropped draws that sold more than was held, and show the middle result. 90% of the results fall between {size(total.lo)} and {size(total.hi)}.</li>
         <li>If the true amounts sit nearer the low end of their ranges, the gain on all stocks would be about {size(total.lowEnd)}.</li>
-        <li>Trades after {day(data.tradesTo)} are not public yet, so we assume there were none. Half of the trades took more than {data.medianDaysToPublish} days to be published.</li>
+        <li>He reported {fmtInt(data.trades)} trades, {fmtInt(data.stockTrades)} of them in stocks of {fmtInt(data.companies)} companies. Trades after {day(data.tradesTo)} are not public yet, so we assume there were none. Half of the trades took more than {data.medianDaysToPublish} days to be published.</li>
         <li>The stock totals cover {Math.round(data.pricedShare * 100)}% of the value of his single stocks. The rest have no price for the full year, mostly after a takeover, or an unclear name.</li>
         <li>World Liberty tokens trade thinly and his may be locked, so their market price is only a guide.</li>
         <li>Sources: our <Link to="/filer/oge_donald_trump">record of his trades</Link>, read from his <ExtLink href={OGE}>transaction reports</ExtLink>, his <ExtLink href={ANNUAL}>annual report</ExtLink> for 2025, and Yahoo Finance prices with dividends.</li>
