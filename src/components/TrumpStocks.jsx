@@ -10,7 +10,6 @@ import { ExtLink, fmtInt, Link } from "../ui";
 const GAIN = "#0072B2", LOSS = "#D55E00", BUY = "#009E73", SELL = "#D55E00", GREY = "#8a9096", PALE = "#a9cbe2", INK = "#0b0c0c", MUTED = "#505a5f", GRID = "rgba(0,0,0,0.1)";
 const ANNUAL = "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/69AEAA9D7455ACD585258E27002DDEE1/$FILE/Donald-J-Trump-2026-278ANNUAL.pdf";
 const OGE = "https://www.oge.gov/Web/OGE.nsf/Officials%20Individual%20Disclosures%20Search%20Collection?OpenForm";
-const MANAGED = "https://www.fortune.com/2026/05/15/trump-stock-trades-brokerage-iran-war-ai-big-tech-market-moving/";
 const { total, months, mix, big, own } = data;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const day = (s) => `${+s.slice(8)} ${MONTHS[+s.slice(5, 7) - 1]}`;
@@ -302,9 +301,6 @@ export default function TrumpStocks() {
       <h1 className="dk-h1">Trump&apos;s 2026 trading year</h1>
       <p className="govuk-body-l">
         The stocks in his accounts gained an estimated {size(total.est).replace("M", " million")}, close to what the S&amp;P 500 would have made. His Trump Media shares and World Liberty tokens lost {size(outside).replace("B", " billion")}.
-      </p>
-      <p className="govuk-body">
-        Outside managers run the accounts, according to the Trump Organization (<ExtLink href={MANAGED}>Fortune</ExtLink>). See also <Link to="/insights/trump-trades">how his trading compares with Congress</Link> and <Link to="/insights/trump-nvidia">his Nvidia trades</Link>.
       </p>
       <KeyFigures title={null} items={[
         { label: "Stocks in his accounts", value: money(total.est), note: `Likely ${size(total.lo)} to ${size(total.hi)}` },
