@@ -7,7 +7,7 @@ import { ExtLink, fmtInt, Link } from "../ui";
 // Built by build_data.py (charts/trump-stocks-2026/year in the Data viz project files), which explains the method.
 // Dollar amounts are in millions: `est` is the median of random draws inside the filed value ranges, `lo` to `hi`
 // hold 90% of them, and `held` is the result had the accounts not traded.
-const GAIN = "#0072B2", LOSS = "#D55E00", BUY = "#009E73", SELL = "#D55E00", GREY = "#8a9096", INK = "#0b0c0c", MUTED = "#505a5f", GRID = "rgba(0,0,0,0.1)";
+const GAIN = "#0072B2", LOSS = "#D55E00", BUY = "#009E73", SELL = "#D55E00", GREY = "#8a9096", PALE = "#a9cbe2", INK = "#0b0c0c", MUTED = "#505a5f", GRID = "rgba(0,0,0,0.1)";
 const ANNUAL = "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/69AEAA9D7455ACD585258E27002DDEE1/$FILE/Donald-J-Trump-2026-278ANNUAL.pdf";
 const OGE = "https://www.oge.gov/Web/OGE.nsf/Officials%20Individual%20Disclosures%20Search%20Collection?OpenForm";
 const MANAGED = "https://www.fortune.com/2026/05/15/trump-stock-trades-brokerage-iran-war-ai-big-tech-market-moving/";
@@ -102,13 +102,17 @@ function Year() {
   );
 }
 
+// Company marks in public/logos, drawn at an even visual size: [width, height] in pixels on desktop.
+const LOGOS = { AAPL: [22, 27], META: [32, 22], AVGO: [26, 26], AMZN: [26, 26], TSLA: [26, 26], MSFT: [23, 23], GOOGL: [24, 24], NVDA: [33, 33], MU: [30, 30], AMD: [33, 33], DELL: [28, 28], CSCO: [32, 32], CVX: [29, 29], CRM: [32, 32], ORCL: [30, 30], NFLX: [26, 26], FIS: [25, 25] };
+const logo = (t) => `${import.meta.env.BASE_URL}logos/${t}.${["MU", "CVX", "FIS"].includes(t) ? "png" : "svg"}`;
+
 // One bar per stock with the likely range as a line.
 function Bars({ stocks }) {
   const [ref, width] = useWidth();
   // On phones the name sits above its bar, so the bars keep the full width.
   const narrow = width < 640, W = Math.max(280, width), ROW = narrow ? 58 : stocks.length > 8 ? 40 : 48, TOP = 30, BAR = 26, H = TOP + stocks.length * ROW + 6;
   // The longest ranges reach the ends of the scale, with room outside them for the value.
-  const X0 = narrow ? 0 : 110, PAD = 66, MIN = Math.min(...stocks.map((s) => s.lo)), MAX = Math.max(...stocks.map((s) => s.hi));
+  const X0 = narrow ? 0 : 150, PAD = 66, MIN = Math.min(...stocks.map((s) => s.lo)), MAX = Math.max(...stocks.map((s) => s.hi));
   const x = (v) => X0 + PAD + ((v - MIN) / (MAX - MIN)) * (W - X0 - 2 * PAD);
   const top = (i) => TOP + i * ROW + (narrow ? 24 : (ROW - BAR) / 2);
   const [at, handlers] = usePick(stocks.length, (_, py) => { const i = Math.floor((py - TOP) / ROW); return i >= 0 && i < stocks.length ? i : null; });
@@ -128,10 +132,11 @@ function Bars({ stocks }) {
             </g>
           ))}
           {stocks.map((s, i) => {
-            const y = top(i), mid = y + BAR / 2, a = x(s.lo), b = x(s.hi), line = `M${a} ${mid}H${b}M${a} ${mid - 6}V${mid + 6}M${b} ${mid - 6}V${mid + 6}`;
+            const y = top(i), mid = y + BAR / 2, a = x(s.lo), b = x(s.hi), mark = LOGOS[s.ticker], k = narrow ? 0.72 : 1, line = `M${a} ${mid}H${b}M${a} ${mid - 6}V${mid + 6}M${b} ${mid - 6}V${mid + 6}`;
             return (
               <g key={s.ticker}>
-                <text x={0} y={narrow ? y - 7 : mid + 5} fontSize="16" fill={INK} stroke="#fff" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke">{s.name}</text>
+                {mark && <image href={logo(s.ticker)} x={(narrow ? 12 : 17) - (mark[0] * k) / 2} y={(narrow ? y - 13 : mid) - (mark[1] * k) / 2} width={mark[0] * k} height={mark[1] * k} />}
+                <text x={!mark ? 0 : narrow ? 30 : 44} y={narrow ? y - 7 : mid + 5} fontSize="16" fill={INK} stroke="#fff" strokeWidth="4" strokeLinejoin="round" paintOrder="stroke">{s.name}</text>
                 <rect x={Math.min(x(0), x(s.est))} y={y} width={Math.abs(x(s.est) - x(0))} height={BAR} fill={s.est < 0 ? LOSS : GAIN} stroke={at === i ? INK : "none"} strokeWidth="3" />
                 <path d={line} fill="none" stroke="#fff" strokeWidth="4.5" />
                 <path d={line} fill="none" stroke={INK} strokeWidth="1.5" />
@@ -227,23 +232,28 @@ function Swap({ stock }) {
 }
 
 const KIND = { stock: "Single stocks", bond: "Bonds", fund: "Funds", cash: "Cash" };
-// The lowest and highest total each part of the report allows.
+// What each part of the report adds up to: solid to the lowest possible total, pale to the highest. Cash has no highest
+// total, so its pale part fades out.
 function Mix() {
   const [ref, width] = useWidth();
-  const narrow = width < 640, W = Math.max(280, width), ROW = narrow ? 60 : 72, TOP = 28, BAR = 26, H = TOP + mix.length * ROW, X0 = narrow ? 0 : 130, MAX = 1300;
-  const x = (v) => X0 + (v / MAX) * (W - X0 - 16);
+  // On phones the name and the amounts sit above the bar.
+  const narrow = width < 640, W = Math.max(280, width), ROW = narrow ? 62 : 46, TOP = 28, BAR = 26, H = TOP + mix.length * ROW + 6, X0 = narrow ? 0 : 120, MAX = Math.max(...mix.map((m) => m.high));
+  const x = (v) => X0 + (v / MAX) * (W - X0 - (narrow ? 8 : 130));
+  const text = (m) => (m.open ? `${size(m.low)} or more` : range(m.low, m.high));
   return (
     <div ref={ref} style={{ minHeight: H }}>
       {width > 0 && (
-        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" style={{ display: "block" }} aria-label={mix.map((m) => `${KIND[m.kind]}: ${m.open ? "at least " : ""}${m.open ? size(m.low) : range(m.low, m.high)}`).join(", ")}>
-          {[0, 500, 1000].map((v) => <g key={v}><line x1={x(v)} x2={x(v)} y1={20} y2={H} stroke={v ? GRID : INK} /><text x={x(v)} y={14} textAnchor={v || !narrow ? "middle" : "start"} fontSize="14" fill={MUTED}>{v ? size(v) : "$0"}</text></g>)}
+        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" style={{ display: "block" }} aria-label={mix.map((m) => `${KIND[m.kind]}: ${text(m)}`).join(", ")}>
+          <defs><linearGradient id="trump-mix-open"><stop offset="0.2" stopColor={PALE} /><stop offset="1" stopColor={PALE} stopOpacity="0" /></linearGradient></defs>
+          {[0, 500, 1000].map((v) => <g key={v}><line x1={x(v)} x2={x(v)} y1={20} y2={H} stroke={v ? GRID : INK} strokeWidth={v ? 1 : 1.5} /><text x={x(v)} y={14} textAnchor={v || !narrow ? "middle" : "start"} fontSize="14" fill={MUTED}>{v ? size(v) : "$0"}</text></g>)}
           {mix.map((m, i) => {
-            const y = TOP + i * ROW + (narrow ? 26 : 23), text = m.open ? `${size(m.low)} or more` : range(m.low, m.high), inside = x(m.high) + 170 > W;
+            const y = TOP + i * ROW + (narrow ? 28 : (ROW - BAR) / 2), halo = { fontSize: 16, fill: INK, stroke: "#fff", strokeWidth: 4, strokeLinejoin: "round", paintOrder: "stroke" };
             return (
               <g key={m.kind}>
-                <text x={0} y={narrow ? y - 7 : y + 18} fontSize="16" fill={INK}>{KIND[m.kind]}</text>
-                <rect x={x(m.low)} y={y} width={x(m.high) - x(m.low)} height={BAR} fill={GAIN} />
-                <text x={inside ? (x(m.low) + x(m.high)) / 2 : x(m.high) + 10} y={y + 18} textAnchor={inside ? "middle" : "start"} fontSize="16" fill={inside ? "#fff" : INK}>{text}</text>
+                <text x={narrow ? 6 : 0} y={narrow ? y - 7 : y + 18} {...halo}>{KIND[m.kind]}</text>
+                <rect x={x(m.low)} y={y} width={x(m.high) - x(m.low)} height={BAR} fill={m.open ? "url(#trump-mix-open)" : PALE} />
+                <rect x={x(0)} y={y} width={x(m.low) - x(0)} height={BAR} fill={GAIN} />
+                <text x={narrow ? W : x(m.high) + 10} y={narrow ? y - 7 : y + 18} textAnchor={narrow ? "end" : "start"} {...halo}>{text(m)}</text>
               </g>
             );
           })}
@@ -281,10 +291,10 @@ function Outside() {
 }
 
 const Swatch = ({ color, children }) => <span><i style={{ background: color }} />{children}</span>;
-const VIEWS = [["largest", "Eight largest holdings"], ["extremes", "Largest gains and losses"]];
+const VIEWS = [["extremes", "Largest gains and losses"], ["largest", "Eight largest holdings"]];
 
 export default function TrumpStocks() {
-  const [view, setView] = useState("largest"), stocks = data[view];
+  const [view, setView] = useState("extremes"), stocks = data[view];
   const period = `${dayYear(data.from)} to ${dayYear(data.to)}`, traded = `January to ${day(data.tradesTo)} 2026`;
   const swaps = big.flatMap((b) => b.trades.map((t) => ({ ...t, ticker: b.ticker, name: b.name, price: b.prices.filter((p) => p[0] <= t.date).at(-1)[1] })));
   return (
@@ -363,22 +373,24 @@ export default function TrumpStocks() {
           downloadTab("Each of these trades as a CSV.", "trump-largest-trades-2026.csv", () => [["company", "ticker", "date", "type", "value_low_usd", "value_high_usd", "closing_price_usd"], ...swaps.map((t) => [t.name, t.ticker, t.date, t.buy ? "Purchase" : "Sale", t.low, t.high, t.price])]),
         ]}
       />
-      <ChartCard
-        id="trump-mix-title" title="What the accounts held"
-        description="From the lowest to the highest total his annual report allows. Two cash accounts are only listed as over $50 million." date={dayYear(data.from)}
-        tabs={[
-          { label: "Chart", content: <Mix /> },
-          { label: "Tabular data", short: "Tabular", content: <DataTable rows={mix} rowKey={(m) => m.kind} columns={[{ key: "k", header: "Type", render: (m) => KIND[m.kind] }, { key: "n", header: "Entries", align: "right", render: (m) => fmtInt(m.n) }, { key: "l", header: "Lowest", align: "right", render: (m) => size(m.low) }, { key: "h", header: "Highest", align: "right", render: (m) => (m.open ? "Not stated" : size(m.high)) }]} /> },
-        ]}
-      />
-      <ChartCard
-        id="trump-outside-title" title="His stocks next to Trump Media and World Liberty"
-        description="Both are held outside the accounts. Assumes he kept every share and token in his annual report." date={period}
-        tabs={[
-          { label: "Chart", content: <Outside /> },
-          { label: "Tabular data", short: "Tabular", content: <DataTable rows={own} rowKey={(o) => o.name} columns={[{ key: "n", header: "Asset", render: (o) => o.name }, { key: "c", header: "Held", align: "right", render: (o) => (o.count > 1e9 ? `${o.count / 1e9} billion` : `${o.count / 1e6} million`) }, { key: "a", header: "Price at end of 2025", align: "right", hideBelow: "sm", render: (o) => `$${o.p0.toFixed(o.p0 < 1 ? 3 : 2)}` }, { key: "b", header: "Latest price", align: "right", hideBelow: "sm", render: (o) => `$${o.p1.toFixed(o.p1 < 1 ? 4 : 2)}` }, { key: "e", header: "Change", align: "right", render: (o) => money(o.est) }]} /> },
-        ]}
-      />
+      <div className="chart-fit">
+        <ChartCard
+          id="trump-mix-title" title="What the accounts held"
+          description="His annual report gives ranges, so each total has a lowest and a highest value. Two cash accounts are only listed as over $50 million, so cash has no upper limit." date={dayYear(data.from)}
+          tabs={[
+            { label: "Chart", content: <><div className="chart-key"><Swatch color={GAIN}>At least</Swatch><Swatch color={PALE}>At most</Swatch></div><Mix /></> },
+            { label: "Tabular data", short: "Tabular", content: <DataTable rows={mix} rowKey={(m) => m.kind} columns={[{ key: "k", header: "Type", render: (m) => KIND[m.kind] }, { key: "n", header: "Entries", align: "right", render: (m) => fmtInt(m.n) }, { key: "l", header: "Lowest", align: "right", render: (m) => size(m.low) }, { key: "h", header: "Highest", align: "right", render: (m) => (m.open ? "Not stated" : size(m.high)) }]} /> },
+          ]}
+        />
+        <ChartCard
+          id="trump-outside-title" title="His stocks next to Trump Media and World Liberty"
+          description="Both are held outside the accounts. Assumes he kept every share and token in his annual report." date={period}
+          tabs={[
+            { label: "Chart", content: <Outside /> },
+            { label: "Tabular data", short: "Tabular", content: <DataTable rows={own} rowKey={(o) => o.name} columns={[{ key: "n", header: "Asset", render: (o) => o.name }, { key: "c", header: "Held", align: "right", render: (o) => (o.count > 1e9 ? `${o.count / 1e9} billion` : `${o.count / 1e6} million`) }, { key: "a", header: "Price at end of 2025", align: "right", hideBelow: "sm", render: (o) => `$${o.p0.toFixed(o.p0 < 1 ? 3 : 2)}` }, { key: "b", header: "Latest price", align: "right", hideBelow: "sm", render: (o) => `$${o.p1.toFixed(o.p1 < 1 ? 4 : 2)}` }, { key: "e", header: "Change", align: "right", render: (o) => money(o.est) }]} /> },
+          ]}
+        />
+      </div>
       <section className="insight-about">
         <h2>About the data</h2>
         <ul>
