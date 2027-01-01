@@ -19,7 +19,7 @@ export const INSIGHTS = [
     published: "2026-12-23",
     format: "research",
     title: "The top donors to Congress, 2025–2026",
-    summary: "Companies, unions and other groups donate through funds called PACs. We ranked them by how many sitting members they gave to since January 2025. The Realtors reached 500 of 533.",
+    summary: "Companies, unions and other groups donate through funds called PACs. We ranked them by how many members of the 2025–2026 Congress they gave to. The Realtors reached 500 of 533.",
     seoTitle: "Top Donors to Congress: PACs Ranked by Members Reached",
     seoDescription: "Company, union and trade group PACs ranked by how many of the 533 members of Congress they gave to since January 2025, by party, from FEC records.",
   },

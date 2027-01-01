@@ -5,7 +5,7 @@ import { FilterSearch } from "../kit/figures";
 import { ExtLink, fmtInt, Link } from "../ui";
 import { Bars, Key } from "./AiDonations";
 
-// How many sitting members of Congress each PAC gave to since January 2025. Every PAC in the FEC's files is ranked by the
+// How many members of the 2025–2026 Congress each PAC gave to since January 2025. Every PAC in the FEC's files is ranked by the
 // same rule, so none is picked by hand. A frozen analysis built from the FEC's bulk files.
 const REP = "#d4351c", DEM = "#1d70b8", IND = "#4c2c92";
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -20,6 +20,21 @@ const companies = pacs.filter((p) => p.kind === "Company");
 const period = `${dayLong(data.from)} to ${dayLong(data.to)}`;
 const PARTIES = [["Republicans", REP, false], ["Democrats", DEM, false], ["Independents", IND, false]];
 
+// Tints for the kind of group, [background, text]. No red, blue or purple: those stand for the parties on this page.
+const KINDS = {
+  Company: ["#e6e7e8", "#383f43"],
+  "Trade association": ["#cfe7da", "#00512b"],
+  "Membership group": ["#fff0a8", "#574a00"],
+  Union: ["#fbd9b8", "#6b3600"],
+  Cooperative: ["#c6e9ea", "#0c4a4d"],
+  "Leadership PAC": ["#eadfd3", "#4f3b26"],
+  Other: ["#f3f2f1", "#484949"],
+};
+const KindTag = ({ kind }) => {
+  const [background, color] = KINDS[kind] ?? KINDS.Other;
+  return <span style={{ display: "inline-block", marginLeft: 4, padding: "1px 7px", fontSize: 14, lineHeight: 1.3, whiteSpace: "nowrap", background, color }}>{kind}</span>;
+};
+
 const PacBars = ({ rows, what, showKind }) => (
   <>
     <Key items={PARTIES} />
@@ -29,8 +44,7 @@ const PacBars = ({ rows, what, showKind }) => (
       label={`Members of Congress each ${what} gave to, most first: ${rows.slice(0, 5).map((p) => `${p.name} ${p.members}`).join(", ")}.`}
       rows={rows.map((p) => ({
         key: p.id,
-        name: p.name,
-        note: showKind ? p.kind : "",
+        name: showKind ? <>{p.name} <KindTag kind={p.kind} /></> : p.name,
         value: `${p.members} of ${totalMembers}`,
         segments: [{ label: "Republicans", v: p.rep, color: REP }, { label: "Democrats", v: p.dem, color: DEM }, { label: "Independents", v: p.ind, color: IND }],
       }))}
@@ -60,7 +74,7 @@ function PacTable({ all }) {
           sort={sort}
           onSort={onSort}
           columns={[
-            { key: "name", header: "Group", sortable: true, render: (p) => <><ExtLink href={`https://www.fec.gov/data/committee/${p.id}/?cycle=2026`}>{p.name}</ExtLink> <span className="dk-hint">{p.kind}</span></> },
+            { key: "name", header: "Group", sortable: true, render: (p) => <><ExtLink href={`https://www.fec.gov/data/committee/${p.id}/?cycle=2026`}>{p.name}</ExtLink> <KindTag kind={p.kind} /></> },
             { key: "members", header: "Members", align: "right", sortable: true },
             { key: "rep", header: "Rep.", align: "right", sortable: true },
             { key: "dem", header: "Dem.", align: "right", sortable: true },
@@ -86,7 +100,7 @@ function downloadCsv() {
 
 const DownloadTab = () => (
   <>
-    <p className="govuk-body">All {fmtInt(pacs.length)} PACs that gave to at least {data.min} sitting members, as a CSV.</p>
+    <p className="govuk-body">All {fmtInt(pacs.length)} PACs that gave to at least {data.min} members of the 2025–2026 Congress, as a CSV.</p>
     <button type="button" className="govuk-button govuk-button--secondary" onClick={downloadCsv}>Download CSV</button>
   </>
 );
@@ -102,7 +116,7 @@ export default function PacReach() {
       <ChartCard
         id="pac-reach"
         title="Groups whose PAC gave to the most members"
-        description={`The top ${SHOWN} of ${fmtInt(pacsGiving)} PACs that gave to a sitting member's campaign or leadership PAC.`}
+        description={`The top ${SHOWN} of ${fmtInt(pacsGiving)} PACs that gave to the campaign or leadership PAC of a member of the 2025–2026 Congress.`}
         date={period}
         tabs={[
           { label: "Chart", content: <PacBars rows={pacs.slice(0, SHOWN)} what="PAC" showKind /> },
