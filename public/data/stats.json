@@ -1,22 +1,22 @@
 {
-  "totalTrades": 154306,
+  "totalTrades": 154463,
   "totalFilers": 500,
-  "totalFilings": 56331,
-  "totalParsedFilings": 8385,
-  "lateFilings": 30576,
+  "totalFilings": 56328,
+  "totalParsedFilings": 8387,
+  "lateFilings": 30688,
   "congressLate": {
-    "trades": 137892,
-    "late": 21687,
+    "trades": 138049,
+    "late": 21799,
     "members": 415
   },
-  "estVolumeUsd": 11964942386,
-  "latestDisclosure": "2026-12-30",
+  "estVolumeUsd": 11991123465,
+  "latestDisclosure": "2026-12-31",
   "dateRange": {
     "from": "2012-02-27",
     "to": "2026-12-21"
   },
   "bySource": {
-    "house_clerk": 129474,
+    "house_clerk": 129631,
     "oge_executive": 16414,
     "senate_efd": 8418
   },
@@ -24,8 +24,8 @@
     "medianDaysToFile": 30,
     "p90DaysToFile": 74,
     "maxDaysToFile": 3698,
-    "tradesWithLag": 154291,
-    "lateCount": 30576,
+    "tradesWithLag": 154448,
+    "lateCount": 30688,
     "buckets": [
       {
         "key": "0-15",
@@ -36,56 +36,56 @@
       {
         "key": "16-30",
         "label": "16-30d",
-        "count": 53497,
+        "count": 53516,
         "late": false
       },
       {
         "key": "31-45",
         "label": "31-45d",
-        "count": 43187,
+        "count": 43213,
         "late": false
       },
       {
         "key": "46-90",
         "label": "46-90d (late)",
-        "count": 17161,
+        "count": 17167,
         "late": true
       },
       {
         "key": "91-365",
         "label": "91d-1y (late)",
-        "count": 8262,
+        "count": 8295,
         "late": true
       },
       {
         "key": "366+",
         "label": "Over 1y (late)",
-        "count": 5153,
+        "count": 5226,
         "late": true
       }
     ]
   },
   "recent": {
-    "to": "2027-01-01",
+    "to": "2027-01-02",
     "days": 30,
-    "trades": 3771,
-    "members": 45,
-    "bought": 30696577,
-    "sold": 25552309,
-    "late": 2968,
-    "lateMembers": 3,
+    "trades": 3907,
+    "members": 41,
+    "bought": 33420128,
+    "sold": 44858824,
+    "late": 3080,
+    "lateMembers": 4,
     "medianDaysToFile": 461,
     "topStock": {
       "ticker": "AMZN",
-      "buyers": 4,
-      "buys": 36,
+      "buyers": 5,
+      "buys": 37,
       "sells": 19,
-      "excess": 22.00988658595735
+      "excess": 21.54985785764466
     },
     "mostActive": {
       "id": "house_luciakayms_mcbath",
       "name": "Lucy McBath",
-      "trades": 3012
+      "trades": 3119
     }
   },
   "coverage": {
@@ -255,5 +255,5 @@
     },
     "senatePaper": 0
   },
-  "generatedAt": "2027-01-01T10:03:09.260Z"
+  "generatedAt": "2027-01-02T15:59:12.175Z"
 }
